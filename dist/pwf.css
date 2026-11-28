@@ -1797,6 +1797,14 @@ a.pwf-showcase__tag:hover { background: color-mix(in srgb, var(--pwf-color-text)
   font-weight: 700;
 }
 
+.pwf-app__tab[aria-current="page"],
+.pwf-app__tab[data-pwf-current="true"],
+.pwf-app__tab-menu a[aria-current="page"],
+.pwf-app__mobile-menu a[aria-current="page"] {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
 .pwf-app__subbar {
   position: sticky;
   z-index: 1150;
