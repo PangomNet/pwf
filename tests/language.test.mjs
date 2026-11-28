@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import {
-  createTranslator, detectLanguage, languageAddress, matchLanguage, negotiateLanguage, rememberLanguage, translateDocument
+  createTranslator, detectLanguage, languageAddress, matchLanguage, negotiateLanguage, rememberLanguage, translateDocument, TRANSLATABLE_ATTRIBUTES
 } from '../pwf/src/js/language.js';
 import english from '../examples/i18n/en.js';
 import german from '../examples/i18n/de.js';
@@ -68,6 +68,10 @@ test('translation keeps whitespace, code, and opted-out content', () => {
 });
 
 const known = (dictionary, text) => Object.hasOwn(dictionary, text) || same.includes(text);
+
+test('the demo check looks at every attribute the translator translates', () => {
+  for (const name of TRANSLATABLE_ATTRIBUTES) assert.deepEqual(demoStrings(`<p ${name}="Beispieltext"></p>`), ['Beispieltext'], name);
+});
 
 test('every text of the demo pages exists in German and English', async () => {
   const pages = [

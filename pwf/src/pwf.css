@@ -6,6 +6,7 @@
 @import "./components/panel.css";
 @import "./components/button.css";
 @import "./components/forms.css";
+@import "./components/forms-rich.css";
 @import "./components/preference-controls.css";
 @import "./components/dialog.css";
 @import "./components/tabs.css";

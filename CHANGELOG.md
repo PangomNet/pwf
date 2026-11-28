@@ -4,6 +4,8 @@ How the parts are versioned: [docs/versioning.md](docs/versioning.md).
 
 ## Unreleased
 
+- Rich form fields on top of native controls (`initForms()`, part of
+  `initShell()`): combobox, date field, number field, file drop, and validation.
 - The header's accent line doubles as loading bar (`initPageProgress()`, on by
   default in `initShell()`; never with reduced motion), and a fail-safe
   preloader.

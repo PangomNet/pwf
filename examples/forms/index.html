@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de" data-pwf-theme="standard" data-pwf-color-scheme="auto" data-pwf-contrast="auto" data-pwf-motion="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulare · PWF</title>
+  <link rel="stylesheet" href="../../dist/pwf.css">
+  <link rel="stylesheet" href="../../dist/themes/standard.css" data-pwf-theme-style="standard">
+  <style>pre { overflow: auto; max-width: 100%; }</style>
+  <script type="module" src="./page.js"></script>
+</head>
+<body class="pwf-app" data-pwf-accent="blue">
+  <a class="pwf-skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="pwf-app__header">
+    <div class="pwf-app__header-inner">
+      <div class="pwf-app__header-primary">
+        <a class="pwf-app__brand pwf-app__brand--wordmark" href="./"><span class="pwf-app__brand-name pwf-display">PWF</span></a>
+        <nav class="pwf-app__tabs" aria-label="Geöffnete Seiten">
+          <a class="pwf-app__tab" href="../shell/components.html">Komponenten</a>
+          <a class="pwf-app__tab" href="./" aria-current="page">Formulare</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <div class="pwf-app__subbar"><div class="pwf-app__subbar-inner">
+    <nav class="pwf-breadcrumb" aria-label="Brotkrumen"><ol><li><a href="../shell/index.html">PWF</a></li><li aria-current="page">Formulare</li></ol></nav>
+    <nav class="pwf-context-nav" aria-label="Seitennavigation"><a href="#selects">Auswahl</a><a href="#more">Weitere Felder</a><a href="#result">Ergebnis</a></nav>
+  </div></div>
+
+  <main class="pwf-app__main" id="main">
+    <div class="pwf-app__stage"><div class="pwf-app__content pwf-content-stack">
+      <section class="pwf-page-hero" aria-labelledby="page-title"><div>
+        <p class="pwf-eyebrow">Formulare</p>
+        <h1 id="page-title">Felder, die mehr können</h1>
+        <p>Jedes Feld hier ist im Hintergrund ein normales HTML-Feld. Es trägt den Wert, wird mit dem Formular gesendet und bleibt ohne JavaScript bedienbar.</p>
+      </div></section>
+
+      <form class="pwf-stack" data-pwf-validate data-demo-form>
+        <section class="pwf-panel pwf-panel--solid pwf-stack" id="selects" aria-labelledby="selects-title">
+          <h2 class="pwf-panel__title" id="selects-title">Auswahllisten</h2>
+
+          <label class="pwf-field"><span class="pwf-label">Reiseziel</span>
+            <select class="pwf-select" name="destination" data-pwf-combobox required>
+              <option value="">Ziel suchen …</option>
+              <optgroup label="Küste">
+                <option value="harbor" data-pwf-description="Fähren und Fischbrötchen">Hafenstadt</option>
+                <option value="dunes" data-pwf-description="Viel Sand, viel Wind">Dünendorf</option>
+                <option value="island" data-pwf-description="Nur mit dem Schiff erreichbar" data-pwf-keywords="ferry">Südinsel</option>
+              </optgroup>
+              <optgroup label="Binnenland">
+                <option value="moor" data-pwf-description="Stege durchs Hochmoor">Moorweiler</option>
+                <option value="castle" data-pwf-description="Alte Mauern">Burgstadt</option>
+                <option value="closed" disabled data-pwf-description="Zurzeit gesperrt">Mühlental</option>
+              </optgroup>
+            </select>
+          </label>
+
+          <label class="pwf-field"><span class="pwf-label">Interessen</span>
+            <select class="pwf-select" name="interests" multiple data-pwf-combobox data-pwf-placeholder="Mehrere wählen …">
+              <option value="nature" data-pwf-color="#2f9e44" selected>Natur</option>
+              <option value="food" data-pwf-color="#e8590c">Essen</option>
+              <option value="history" data-pwf-color="#7048e8">Geschichte</option>
+              <option value="water" data-pwf-color="#1c7ed6">Wassersport</option>
+              <option value="culture" data-pwf-color="#d6336c">Kultur</option>
+            </select>
+          </label>
+
+          <label class="pwf-field"><span class="pwf-label">Schlagwörter (eigene erlaubt)</span>
+            <select class="pwf-select" name="tags" multiple data-pwf-combobox data-pwf-create data-pwf-placeholder="Tippen, dann Eingabe oder Komma">
+              <option value="familie">Familie</option>
+              <option value="wochenende">Wochenende</option>
+            </select>
+          </label>
+
+          <label class="pwf-field"><span class="pwf-label">Reiseklasse (ohne Suche)</span>
+            <select class="pwf-select" name="class" data-pwf-combobox data-pwf-search="off">
+              <option value="second" selected data-pwf-description="Überall verfügbar">Zweite Klasse</option>
+              <option value="first" data-pwf-description="Mehr Platz">Erste Klasse</option>
+              <option value="bike" data-pwf-description="Mit Fahrradplatz">Fahrradabteil</option>
+            </select>
+          </label>
+
+          <label class="pwf-field"><span class="pwf-label">Haltestelle (lädt beim Tippen)</span>
+            <select class="pwf-select" name="stop" data-pwf-combobox data-demo-load>
+              <option value="">Haltestelle suchen …</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="pwf-panel pwf-panel--solid pwf-stack" id="more" aria-labelledby="more-title">
+          <h2 class="pwf-panel__title" id="more-title">Datum, Zahlen und Dateien</h2>
+          <label class="pwf-field"><span class="pwf-label">Anreise</span>
+            <input class="pwf-input" type="date" name="arrival" data-pwf-date required min="2026-01-01" max="2027-12-31">
+          </label>
+          <label class="pwf-field"><span class="pwf-label">Personen</span>
+            <input class="pwf-input" type="number" name="people" data-pwf-number min="1" max="8" step="1" value="2" required>
+          </label>
+          <label class="pwf-field"><span class="pwf-label">Anhänge (Bilder oder PDF, höchstens 2 MB)</span>
+            <input class="pwf-file" type="file" name="attachments" multiple accept="image/*,.pdf" data-pwf-file-drop data-pwf-max-size="2MB">
+          </label>
+          <label class="pwf-field"><span class="pwf-label">E-Mail-Adresse</span>
+            <input class="pwf-input" type="email" name="email" required autocomplete="email">
+          </label>
+          <label class="pwf-choice"><input type="checkbox" name="terms" required><span>Ich habe verstanden, dass nichts gesendet wird.</span></label>
+          <div class="pwf-cluster">
+            <button class="pwf-button" type="submit">Prüfen und anzeigen</button>
+            <button class="pwf-button pwf-button--secondary" type="reset">Zurücksetzen</button>
+            <button class="pwf-button pwf-button--quiet" type="button" data-pwf-dialog-open="demo-dialog">Auswahl im Dialog</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="pwf-panel pwf-panel--solid pwf-stack" id="result" aria-labelledby="result-title">
+        <h2 class="pwf-panel__title" id="result-title">Was das Formular senden würde</h2>
+        <pre tabindex="0"><code data-demo-result>—</code></pre>
+      </section>
+    </div></div>
+  </main>
+
+  <dialog class="pwf-dialog pwf-dialog--framed" id="demo-dialog" aria-labelledby="demo-dialog-title" data-pwf-dialog-backdrop-close>
+    <div class="pwf-dialog__frame">
+      <header class="pwf-dialog__header"><h2 class="pwf-dialog__title" id="demo-dialog-title">Auswahl im Dialog</h2></header>
+      <div class="pwf-dialog__body pwf-stack">
+        <p>Die Liste liegt über dem Dialog. Esc schließt zuerst die Liste, dann den Dialog.</p>
+        <label class="pwf-field"><span class="pwf-label">Farbe</span>
+          <select class="pwf-select" data-pwf-combobox>
+            <option value="">Farbe wählen …</option>
+            <option value="red">Rot</option><option value="green">Grün</option><option value="blue">Blau</option>
+            <option value="yellow">Gelb</option><option value="violet">Violett</option><option value="orange">Orange</option>
+          </select>
+        </label>
+        <label class="pwf-field"><span class="pwf-label">Datum</span><input class="pwf-input" type="date" data-pwf-date></label>
+      </div>
+      <footer class="pwf-dialog__footer"><button class="pwf-button" type="button" data-pwf-dialog-close>Schließen</button></footer>
+    </div>
+  </dialog>
+
+  <div class="pwf-app__framework-divider"><span>Pangom Web Framework</span></div>
+  <footer class="pwf-app__footer"><div class="pwf-app__footer-inner"><div></div>
+    <nav class="pwf-app__footer-links" aria-label="Fußnavigation"><a href="../shell/document.html?doc=forms">Dokumentation</a></nav>
+    <div class="pwf-app__footer-meta"></div>
+  </div></footer>
+</body>
+</html>

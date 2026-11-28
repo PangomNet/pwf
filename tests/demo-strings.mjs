@@ -3,7 +3,7 @@ const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00
 const decode = (text) => text
   .replace(/&#(\d+);/g, (match, code) => String.fromCodePoint(Number(code)))
   .replace(/&([a-z]+);/g, (match, name) => ENTITIES[name] ?? match);
-const ATTRIBUTES = /\s(aria-label|aria-description|title|placeholder|alt|label|data-shell-search-text|data-pwf-groupbox|data-pwf-confirm-dirty|data-pwf-launcher-label)="([^"]*)"/g;
+const ATTRIBUTES = /\s(aria-label|aria-description|title|placeholder|alt|label|data-shell-search-text|data-pwf-groupbox|data-pwf-confirm-dirty|data-pwf-launcher-label|data-pwf-placeholder|data-pwf-description|data-pwf-error)="([^"]*)"/g;
 
 export function demoStrings(html) {
   const page = html

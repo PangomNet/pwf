@@ -4,6 +4,7 @@ import { initScrollRails } from './scroll-rail.js';
 import { createPreferenceController } from './preferences.js';
 import { initPreferenceControls } from './preference-controls.js';
 import { initPageProgress } from './page-progress.js';
+import { initForms } from './forms.js';
 
 const MENUS = 'details[data-pwf-menu]';
 
@@ -61,6 +62,11 @@ export function initShell(root = document, { storage = null, storageKey = 'pwf.p
   const cleanups = [
     () => pageProgress?.destroy(),
     initDialogs(root, confirmDiscard ? { confirmDiscard } : {}),
+    (() => {
+      // Only fields marked with data-pwf- attributes are enhanced.
+      const forms = initForms(root);
+      return () => forms.destroy();
+    })(),
     initTabs(root),
     initScrollRails(root),
     initShellMenus(root),

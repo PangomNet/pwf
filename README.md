@@ -46,6 +46,8 @@ The repository is in active alpha development. The current slices provide:
   designs of the PanPlay/oOPlay player, each in light and dark—plus an on-demand manager;
 - a capability-gated add-on registry and the first separate Media Player package
   with native audio/video fallback, timeline, queue, and optional Media Session;
+- rich form fields on top of native controls: searchable and multiple selects,
+  a calendar date field, number buttons, a file drop, and in-page validation;
 - the header line as loading bar, a fail-safe preloader, and one configuration
   file (JSON, INI, or XML) with an embeddable settings panel;
 - language detection for German, English, or any other offered language, in

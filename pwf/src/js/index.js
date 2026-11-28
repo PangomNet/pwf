@@ -13,6 +13,12 @@ export { createProgress, initPageProgress, isPageNavigation } from './page-progr
 export { createPreloader, initPreloader } from './preloader.js';
 export { CONFIG_FORMATS, DEFAULT_USER_SETTINGS, SETTINGS, coerceSetting, configFormat, loadConfig, normalizeConfig, parseConfig } from './config.js';
 export { applySettings, createSettingsStore, initSettingsPanels } from './settings.js';
+export { initForms } from './forms.js';
+export { createCombobox, filterItems } from './combobox.js';
+export { createDateField, formatDate, parseDate } from './date-field.js';
+export { createNumberField } from './number-field.js';
+export { createFileDrop } from './file-drop.js';
+export { createValidation, describeValidity } from './form-validation.js';
 export { createThemeManager, getThemeModeState, getThemeVariant } from './theme-manager.js';
 export { initDismissibles } from './dismissible.js';
 

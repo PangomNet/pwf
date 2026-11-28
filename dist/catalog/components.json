@@ -283,6 +283,51 @@
       "enhancement": "data-pwf-settings containers load the panel module on demand and show only allowed settings."
     },
     {
+      "id": "combobox",
+      "status": "experimental",
+      "css": ["pwf-combobox", "pwf-combobox__control", "pwf-chip", "pwf-listbox", "pwf-option", "pwf-popup"],
+      "javascript": "createCombobox",
+      "semantics": "WAI-ARIA combobox with listbox; the native select keeps the value.",
+      "documentation": "docs/components/forms.md#combobox",
+      "enhancement": "data-pwf-combobox; search, groups, multiple values, own entries, loading. Not yet tested with screen readers."
+    },
+    {
+      "id": "date-field",
+      "status": "experimental",
+      "css": ["pwf-date", "pwf-calendar"],
+      "javascript": "createDateField",
+      "semantics": "Text field plus a dialog with a date grid; the native date input keeps the ISO value.",
+      "documentation": "docs/components/forms.md#date-field",
+      "enhancement": "data-pwf-date. Not yet tested with screen readers."
+    },
+    {
+      "id": "number-field",
+      "status": "experimental",
+      "css": ["pwf-number"],
+      "javascript": "createNumberField",
+      "semantics": "The native number input with labeled step buttons.",
+      "documentation": "docs/components/forms.md#number-field",
+      "enhancement": "data-pwf-number."
+    },
+    {
+      "id": "file-drop",
+      "status": "experimental",
+      "css": ["pwf-file-drop"],
+      "javascript": "createFileDrop",
+      "semantics": "A named button and a list; the native file input keeps the files. Servers must validate uploads.",
+      "documentation": "docs/components/forms.md#file-drop",
+      "enhancement": "data-pwf-file-drop and data-pwf-max-size."
+    },
+    {
+      "id": "form-validation",
+      "status": "experimental",
+      "css": ["pwf-form-summary", "pwf-field-error"],
+      "javascript": "createValidation",
+      "semantics": "Native constraint rules with linked summary, aria-invalid, and aria-describedby.",
+      "documentation": "docs/components/forms.md#validation",
+      "enhancement": "data-pwf-validate on the form."
+    },
+    {
       "id": "language",
       "status": "experimental",
       "css": [],

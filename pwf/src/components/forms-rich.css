@@ -1,0 +1,195 @@
+/*
+ * Enhanced form fields. Their faces reuse .pwf-input, so every theme's field
+ * style applies to them too.
+ */
+.pwf-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:is(.pwf-combobox, .pwf-date, .pwf-file-drop) { position: relative; min-width: 0; }
+.pwf-field + :is(.pwf-combobox, .pwf-date, .pwf-file-drop) { margin-block-start: var(--pwf-space-2); }
+/* In a stack the face stays as close to its label as a native control. */
+.pwf-stack > .pwf-field + :is(.pwf-combobox, .pwf-date, .pwf-file-drop) { margin-block-start: calc(var(--pwf-space-2) - var(--pwf-stack-gap, var(--pwf-space-4))); }
+
+.pwf-input.pwf-combobox__control {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.8rem;
+  cursor: text;
+}
+
+.pwf-combobox--select .pwf-combobox__control,
+.pwf-combobox--select .pwf-combobox__input { cursor: pointer; }
+.pwf-combobox__control:focus-within { outline: 0.1875rem solid var(--pwf-color-focus); outline-offset: 0.1875rem; }
+.pwf-combobox__control:has([aria-invalid="true"]) { border-color: var(--pwf-color-danger); }
+[data-pwf-disabled] .pwf-combobox__control { opacity: 0.6; cursor: not-allowed; }
+
+.pwf-combobox__values { display: flex; min-width: 0; flex: 1 1 auto; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.pwf-combobox__chips { display: contents; }
+
+.pwf-date .pwf-combobox__input { flex: 1 1 auto; }
+
+.pwf-combobox__input {
+  flex: 1 1 6rem;
+  width: 6rem;
+  min-width: 0;
+  min-height: 2rem;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.pwf-combobox__input:focus,
+.pwf-combobox__input:focus-visible { outline: none; box-shadow: none; }
+
+.pwf-combobox__button {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: var(--pwf-radius-sm);
+  padding: 0;
+  background: transparent;
+  color: var(--pwf-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pwf-combobox__button:hover { background: color-mix(in srgb, currentColor 12%, transparent); color: var(--pwf-color-text); }
+.pwf-combobox__button:disabled { opacity: 0.4; cursor: default; }
+.pwf-combobox__button .pwf-icon { width: 1.05rem; height: 1.05rem; }
+.pwf-combobox__toggle .pwf-icon { transition: rotate var(--pwf-duration-normal) var(--pwf-ease-standard); }
+[data-pwf-open] .pwf-combobox__toggle .pwf-icon { rotate: 180deg; }
+
+.pwf-chip {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--pwf-chip-color, var(--pwf-color-accent)) 45%, transparent);
+  border-radius: var(--pwf-radius-pill);
+  padding: 0.1rem 0.15rem 0.1rem 0.65rem;
+  background: color-mix(in srgb, var(--pwf-chip-color, var(--pwf-color-accent)) 16%, transparent);
+  color: var(--pwf-color-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pwf-chip__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pwf-chip__remove { display: inline-grid; width: 1.5rem; height: 1.5rem; flex: 0 0 auto; place-items: center; border: 0; border-radius: 50%; padding: 0; background: transparent; color: inherit; cursor: pointer; }
+.pwf-chip__remove:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.pwf-chip__remove .pwf-icon { width: 0.8rem; height: 0.8rem; }
+
+/* ---- popup ---------------------------------------------------------------- */
+.pwf-popup {
+  position: fixed;
+  z-index: 2500;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--pwf-color-border);
+  border-radius: var(--pwf-radius-md);
+  padding: 0.3rem;
+  background: var(--pwf-color-surface-solid);
+  color: var(--pwf-color-text);
+  box-shadow: var(--pwf-shadow-md);
+  text-align: start;
+}
+
+.pwf-popup:popover-open { animation: pwf-popup-in var(--pwf-duration-fast) var(--pwf-ease-standard); }
+@keyframes pwf-popup-in { from { opacity: 0; translate: 0 -0.25rem; } }
+.pwf-popup__note { margin: 0; padding: 0.6rem 0.7rem; color: var(--pwf-color-text-muted); font-size: 0.875rem; }
+
+.pwf-listbox__heading { padding: 0.6rem 0.7rem 0.25rem; color: var(--pwf-color-text-muted); font-size: 0.72rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.pwf-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  border-radius: var(--pwf-radius-sm);
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+}
+
+.pwf-option[data-pwf-active] { background: color-mix(in srgb, var(--pwf-color-accent) 18%, transparent); box-shadow: inset 0.1875rem 0 0 var(--pwf-color-accent); }
+.pwf-option[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
+.pwf-option__mark { display: inline-grid; width: 1.15rem; height: 1.15rem; flex: 0 0 auto; margin-block-start: 0.12rem; place-items: center; border-radius: 0.3rem; color: transparent; }
+.pwf-option__mark .pwf-icon { width: 0.95rem; height: 0.95rem; stroke-width: 3; }
+.pwf-combobox--multiple .pwf-option__mark { border: 1px solid color-mix(in srgb, var(--pwf-color-text) 35%, transparent); }
+.pwf-option__mark--color { border-radius: 50%; background: var(--pwf-option-color); }
+.pwf-option[aria-selected="true"] .pwf-option__mark { color: var(--pwf-color-accent); }
+.pwf-combobox--multiple .pwf-option[aria-selected="true"] .pwf-option__mark { border-color: var(--pwf-color-accent); background: var(--pwf-color-accent); color: var(--pwf-color-on-accent); }
+.pwf-option[aria-selected="true"] .pwf-option__mark--color,
+.pwf-combobox--multiple .pwf-option[aria-selected="true"] .pwf-option__mark--color { background: var(--pwf-option-color); color: #ffffff; filter: drop-shadow(0 0 1px #000000); }
+.pwf-option__body { display: grid; min-width: 0; }
+.pwf-option__label { overflow-wrap: anywhere; }
+.pwf-option[aria-selected="true"] .pwf-option__label { font-weight: 700; }
+.pwf-option__description { color: var(--pwf-color-text-muted); font-size: 0.8rem; }
+.pwf-option--create .pwf-option__label { color: var(--pwf-color-accent); font-weight: 700; }
+
+/* ---- calendar ------------------------------------------------------------- */
+.pwf-calendar { min-width: min(19rem, calc(100vw - 1rem)); padding: 0.6rem; }
+.pwf-calendar__header { display: flex; align-items: center; gap: 0.15rem; }
+.pwf-calendar__title { flex: 1 1 auto; text-align: center; font-weight: 750; }
+.pwf-calendar__header .pwf-combobox__button { font-size: 1.15rem; }
+.pwf-calendar__grid { width: 100%; border-collapse: collapse; margin-block: 0.35rem; }
+.pwf-calendar__grid th { padding: 0.3rem 0; color: var(--pwf-color-text-muted); font-size: 0.75rem; font-weight: 600; text-align: center; }
+.pwf-calendar__grid td { padding: 0.05rem; text-align: center; }
+.pwf-calendar__day { width: 100%; min-width: 2.1rem; height: 2.1rem; border: 1px solid transparent; border-radius: var(--pwf-radius-sm); padding: 0; background: transparent; color: var(--pwf-color-text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.pwf-calendar__day:hover { background: color-mix(in srgb, var(--pwf-color-accent) 16%, transparent); }
+.pwf-calendar__day--outside { color: var(--pwf-color-text-muted); opacity: 0.7; }
+.pwf-calendar__day[aria-current="date"] { border-color: var(--pwf-color-accent); font-weight: 750; }
+[aria-selected="true"] > .pwf-calendar__day { background: var(--pwf-color-accent); color: var(--pwf-color-on-accent); opacity: 1; }
+.pwf-calendar__day[aria-disabled="true"] { opacity: 0.3; text-decoration: line-through; cursor: not-allowed; }
+.pwf-calendar__footer { display: flex; justify-content: space-between; gap: var(--pwf-space-2); }
+
+/* ---- number --------------------------------------------------------------- */
+.pwf-number { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; align-items: stretch; gap: 0.35rem; }
+.pwf-number > input { grid-column: 2; grid-row: 1; text-align: center; appearance: textfield; }
+.pwf-number > input::-webkit-inner-spin-button { appearance: none; }
+.pwf-number__button { grid-row: 1; border: 1px solid var(--pwf-color-border); border-radius: var(--pwf-radius-md); background: var(--pwf-color-surface-muted); color: var(--pwf-color-text); font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.pwf-number__button--less { grid-column: 1; }
+.pwf-number__button--more { grid-column: 3; }
+.pwf-number__button:hover:not(:disabled) { border-color: var(--pwf-color-accent); }
+.pwf-number__button:disabled { opacity: 0.4; cursor: default; }
+
+/* ---- file drop ------------------------------------------------------------ */
+.pwf-file-drop__zone { display: grid; width: 100%; justify-items: center; gap: 0.35rem; border: 2px dashed color-mix(in srgb, var(--pwf-color-text) 28%, transparent); border-radius: var(--pwf-radius-lg); padding: var(--pwf-space-5); background: color-mix(in srgb, var(--pwf-color-surface-muted) 60%, transparent); color: var(--pwf-color-text); font: inherit; font-weight: 600; cursor: pointer; }
+.pwf-file-drop__zone .pwf-icon { width: 1.6rem; height: 1.6rem; color: var(--pwf-color-accent); }
+.pwf-file-drop__zone:hover:not(:disabled),
+.pwf-file-drop[data-pwf-dragging] .pwf-file-drop__zone { border-color: var(--pwf-color-accent); background: color-mix(in srgb, var(--pwf-color-accent) 12%, transparent); }
+.pwf-file-drop__zone:disabled { opacity: 0.5; cursor: not-allowed; }
+.pwf-file-drop__list { display: grid; gap: 0.35rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.pwf-file-drop__list:empty { display: none; }
+.pwf-file-drop__file { display: flex; align-items: center; gap: var(--pwf-space-3); border: 1px solid var(--pwf-color-border); border-radius: var(--pwf-radius-md); padding: 0.35rem 0.35rem 0.35rem 0.8rem; background: var(--pwf-color-surface-solid); }
+.pwf-file-drop__name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pwf-file-drop__size { color: var(--pwf-color-text-muted); font-size: 0.8rem; white-space: nowrap; }
+.pwf-file-drop .pwf-error:empty { display: none; }
+
+/* ---- validation ----------------------------------------------------------- */
+.pwf-field-error { margin: 0.25rem 0 0; }
+.pwf-alert.pwf-form-summary { display: block; }
+.pwf-form-summary ul { margin: var(--pwf-space-2) 0 0; padding-inline-start: 1.25rem; }
+.pwf-form-summary a { color: inherit; }
+:is(.pwf-input, .pwf-select, .pwf-textarea)[aria-invalid="true"] { border-color: var(--pwf-color-danger); }
+
+@media (forced-colors: active) {
+  .pwf-option[data-pwf-active],
+  [aria-selected="true"] > .pwf-calendar__day { outline: 2px solid Highlight; outline-offset: -2px; }
+}

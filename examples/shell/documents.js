@@ -30,6 +30,7 @@ export const DOCUMENTS = Object.freeze({
   versioning: { title: 'Versionierung', section: 'Entwicklung', source: '../../docs/versioning.md' },
   documentation: { title: 'Dokumentationssystem', section: 'Entwicklung', source: '../../docs/documentation-system.md' },
   configuration: { title: 'Konfiguration und Einstellungen', section: 'Handbuch', source: '../../docs/configuration.md' },
+  forms: { title: 'Formularfelder', section: 'Komponenten', source: '../../docs/components/forms.md' },
   loading: { title: 'Laden und Preloader', section: 'Komponenten', source: '../../docs/components/loading.md' },
   language: { title: 'Sprache und Übersetzung', section: 'Komponenten', source: '../../docs/components/language.md' },
   shell: { title: 'Application Shell', section: 'Komponenten', source: '../../docs/components/shell.md' },

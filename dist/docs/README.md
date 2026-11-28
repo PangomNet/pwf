@@ -31,6 +31,8 @@ site doubles as a reference implementation and a continuous integration target.
 - [Configuration and settings](configuration.md): one file as JSON, INI, or
   XML, and a settings panel for any page.
 - [Loading bar and preloader](components/loading.md).
+- [Rich form fields](components/forms.md): combobox, date, number, file drop,
+  and validation.
 - [Language](components/language.md) covers browser and server language choice
   and page translation.
 - [Markdown viewer](components/markdown-viewer.md) documents the first content

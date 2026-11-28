@@ -117,7 +117,8 @@ export function createTranslator(messages = {}) {
 /** Attributes whose values people read or hear. */
 export const TRANSLATABLE_ATTRIBUTES = Object.freeze([
   'aria-label', 'aria-description', 'title', 'placeholder', 'alt', 'label',
-  'data-pwf-confirm-dirty', 'data-pwf-groupbox', 'data-pwf-launcher-label'
+  'data-pwf-confirm-dirty', 'data-pwf-groupbox', 'data-pwf-launcher-label',
+  'data-pwf-placeholder', 'data-pwf-description', 'data-pwf-error'
 ]);
 
 const SKIPPED = new Set(['SCRIPT', 'STYLE', 'PRE', 'CODE', 'TEXTAREA']);
