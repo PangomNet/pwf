@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de" data-pwf-theme="pangom" data-pwf-color-scheme="dark" data-pwf-contrast="auto" data-pwf-motion="auto">
+<head>
+  <script>
+    // ?gray: an intentionally useless easter egg that replaces the whole page.
+    if (new URLSearchParams(location.search).has('gray')) {
+      document.open();
+      document.write('<!doctype html><meta charset="utf-8"><title>…</title><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:#8a8a8a;font-size:5rem">🙂');
+      document.close();
+      window.stop();
+    }
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pangom — PWF Space Stage</title>
+  <meta name="description" content="Beispielseite für das PWF-Theme Pangom mit dem Add-on Space Stage.">
+  <link rel="stylesheet" href="../../dist/pwf.css">
+  <link rel="stylesheet" href="../../dist/themes/pangom.css">
+  <link rel="stylesheet" href="../../dist/addons/space-stage/space-stage.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="pwf-skip-link" href="#main" data-pwf-i18n="skip">Zum Inhalt springen</a>
+
+  <div class="pwf-stage__bar">
+    <button class="pwf-burger" type="button" data-pwf-dialog-open="site-menu" aria-label="Menü" data-pwf-i18n-label="menu.open" data-site-enhanced hidden><span></span><span></span><span></span></button>
+  </div>
+
+  <main id="main">
+    <!-- Interactive view. Without JavaScript this is one dark page with all sections below each other. -->
+    <div class="pwf-stage pwf-stage--grain" data-pwf-stage data-site-view="stage">
+      <div class="pwf-stage__sky"><div class="pwf-scene" data-site-scene></div></div>
+      <div class="pwf-horizon pwf-stage__globe" aria-hidden="true"><canvas data-site-globe></canvas></div>
+
+      <div class="pwf-stage__world">
+        <div class="pwf-stage__hero" data-pwf-stage-hero>
+          <h1 class="pwf-stage__wordmark pwf-spectrum" aria-label="Pangom" data-site-wordmark><span aria-hidden="true">P</span><span aria-hidden="true">an</span><span aria-hidden="true">g</span><span aria-hidden="true">om</span></h1>
+          <p class="pwf-stage__tagline" data-pwf-i18n="void.tagline">Digitale Dienste</p>
+          <p class="pwf-stage__splash" data-site-splash></p>
+          <nav aria-label="Bereiche" data-pwf-i18n-label="nav.sections">
+            <ul class="pwf-orbit">
+              <li><a class="pwf-orbit__item" data-pwf-orb="1" href="#products"><span class="pwf-orbit__planet"><span class="pwf-orbit__label" data-pwf-i18n="node.products">Produkte</span></span></a></li>
+              <li><a class="pwf-orbit__item" data-pwf-orb="2" href="#journal"><span class="pwf-orbit__planet"><span class="pwf-orbit__label" data-pwf-i18n="node.journal">Journal</span></span></a></li>
+              <li><a class="pwf-orbit__item" data-pwf-orb="3" href="#about"><span class="pwf-orbit__planet"><span class="pwf-orbit__label" data-pwf-i18n="node.about">Über uns</span></span></a></li>
+              <li><a class="pwf-orbit__item" data-pwf-orb="4" href="#contact"><span class="pwf-orbit__planet"><span class="pwf-orbit__label" data-pwf-i18n="node.contact">Kontakt</span></span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <section class="pwf-stage__panel" id="products" data-pwf-stage-panel data-pwf-orb="1" aria-labelledby="products-title">
+        <a class="pwf-stage__back" href="#main" data-pwf-stage-close>← <span data-pwf-i18n="back">zurück</span></a>
+        <div class="pwf-stage__panel-inner">
+          <p class="pwf-stage__kicker" data-pwf-i18n="node.products">Produkte</p>
+          <h2 id="products-title" data-pwf-i18n="panel.products.title">Was wir betreiben</h2>
+          <div class="pwf-stage__card">
+            <span class="pwf-planet-icon" data-pwf-orb="3" data-site-icon="ona" aria-hidden="true"></span>
+            <div>
+              <strong>ONA</strong>
+              <p data-pwf-i18n="panel.products.ona">Nahverkehrsinformationen und Anschlussmonitor für die Region.</p>
+              <span class="pwf-stage__links"><a class="pwf-stage__link" href="https://ona.pangom.net/" target="_blank" rel="noopener">ona.pangom.net ↗</a></span>
+            </div>
+          </div>
+          <div class="pwf-stage__card">
+            <span class="pwf-planet-icon" data-pwf-orb="1" data-site-icon="panplay" aria-hidden="true"></span>
+            <div>
+              <strong>PanPlay</strong>
+              <p data-pwf-i18n="panel.products.panplay">Einbettbarer Audioplayer für Webradios.</p>
+              <span class="pwf-stage__links"><a class="pwf-stage__link" href="https://play.pangom.net/" target="_blank" rel="noopener">play.pangom.net ↗</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pwf-stage__panel" id="journal" data-pwf-stage-panel data-pwf-orb="2" aria-labelledby="journal-title">
+        <a class="pwf-stage__back" href="#main" data-pwf-stage-close>← <span data-pwf-i18n="back">zurück</span></a>
+        <div class="pwf-stage__panel-inner">
+          <p class="pwf-stage__kicker" data-pwf-i18n="node.journal">Journal</p>
+          <h2 id="journal-title" data-pwf-i18n="panel.journal.title">Neuigkeiten &amp; Logbuch</h2>
+          <p data-pwf-i18n="panel.journal.intro">Die neuesten Beiträge beider Projekte, nach Datum sortiert.</p>
+          <ul class="pwf-feed" data-site-feed>
+            <li class="pwf-feed__status" data-pwf-i18n="panel.journal.fallback">Die Beiträge stehen auf den Seiten der Projekte.</li>
+          </ul>
+          <p class="pwf-stage__links">
+            <a class="pwf-stage__link" href="https://ona.pangom.net/" target="_blank" rel="noopener" data-pwf-i18n="panel.journal.allOna">Alle Beiträge von ONA ↗</a>
+            <a class="pwf-stage__link" href="https://play.pangom.net/" target="_blank" rel="noopener" data-pwf-i18n="panel.journal.allPlay">Alle Beiträge von PanPlay ↗</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="pwf-stage__panel" id="about" data-pwf-stage-panel data-pwf-orb="3" aria-labelledby="about-title">
+        <a class="pwf-stage__back" href="#main" data-pwf-stage-close>← <span data-pwf-i18n="back">zurück</span></a>
+        <div class="pwf-stage__panel-inner">
+          <p class="pwf-stage__kicker" data-pwf-i18n="node.about">Über uns</p>
+          <h2 id="about-title" data-pwf-i18n="panel.about.title">Pangom</h2>
+          <p data-pwf-i18n="panel.about.body">Pangom.net stellt ein paar kleine, unabhängig betriebene Web-Dienste vor.</p>
+          <p data-pwf-i18n="panel.about.filler1">Was hier entsteht, entsteht aus Interesse an guten, unaufdringlichen Diensten.</p>
+          <p data-pwf-i18n="panel.about.filler2">Dazu gehören Nahverkehrsinformationen und ein Audioplayer für Webradios.</p>
+          <p data-pwf-i18n="panel.about.filler3">Der Anspruch: schlank, schnell und ohne unnötigen Ballast.</p>
+          <p data-pwf-i18n="panel.about.filler4">Neue Projekte kommen dazu, sobald sie fertig sind.</p>
+          <p data-pwf-i18n="panel.about.filler5">Was sich gerade tut, steht im Journal. Für alles andere gibt es den Kontakt.</p>
+        </div>
+      </section>
+
+      <section class="pwf-stage__panel" id="contact" data-pwf-stage-panel data-pwf-orb="4" aria-labelledby="contact-title">
+        <a class="pwf-stage__back" href="#main" data-pwf-stage-close>← <span data-pwf-i18n="back">zurück</span></a>
+        <div class="pwf-stage__panel-inner">
+          <p class="pwf-stage__kicker" data-pwf-i18n="node.contact">Kontakt</p>
+          <h2 id="contact-title" data-pwf-i18n="panel.contact.title">Schreib uns</h2>
+          <p data-pwf-i18n="panel.contact.intro">Allgemeine Anliegen erreichen uns über die zentrale Adresse:</p>
+          <p class="pwf-stage__links">
+            <a class="pwf-stage__link" href="mailto:hello@example.org" data-site-link="mail" data-site-link-text>hello@example.org</a>
+          </p>
+          <p data-site-enhanced hidden><button class="pwf-button" type="button" data-pwf-dialog-open="site-compose" data-pwf-i18n="extra.compose">Nachricht vorbereiten</button></p>
+          <p data-pwf-i18n="panel.contact.products">Geht es um eines der Produkte, geht es dort am schnellsten:</p>
+          <div class="pwf-stage__card">
+            <span class="pwf-planet-icon" data-pwf-orb="3" data-site-icon="ona" aria-hidden="true"></span>
+            <div>
+              <strong>ONA</strong>
+              <p data-pwf-i18n="panel.contact.ona">Fragen zum Nahverkehr und Fehlerhinweise.</p>
+              <span class="pwf-stage__links"><a class="pwf-stage__link" href="https://ona.pangom.net/" target="_blank" rel="noopener" data-site-link="onaContact" data-pwf-i18n="panel.contact.formBtn">Kontaktformular öffnen ↗</a></span>
+            </div>
+          </div>
+          <div class="pwf-stage__card">
+            <span class="pwf-planet-icon" data-pwf-orb="1" data-site-icon="panplay" aria-hidden="true"></span>
+            <div>
+              <strong>PanPlay</strong>
+              <p data-pwf-i18n="panel.contact.panplay">Fragen zum Player: per E-Mail mit dem Stichwort „PanPlay“.</p>
+              <span class="pwf-stage__links"><a class="pwf-stage__link" href="mailto:hello@example.org?subject=PanPlay" data-site-link="panplayMail" data-pwf-i18n="panel.contact.panplayLink">E-Mail mit Stichwort PanPlay</a></span>
+            </div>
+          </div>
+          <p data-pwf-i18n="panel.contact.note">Ein eigenes Kontaktformular gibt es hier nicht – eine kurze E-Mail reicht.</p>
+          <p class="pwf-stage__kicker" data-pwf-i18n="panel.contact.joke">Und nicht vergessen: liken und abonnieren. 😉</p>
+        </div>
+      </section>
+
+      <a class="pwf-horizon pwf-stage__anchor" href="#main" data-pwf-stage-anchor aria-hidden="true" tabindex="-1"><span class="pwf-horizon__label" data-pwf-stage-anchor-label></span></a>
+    </div>
+
+    <!-- Classic view: the same content as a straightforward website. -->
+    <div class="pwf-classic" data-site-view="classic" hidden>
+      <div class="pwf-classic__hero">
+        <span class="pwf-classic__logo pwf-spectrum" role="img" aria-label="Pangom" data-site-wordmark><span aria-hidden="true">P</span><span aria-hidden="true">an</span><span aria-hidden="true">g</span><span aria-hidden="true">om</span></span>
+        <p class="pwf-stage__kicker" data-pwf-i18n="void.kicker">Pangom.net · digitale Dienste</p>
+        <h1 data-pwf-i18n="site.heroTitle">Kleine Web-Dienste, unabhängig betrieben.</h1>
+        <p data-pwf-i18n="site.heroBody">Pangom.net bündelt ein paar eigenständige Projekte. Diese Ansicht ist die klassische, geradlinige Variante der Seite.</p>
+        <a class="pwf-classic__link" href="./" data-site-switch="stage" data-pwf-i18n="site.backToVoid">← zurück in den interaktiven Modus</a>
+      </div>
+      <div class="pwf-classic__grid">
+        <article class="pwf-classic__card">
+          <span class="pwf-planet-icon" data-pwf-orb="3" data-site-icon="ona" aria-hidden="true"></span>
+          <div><h2>ONA</h2><p data-pwf-i18n="panel.products.ona">Nahverkehrsinformationen und Anschlussmonitor für die Region.</p><a class="pwf-classic__link" href="https://ona.pangom.net/" target="_blank" rel="noopener">ona.pangom.net ↗</a></div>
+        </article>
+        <article class="pwf-classic__card">
+          <span class="pwf-planet-icon" data-pwf-orb="1" data-site-icon="panplay" aria-hidden="true"></span>
+          <div><h2>PanPlay</h2><p data-pwf-i18n="panel.products.panplay">Einbettbarer Audioplayer für Webradios.</p><a class="pwf-classic__link" href="https://play.pangom.net/" target="_blank" rel="noopener">play.pangom.net ↗</a></div>
+        </article>
+      </div>
+      <footer class="pwf-classic__footer">
+        <span>© <span data-site-year>2026</span> Pangom</span>
+        <nav aria-label="Rechtliches" data-pwf-i18n-label="menu.legal">
+          <a href="./impressum.html" data-site-link="imprint" data-pwf-i18n="menu.imprint">Impressum</a>
+          <a href="./datenschutz.html" data-site-link="privacy" data-pwf-i18n="menu.privacy">Datenschutz</a>
+        </nav>
+      </footer>
+    </div>
+  </main>
+
+  <dialog class="pwf-sheet pwf-stage-menu" id="site-menu" data-pwf-dialog-backdrop-close aria-label="Menü" data-pwf-i18n-label="menu.open">
+    <button class="pwf-stage-menu__close" type="button" data-pwf-dialog-close aria-label="Schließen" data-pwf-i18n-label="menu.close">×</button>
+    <div class="pwf-stage-menu__body">
+      <div class="pwf-stage-menu__section">
+        <h2 data-pwf-i18n="menu.language">Sprache</h2>
+        <select class="pwf-select" data-site-lang aria-label="Sprache" data-pwf-i18n-label="menu.language"><option value="de">Deutsch</option><option value="en">English</option></select>
+      </div>
+      <div class="pwf-stage-menu__section">
+        <h2 data-pwf-i18n="menu.mode">Ansicht</h2>
+        <button class="pwf-stage-menu__action" type="button" data-site-switch="toggle">Normale Website ansehen</button>
+      </div>
+      <details class="pwf-stage-menu__section pwf-stage-menu__extras">
+        <summary class="pwf-stage-menu__summary" data-pwf-i18n="extra.display">Darstellung</summary>
+        <label class="pwf-field"><span class="pwf-label" data-pwf-i18n="extra.scheme">Farbschema</span>
+          <select class="pwf-select" data-site-setting="scheme">
+            <option value="original" data-pwf-i18n="extra.scheme.original">Wie das Original</option>
+            <option value="light" data-pwf-i18n="extra.scheme.light">Hell – Tagseite</option>
+            <option value="dark" data-pwf-i18n="extra.scheme.dark">Dunkel – Weltraum</option>
+            <option value="auto" data-pwf-i18n="extra.scheme.auto">Automatisch</option>
+          </select></label>
+        <label class="pwf-field"><span class="pwf-label" data-pwf-i18n="extra.accent">Akzentfarbe</span>
+          <select class="pwf-select" data-site-setting="accent">
+            <option value="red" data-pwf-i18n="extra.accent.red">Mars-Rot</option>
+            <option value="blue" data-pwf-i18n="extra.accent.blue">Erd-Blau</option>
+            <option value="green" data-pwf-i18n="extra.accent.green">Wald-Grün</option>
+            <option value="lime" data-pwf-i18n="extra.accent.lime">Kometen-Gelb</option>
+          </select></label>
+        <label class="pwf-field"><span class="pwf-label" data-pwf-i18n="extra.effects">Himmel</span>
+          <select class="pwf-select" data-site-setting="effects">
+            <option value="full" data-pwf-i18n="extra.effects.full">Lebendig</option>
+            <option value="calm" data-pwf-i18n="extra.effects.calm">Ruhig</option>
+            <option value="off" data-pwf-i18n="extra.effects.off">Nur Erde</option>
+          </select></label>
+        <button class="pwf-stage-menu__action" type="button" data-site-shoot data-pwf-i18n="extra.shoot">Sternschnuppe schicken</button>
+        <a class="pwf-stage-menu__action" href="../shell/components.html" data-pwf-i18n="extra.components">Alle Bausteine ansehen</a>
+        <p class="pwf-hint" data-pwf-i18n="extra.keys">Tasten 1–4 öffnen die Bereiche, Esc führt zurück.</p>
+      </details>
+      <div class="pwf-stage-menu__section pwf-stage-menu__section--end">
+        <h2 data-pwf-i18n="menu.legal">Rechtliches</h2>
+        <a class="pwf-stage-menu__action" href="./impressum.html" data-site-link="imprint" data-pwf-i18n="menu.imprint">Impressum</a>
+        <a class="pwf-stage-menu__action" href="./datenschutz.html" data-site-link="privacy" data-pwf-i18n="menu.privacy">Datenschutz</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="pwf-dialog pwf-dialog--framed pwf-dialog--responsive" id="site-compose" data-pwf-dialog-backdrop-close data-pwf-confirm-dirty="Den Entwurf verwerfen?" aria-labelledby="site-compose-title">
+    <form class="pwf-dialog__frame" data-site-compose>
+      <header class="pwf-dialog__header">
+        <h2 class="pwf-dialog__title" id="site-compose-title" data-pwf-i18n="extra.compose">Nachricht vorbereiten</h2>
+        <span class="pwf-dialog__controls"><button class="pwf-dialog__control" type="button" data-pwf-dialog-close aria-label="Schließen" data-pwf-i18n-label="menu.close">×</button></span>
+      </header>
+      <div class="pwf-dialog__body">
+        <p class="pwf-hint" data-pwf-i18n="extra.compose.hint">Nichts wird gesendet oder gespeichert: Der Text wird an dein E-Mail-Programm übergeben.</p>
+        <label class="pwf-field"><span class="pwf-label" data-pwf-i18n="extra.compose.topic">Worum geht es?</span>
+          <select class="pwf-select" name="topic"><option>Pangom.net</option><option>ONA</option><option>PanPlay</option></select></label>
+        <label class="pwf-field"><span class="pwf-label" data-pwf-i18n="extra.compose.text">Deine Nachricht</span>
+          <textarea class="pwf-textarea" name="message" rows="6" required></textarea></label>
+      </div>
+      <footer class="pwf-dialog__footer">
+        <button class="pwf-button pwf-button--secondary" type="button" data-pwf-dialog-close data-pwf-i18n="extra.cancel">Abbrechen</button>
+        <button class="pwf-button" type="submit" data-pwf-i18n="extra.compose.send">Im E-Mail-Programm öffnen</button>
+      </footer>
+    </form>
+  </dialog>
+</body>
+</html>

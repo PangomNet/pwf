@@ -3,7 +3,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
-const sourceRoot = join(projectRoot, 'src');
+const sourceRoot = join(projectRoot, 'pwf', 'src');
 const distRoot = join(projectRoot, 'dist');
 const importPattern = /^@import\s+["'](.+?)["'];\s*$/gm;
 const packageInfo = JSON.parse(await readFile(join(projectRoot, 'package.json'), 'utf8'));
@@ -52,9 +52,11 @@ await writeFile(
 );
 await copyJavaScript();
 await cp(join(sourceRoot, 'themes'), join(distRoot, 'themes'), { recursive: true });
-await cp(join(projectRoot, 'addons'), join(distRoot, 'addons'), { recursive: true });
-await cp(join(projectRoot, 'schemas'), join(distRoot, 'schemas'), { recursive: true });
-await cp(join(projectRoot, 'catalog'), join(distRoot, 'catalog'), { recursive: true });
+await cp(join(projectRoot, 'pwf', 'addons'), join(distRoot, 'addons'), { recursive: true });
+// The web layer ships in the same distribution under its established path.
+await cp(join(projectRoot, 'pwf-w', 'php'), join(distRoot, 'integrations', 'php'), { recursive: true });
+await cp(join(projectRoot, 'pwf', 'schemas'), join(distRoot, 'schemas'), { recursive: true });
+await cp(join(projectRoot, 'pwf', 'catalog'), join(distRoot, 'catalog'), { recursive: true });
 await cp(join(projectRoot, 'docs'), join(distRoot, 'docs'), { recursive: true });
 
 console.log(`Built PWF ${frameworkVersion}: styles, modules, themes, schemas, catalog, and documentation.`);

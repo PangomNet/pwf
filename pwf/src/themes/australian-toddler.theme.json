@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "australian-toddler",
+  "name": "Australian Toddler",
+  "description": "Soft flat shapes, warm pastels, rolling hills and chunky rounded controls; bedtime in dark.",
+  "category": "expressive",
+  "tags": [
+    "expressive",
+    "playful",
+    "pastel"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF design drawn with CSS gradients only; no characters, logos, artwork or other third-party assets.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "australian-toddler.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

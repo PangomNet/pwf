@@ -3,6 +3,21 @@
 PWF uses separate versions for separately releasable products. Numbers are not
 kept artificially equal.
 
+## Parts and releases
+
+PWF has three parts with their own versions. A change releases only the parts it
+touches: a fix for the web layer does not create a core release, and a platform
+update of the executables does not change anything for the web.
+
+| Part | Version lives in | Tag |
+| --- | --- | --- |
+| pwf (core) | `package.json` | `pwf-v<version>` |
+| pwf-w | `pwf-w/manifest.json`, with the supported core range | `pwf-w-v<version>` |
+| pwf-x | not started | `pwf-x-v<version>`, binaries attached |
+
+Not every change is a release. The tag `v0.1.0-alpha.6` marks the original
+concept before this split and stays as it is.
+
 ## PWF Core
 
 Core follows Semantic Versioning and is the source of the version exported as
@@ -19,7 +34,7 @@ shared checkpoints:
 - release candidate: intended public contracts are frozen pending verification;
 - `1.0.0`: documented stable core and release process.
 
-Repository tags use `v<version>`, for example `v0.1.0-alpha.1`. A normal commit
+Core tags use `pwf-v<version>`, for example `pwf-v1.0.0-beta.1`. A normal commit
 or push is not automatically a release and does not require a tag.
 
 ## Applications
@@ -30,7 +45,7 @@ metadata should display both values, for example:
 
 ```text
 ONA Monitor 0.3.3
-PWF 0.1.0-alpha.6
+PWF 0.1.0-alpha.7
 ```
 
 An application records a compatible PWF range and may add its own build identifier

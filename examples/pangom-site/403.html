@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de" data-pwf-theme="pangom" data-pwf-color-scheme="dark" data-pwf-contrast="auto" data-pwf-motion="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>403 — Pangom</title>
+  <link rel="stylesheet" href="../../dist/pwf.css">
+  <link rel="stylesheet" href="../../dist/themes/pangom.css">
+  <link rel="stylesheet" href="../../dist/addons/space-stage/space-stage.css">
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./error-page.js"></script>
+</head>
+<body data-site-error="forbidden">
+  <div class="pwf-stage pwf-stage--grain">
+    <div class="pwf-stage__sky"><div class="pwf-scene" data-site-scene></div></div>
+    <span class="pwf-console-page__mark pwf-spectrum" role="img" aria-label="Pangom"><span aria-hidden="true">P</span><span aria-hidden="true">an</span><span aria-hidden="true">g</span><span aria-hidden="true">om</span></span>
+    <main class="pwf-console-page">
+      <div class="pwf-console">
+        <div class="pwf-console__rail" aria-hidden="true"><span class="pwf-console__chip">SYS</span><span class="pwf-console__chip">403</span><span class="pwf-console__chip"></span><span class="pwf-console__chip"></span></div>
+        <div class="pwf-console__panel" aria-live="polite">
+          <p class="pwf-stage__kicker" data-site-error-part="kicker">403</p>
+          <h1 data-site-error-part="title">Das dürfen Sie nicht sehen.</h1>
+          <p data-site-error-part="body">Diese Ressource ist absichtlich nicht öffentlich.</p>
+          <div class="pwf-console__actions">
+            <a class="pwf-console__button pwf-console__button--primary" href="./" data-site-error-part="ok">OK — zur Startseite</a>
+            <button class="pwf-console__button pwf-console__button--ghost" type="button" data-site-error-part="escalate" hidden></button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="pwf-halt" role="alert" hidden></div>
+  </div>
+</body>
+</html>

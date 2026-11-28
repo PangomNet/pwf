@@ -33,13 +33,19 @@ export function applyPreferences(value, root = document.documentElement) {
 /**
  * Create an opt-in persistence controller.
  * The storage object only needs getItem/setItem/removeItem methods.
+ * Without storage, or when storage fails, values are kept in memory for the
+ * lifetime of the controller.
  */
 export function createPreferenceController({
   root = document.documentElement,
   storage = null,
   storageKey = 'pwf.preferences'
 } = {}) {
+  // Holds the current values only while they are not safely in storage.
+  let unsaved = null;
+
   function read() {
+    if (unsaved) return { ...unsaved };
     if (!storage) return { ...DEFAULT_PREFERENCES };
     try {
       return normalizePreferences(JSON.parse(storage.getItem(storageKey) || '{}'));
@@ -50,12 +56,23 @@ export function createPreferenceController({
 
   function set(value, { persist = Boolean(storage) } = {}) {
     const next = applyPreferences({ ...read(), ...value }, root);
-    if (persist && storage) storage.setItem(storageKey, JSON.stringify(next));
-    return next;
+    unsaved = next;
+    if (persist && storage) {
+      try {
+        storage.setItem(storageKey, JSON.stringify(next));
+        unsaved = null;
+      } catch { /* Quota or privacy mode: keep the values in memory. */ }
+    }
+    return { ...next };
   }
 
   function clear() {
-    if (storage) storage.removeItem(storageKey);
+    unsaved = null;
+    try {
+      storage?.removeItem(storageKey);
+    } catch {
+      unsaved = { ...DEFAULT_PREFERENCES };
+    }
     return applyPreferences(DEFAULT_PREFERENCES, root);
   }
 

@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "the-player",
+  "name": "The Player",
+  "description": "Translucent charcoal player chrome with teal controls.",
+  "category": "media",
+  "tags": [
+    "media-player-heritage",
+    "teal"
+  ],
+  "removable": true,
+  "provenance": "Rebuilt in PWF from a design of the oOPlay/PanPlay player (engine/style/theme/default.php).",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "the-player.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

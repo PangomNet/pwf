@@ -110,11 +110,11 @@
 
 @media (max-width: 64rem) {
   .showcase-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .showcase-layout { grid-template-columns: 1fr; }
-  .showcase-nav-wrap { position: static; }
+  .showcase-layout { grid-template-columns: minmax(0, 1fr); }
+  .showcase-nav-wrap { position: static; min-width: 0; }
   .showcase-nav {
-    width: max-content;
-    min-width: 100%;
+    width: 100%;
+    overflow-x: auto;
     grid-auto-flow: column;
     grid-auto-columns: max-content;
   }
@@ -126,3 +126,8 @@
   .showcase-section { border-inline: 0; border-radius: 0; margin-inline: -1rem; }
   .showcase-variant-grid { grid-template-columns: 1fr; }
 }
+
+/* Motion library stage: effects may leave the box, so it clips without scrolling. */
+.showcase-motion-stage { display: grid; min-height: 14rem; place-items: center; overflow: clip; border: 1px dashed var(--pwf-color-border); border-radius: var(--pwf-radius-md); }
+.showcase-motion-target { display: grid; width: min(13rem, 70%); min-height: 6.5rem; place-items: center; border-radius: var(--pwf-radius-md); padding: 1rem; background: var(--pwf-color-accent); color: var(--pwf-color-on-accent); text-align: center; }
+.showcase-motion-group h3 { margin: 0 0 .4rem; font-size: .8rem; }

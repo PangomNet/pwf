@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "experience",
+  "name": "Experience",
+  "description": "Sunny hills, bright blue title bars and warm dialog faces; night edition in dark.",
+  "category": "retro",
+  "tags": [
+    "media-player-heritage",
+    "retro"
+  ],
+  "removable": true,
+  "provenance": "Rebuilt in PWF from a design of the oOPlay/PanPlay player (engine/style/theme/winxp).",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "experience.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "variants": [
+    {
+      "id": "blue",
+      "name": "Blau"
+    },
+    {
+      "id": "olive",
+      "name": "Olivgrün"
+    },
+    {
+      "id": "silver",
+      "name": "Silber"
+    }
+  ]
+}

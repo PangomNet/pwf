@@ -1,7 +1,8 @@
-import { PWF_VERSION, applyPreferences, createThemeManager, getThemeModeState, initLaunchers, initPwf, openDialog } from '../../dist/pwf.js';
+import { PWF_VERSION, createPreferenceController, createThemeManager, getThemeModeState, initLaunchers, initPreferenceControls, initPwf, initShellMenus, openDialog } from '../../dist/pwf.js';
 import { SHOWCASE_THEMES } from './themes.js';
 
 initPwf();
+initShellMenus();
 
 let launcherStorage = null;
 try { launcherStorage = window.localStorage; } catch { /* The launcher also works in memory. */ }
@@ -17,13 +18,55 @@ const themeManager = createThemeManager({ root, document, baseUrl: import.meta.u
 SHOWCASE_THEMES.forEach((theme) => themeManager.register(theme));
 const linkedThemeId = new URLSearchParams(window.location.search).get('theme');
 if (linkedThemeId && themeManager.get(linkedThemeId)) themeManager.apply(linkedThemeId);
-const preferences = {
+// The showcase injects no storage, so preferences last until the page is left.
+const preferenceController = createPreferenceController({ root });
+const initialPreferences = preferenceController.set({
   colorScheme: root.dataset.pwfColorScheme || 'auto',
   contrast: root.dataset.pwfContrast || 'auto',
   motion: root.dataset.pwfMotion || 'auto',
   scale: Number.parseFloat(getComputedStyle(root).getPropertyValue('--pwf-ui-scale')) || 1
+});
+let requestedColorScheme = initialPreferences.colorScheme;
+const preferenceControls = initPreferenceControls(document, { controller: preferenceController });
+document.addEventListener('pwf:preference-change', (event) => {
+  if (event.detail.key === 'colorScheme') requestedColorScheme = event.detail.preferences.colorScheme;
+});
+
+const THEME_GROUPS = {
+  core: 'PWF Core', brand: 'Marke', media: 'Media', style: 'Stil', retro: 'Retro',
+  expressive: 'Ausgefallen', artwork: 'Artwork', seasonal: 'Saisonal'
 };
-let requestedColorScheme = preferences.colorScheme;
+
+/** Add a labelled variant field right after the field that holds a theme picker. */
+function createVariantField(themeControl) {
+  const themeField = themeControl.closest('label') || themeControl;
+  const quick = themeField.classList.contains('pwf-quick-setting');
+  const row = themeControl.closest('.pwf-setting-row');
+  const field = document.createElement('label');
+  field.className = quick ? 'pwf-quick-setting' : 'pwf-field';
+  const caption = document.createElement('span');
+  caption.className = row ? 'pwf-label pwf-visually-hidden' : 'pwf-label';
+  caption.textContent = 'Variation';
+  const picker = document.createElement('select');
+  picker.className = 'pwf-select';
+  picker.dataset.shellVariant = '';
+  field.append(caption, picker);
+  if (row) {
+    const variantRow = document.createElement('div');
+    variantRow.className = 'pwf-setting-row';
+    const text = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = 'Variation';
+    const hint = document.createElement('p');
+    hint.textContent = 'Weitere Ausführungen des Themes, jede in Hell und Dunkel.';
+    text.append(title, hint);
+    variantRow.append(text, field);
+    row.insertAdjacentElement('afterend', variantRow);
+  } else {
+    themeField.insertAdjacentElement('afterend', field);
+  }
+  return picker;
+}
 
 function syncControls(selector, value, source) {
   document.querySelectorAll(selector).forEach((control) => {
@@ -32,21 +75,25 @@ function syncControls(selector, value, source) {
 }
 
 document.querySelectorAll('[data-shell-theme]').forEach((control) => {
-  const groups = new Map();
   control.replaceChildren();
-  SHOWCASE_THEMES.forEach((theme) => {
-    if (!groups.has(theme.category)) {
-      const group = document.createElement('optgroup');
-      group.label = theme.category === 'core' ? 'PWF Core' : theme.category === 'seasonal' ? 'Saisonal' : theme.category === 'media' ? 'Media' : theme.category === 'artwork' ? 'Artwork' : theme.category === 'legacy' ? 'PanPlay Archiv' : 'Marke';
-      groups.set(theme.category, group);
-      control.append(group);
-    }
-    const option = document.createElement('option');
-    option.value = theme.id;
-    option.textContent = theme.name;
-    groups.get(theme.category).append(option);
+  Object.entries(THEME_GROUPS).forEach(([category, label]) => {
+    const themes = SHOWCASE_THEMES.filter((theme) => theme.category === category);
+    if (!themes.length) return;
+    const group = document.createElement('optgroup');
+    group.label = label;
+    themes.forEach((theme) => {
+      const option = document.createElement('option');
+      option.value = theme.id;
+      option.textContent = theme.name;
+      group.append(option);
+    });
+    control.append(group);
   });
   control.value = root.dataset.pwfTheme || 'standard';
+  const variantPicker = createVariantField(control);
+  variantPicker.addEventListener('change', () => {
+    themeManager.apply(root.dataset.pwfTheme, { variant: variantPicker.value });
+  });
   control.addEventListener('change', (event) => {
     const theme = themeManager.apply(event.target.value);
     applyThemeMode(theme);
@@ -56,15 +103,16 @@ document.querySelectorAll('[data-shell-theme]').forEach((control) => {
 
 function applyThemeMode(theme) {
   const state = getThemeModeState(theme, requestedColorScheme);
-  preferences.colorScheme = state.resolved;
-  applyPreferences(preferences, root);
+  preferenceController.set({ colorScheme: state.resolved });
+  preferenceControls.sync();
   root.dataset.pwfThemeMode = state.locked ? 'fixed' : 'adaptive';
-  document.querySelectorAll('[data-shell-color-scheme]').forEach((control) => {
-    control.value = state.resolved;
+  document.querySelectorAll('[data-pwf-pref="colorScheme"]').forEach((control) => {
     control.disabled = state.locked;
     control.setAttribute('aria-description', state.locked
       ? `Dieses Theme besitzt nur die feste ${state.resolved === 'dark' ? 'dunkle' : 'helle'} Originaldarstellung.`
       : 'Das Theme unterstützt helle, dunkle und automatische Darstellung.');
+    // Footer buttons explain the lock through aria-description alone.
+    if (control.tagName !== 'SELECT') return;
     let hint = control.parentElement?.querySelector('[data-shell-theme-mode-status]');
     if (!hint && control.parentElement) {
       hint = document.createElement('small');
@@ -78,48 +126,27 @@ function applyThemeMode(theme) {
   });
 }
 
-document.querySelectorAll('[data-shell-color-scheme]').forEach((control) => {
-  control.value = preferences.colorScheme;
-  control.addEventListener('change', (event) => {
-    requestedColorScheme = event.target.value;
-    preferences.colorScheme = getThemeModeState(themeManager.get(root.dataset.pwfTheme), requestedColorScheme).resolved;
-    applyPreferences(preferences, root);
-    syncControls('[data-shell-color-scheme]', preferences.colorScheme, event.target);
+function syncVariantPickers(theme, current) {
+  document.querySelectorAll('[data-shell-variant]').forEach((picker) => {
+    const variants = theme?.variants || [];
+    // The field stays visible so the order theme, variant, color scheme never jumps.
+    picker.disabled = !variants.length;
+    picker.replaceChildren(...(variants.length ? variants : [{ id: '', name: 'Standard' }]).map((variant) => {
+      const option = document.createElement('option');
+      option.value = variant.id;
+      option.textContent = variant.name;
+      return option;
+    }));
+    if (current) picker.value = current;
   });
-});
+}
+root.addEventListener('pwf:theme-change', (event) => syncVariantPickers(event.detail.manifest, event.detail.variant));
+const linkedVariant = new URLSearchParams(window.location.search).get('variant');
+const activeTheme = themeManager.get(root.dataset.pwfTheme || 'standard');
+if (activeTheme?.variants) themeManager.apply(activeTheme.id, { variant: linkedVariant || undefined });
+syncVariantPickers(activeTheme, root.dataset.pwfThemeVariant);
 
-applyThemeMode(themeManager.get(root.dataset.pwfTheme || 'standard'));
-
-document.querySelectorAll('[data-shell-scale]').forEach((control) => {
-  control.value = String(preferences.scale);
-  control.addEventListener('input', (event) => {
-    preferences.scale = Number.parseFloat(event.target.value);
-    applyPreferences(preferences, root);
-    syncControls('[data-shell-scale]', event.target.value, event.target);
-  });
-});
-
-document.querySelectorAll('[data-shell-contrast]').forEach((control) => {
-  control.checked = preferences.contrast === 'more';
-  control.addEventListener('change', (event) => {
-    preferences.contrast = event.target.checked ? 'more' : 'standard';
-    applyPreferences(preferences, root);
-    document.querySelectorAll('[data-shell-contrast]').forEach((item) => {
-      if (item !== event.target) item.checked = event.target.checked;
-    });
-  });
-});
-
-document.querySelectorAll('[data-shell-motion]').forEach((control) => {
-  control.checked = preferences.motion === 'reduce';
-  control.addEventListener('change', (event) => {
-    preferences.motion = event.target.checked ? 'reduce' : 'full';
-    applyPreferences(preferences, root);
-    document.querySelectorAll('[data-shell-motion]').forEach((item) => {
-      if (item !== event.target) item.checked = event.target.checked;
-    });
-  });
-});
+applyThemeMode(activeTheme);
 
 document.querySelectorAll('[data-shell-layout]').forEach((control) => {
   control.value = app?.dataset.pwfLayoutMode || 'normal';
@@ -164,17 +191,4 @@ document.addEventListener('keydown', (event) => {
     openDialog(searchDialog, trigger);
     searchInput?.focus();
   }
-
-  if (event.key === 'Escape') {
-    document.querySelectorAll('.pwf-app__mobile-pages[open]').forEach((details) => {
-      details.open = false;
-      details.querySelector('summary')?.focus();
-    });
-  }
-});
-
-document.addEventListener('click', (event) => {
-  document.querySelectorAll('.pwf-app__mobile-pages[open]').forEach((details) => {
-    if (!details.contains(event.target)) details.open = false;
-  });
 });

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "paper",
+  "name": "Paper",
+  "description": "Layered sheets, elevation shadows, a colored app bar, ink ripples and underlined fields.",
+  "category": "style",
+  "tags": [
+    "style",
+    "elevation"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF theme following the visual conventions of Material Design; contains no Google code, fonts, icons, or assets.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "paper.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "variants": [
+    {
+      "id": "indigo",
+      "name": "Indigo"
+    },
+    {
+      "id": "teal",
+      "name": "Teal"
+    },
+    {
+      "id": "deep-orange",
+      "name": "Dunkelorange"
+    },
+    {
+      "id": "pink",
+      "name": "Pink"
+    }
+  ]
+}

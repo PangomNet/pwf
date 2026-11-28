@@ -1,0 +1,55 @@
+/*
+ * Opt-in motion utilities. Add .pwf-motion plus one effect. Entrances use
+ * fill-mode backwards, so no transform stays behind to affect sticky or fixed
+ * descendants. Reduced motion removes durations and delays.
+ */
+.pwf-motion {
+  animation-duration: var(--pwf-motion-duration, 0.5s);
+  animation-delay: var(--pwf-motion-delay, 0s);
+  animation-timing-function: var(--pwf-motion-easing, cubic-bezier(0.16, 1, 0.3, 1));
+  animation-fill-mode: backwards;
+}
+
+.pwf-motion--fade-in { animation-name: pwf-fade-in; }
+.pwf-motion--rise-in { animation-name: pwf-rise-in; }
+.pwf-motion--slide-in-start { animation-name: pwf-slide-in-start; }
+.pwf-motion--slide-in-end { animation-name: pwf-slide-in-end; }
+.pwf-motion--zoom-in { animation-name: pwf-zoom-in; }
+.pwf-motion--flip-in { animation-name: pwf-flip-in; }
+.pwf-motion--pop-in { animation-name: pwf-pop-in; }
+/* Attention effects stop on their own; endless movement would need a pause control. */
+.pwf-motion--pulse { animation-name: pwf-pulse; animation-iteration-count: 3; }
+.pwf-motion--shake { animation-name: pwf-shake; }
+
+.pwf-motion-stagger > * { animation-delay: calc(var(--pwf-motion-delay, 0s) + var(--pwf-motion-order, 0) * var(--pwf-motion-step, 0.06s)); }
+.pwf-motion-stagger > :nth-child(2) { --pwf-motion-order: 1; }
+.pwf-motion-stagger > :nth-child(3) { --pwf-motion-order: 2; }
+.pwf-motion-stagger > :nth-child(4) { --pwf-motion-order: 3; }
+.pwf-motion-stagger > :nth-child(5) { --pwf-motion-order: 4; }
+.pwf-motion-stagger > :nth-child(6) { --pwf-motion-order: 5; }
+.pwf-motion-stagger > :nth-child(7) { --pwf-motion-order: 6; }
+.pwf-motion-stagger > :nth-child(8) { --pwf-motion-order: 7; }
+.pwf-motion-stagger > :nth-child(n + 9) { --pwf-motion-order: 8; }
+
+@keyframes pwf-fade-in { from { opacity: 0; } }
+@keyframes pwf-rise-in { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes pwf-slide-in-start { from { opacity: 0; translate: -2.5rem 0; } }
+@keyframes pwf-slide-in-end { from { opacity: 0; translate: 2.5rem 0; } }
+@keyframes pwf-zoom-in { from { opacity: 0; scale: 0.82; } }
+@keyframes pwf-flip-in { from { opacity: 0; transform: perspective(60rem) rotateY(-70deg); } }
+@keyframes pwf-pop-in { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.06; } 100% { scale: 1; } }
+@keyframes pwf-pulse { 50% { scale: 1.06; } }
+@keyframes pwf-shake {
+  10%, 90% { translate: -0.1rem 0; }
+  20%, 80% { translate: 0.2rem 0; }
+  30%, 50%, 70% { translate: -0.4rem 0; }
+  40%, 60% { translate: 0.4rem 0; }
+}
+
+[data-pwf-motion="reduce"] .pwf-motion,
+[data-pwf-motion="reduce"] .pwf-motion-stagger > * { animation-delay: 0s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pwf-motion,
+  .pwf-motion-stagger > * { animation-delay: 0s !important; }
+}

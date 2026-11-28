@@ -40,11 +40,13 @@ Preferences are independent axes:
 `--pwf-ui-scale` to the document root. It does not persist them.
 `createPreferenceController()` only persists when the application explicitly
 injects a storage adapter. Consent policy therefore remains under application
-control, and the foundation never writes cookies.
+control, and the foundation never writes cookies. Without an adapter, or when
+the adapter throws, the controller keeps values in memory until the page is left.
 
 Automatic modes follow operating-system media queries only when the active
-theme manifest lists both `light` and `dark` in `modes`. A single-mode theme is
-a fixed composition: `getThemeModeState()` resolves every request to that one
+theme manifest lists both `light` and `dark` in `modes`, which the manifest
+schema requires for every theme and variant. For tolerance toward foreign
+manifests with one mode, `getThemeModeState()` resolves every request to that one
 mode, and controls offering an unavailable mode should be disabled. This avoids
 mixing core dark tokens with historical light chrome or vice versa. Explicit
 increased contrast and reduced motion still take precedence over decorative
@@ -56,8 +58,14 @@ A theme overrides tokens and may add fully scoped presentation rules under one
 `data-pwf-theme` selector. It cannot change required markup, initialize
 behavior, or disable accessibility preferences.
 Deleting a theme file leaves the neutral core usable. Theme metadata follows
-`schemas/theme.schema.json`, allowing a future App Center and documentation site
+`pwf/schemas/theme.schema.json`, allowing a future App Center and documentation site
 to list compatibility without executing theme code.
+
+## Display controls
+
+`initPreferenceControls()` binds `data-pwf-pref` controls to a controller. It
+is not part of `initPwf()` because the application chooses storage first. See
+[Display controls](components/foundation.md#display-controls).
 
 ## Layout
 
@@ -71,8 +79,15 @@ the framework does not infer it from content.
 `initDialogs()` connects controls marked with `data-pwf-dialog-open` or
 `data-pwf-dialog-close` to a named dialog. Opening records the trigger, uses the
 native modal API when available, and moves focus to the first useful control.
+A `data-pwf-dialog-maximize` button toggles a full-screen presentation without
+reopening the dialog. See the [framed dialog](components/foundation.md#framed-dialog)
+for the initial focus order.
 Closing returns focus to the original trigger. The fallback exposes a dialog-like
 element with `open` and `aria-modal` when the native API is absent.
+
+Backdrop closing requires the press and the release on the backdrop. Dialogs
+with `data-pwf-confirm-dirty` ask before discarding changed form controls; see
+the [dialog recipe](components/foundation.md#dialog) for the exact limits.
 
 ## Tabs and keyboard behavior
 

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "chunky-90s",
+  "name": "Chunky 90s",
+  "description": "System grey, navy selection and outset or inset borders.",
+  "category": "retro",
+  "tags": [
+    "media-player-heritage",
+    "retro"
+  ],
+  "removable": true,
+  "provenance": "Rebuilt in PWF from a design of the oOPlay/PanPlay player (engine/style/theme/win9x).",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "chunky-90s.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "features": [
+    "groupbox"
+  ],
+  "variants": [
+    {
+      "id": "standard",
+      "name": "Standard"
+    },
+    {
+      "id": "spruce",
+      "name": "Fichte"
+    },
+    {
+      "id": "rose",
+      "name": "Rose"
+    },
+    {
+      "id": "brick",
+      "name": "Ziegel"
+    }
+  ]
+}

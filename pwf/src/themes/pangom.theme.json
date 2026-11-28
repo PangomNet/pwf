@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "pangom",
+  "name": "Pangom",
+  "description": "The look of pangom.net: deep space with four planet colors in dark mode, warm paper white in light mode.",
+  "category": "brand",
+  "tags": ["pangom", "space", "expressive"],
+  "removable": true,
+  "provenance": "First-party Pangom design language drawn with CSS; no fonts, images, or third-party code are included.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": ["pangom.css"],
+  "modes": ["light", "dark"],
+  "variants": [
+    { "id": "red", "name": "Mars-Rot" },
+    { "id": "blue", "name": "Erd-Blau" },
+    { "id": "green", "name": "Wald-Grün" },
+    { "id": "lime", "name": "Kometen-Gelb" }
+  ]
+}

@@ -5,8 +5,8 @@ preserves the application geometry and interaction density proven in the ONA
 Monitor while keeping the framework independent of ONA branding, routes,
 cookies, regional data, and application content.
 
-The source of truth is `src/themes/standard.css` for tokens and
-`src/shell/*.css` for public component geometry. The executable reference is
+The source of truth is `pwf/src/themes/standard.css` for tokens and
+`pwf/src/shell/*.css` for public component geometry. The executable reference is
 `examples/shell/index.html`.
 
 ## Fixed shell geometry
@@ -69,6 +69,6 @@ without JavaScript.
 ## Change rule
 
 A public change to any value or selector described here requires an update to
-this document, `docs/components/shell.md`, `catalog/components.json`, the shell
+this document, `docs/components/shell.md`, `pwf/catalog/components.json`, the shell
 reference, and the build tests. Visual checks cover desktop and narrow layouts
 before publishing.

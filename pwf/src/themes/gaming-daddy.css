@@ -1,0 +1,109 @@
+/*
+ * Gaming Daddy: floating violet pills on a near-black stage, heavy capitals and gradient heading bars.
+ * Light and dark variants follow data-pwf-color-scheme through light-dark().
+ */
+[data-pwf-theme="gaming-daddy"] {
+  --pwf-color-accent: light-dark(#4a2fe0, #5a47f5);
+  --pwf-color-accent-hover: light-dark(#3a22bd, #6d5cff);
+  --pwf-color-on-accent: #ffffff;
+  --pwf-color-canvas: light-dark(#f4f3fb, #17171c);
+  --pwf-color-canvas-accent: light-dark(rgba(99,82,251,.14), rgba(99,82,251,.2));
+  --pwf-color-surface: light-dark(rgba(255,255,255,.94), rgba(34,33,53,.92));
+  --pwf-color-surface-solid: light-dark(#ffffff, #222135);
+  --pwf-color-surface-muted: light-dark(#e9e7fb, #2f2e49);
+  --pwf-color-text: light-dark(#1c133f, #f3f2f7);
+  --pwf-color-text-muted: light-dark(#4a4370, #c6c4dc);
+  --pwf-color-border: light-dark(rgba(74,47,224,.2), rgba(142,138,255,.25));
+  --pwf-color-focus: light-dark(#4a2fe0, #b4b2ff);
+  --pwf-color-danger: light-dark(#bd1648, #ff7f99);
+  --pwf-color-on-danger: light-dark(#ffffff, #2b0510);
+  --pwf-color-warning: light-dark(#8a5300, #ffd43b);
+  --pwf-color-on-warning: light-dark(#ffffff, #171717);
+  --pwf-color-success: light-dark(#1a6b40, #63e6be);
+  --pwf-color-on-success: light-dark(#ffffff, #06291d);
+  --pwf-color-info: light-dark(#0a5d87, #8ed0f7);
+  --pwf-color-backdrop: light-dark(rgba(20,26,34,.5), rgba(0,0,0,.72));
+  --pwf-shell-header: light-dark(rgba(244,243,251,.9), rgba(23,23,28,.88));
+  --pwf-shell-stage: light-dark(rgba(244,243,251,.7), rgba(23,23,28,.62));
+  --pwf-shell-footer: light-dark(#e9e7fb, #121216);
+  --pwf-shell-divider: light-dark(#dedbf8, #1c133f);
+  --pwf-font-sans: Gabarito, "Nunito Sans", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --pwf-font-display: "Argentum Sans", Montserrat, Gabarito, "Segoe UI Black", "Arial Black", sans-serif;
+  --pwf-radius-sm: .5rem;
+  --pwf-radius-md: .72rem;
+  --pwf-radius-lg: 1.02rem;
+  --pwf-blur-surface: 16px;
+  --pwf-shadow-sm: 0 4px 12px light-dark(rgba(40,20,120,.12), rgba(0,0,0,.35));
+  --pwf-shadow-md: 0 14px 34px light-dark(rgba(40,20,120,.2), rgba(0,0,0,.55));
+  --gd-glass: light-dark(rgba(112,92,230,.16), rgba(61,39,150,.45));
+  --gd-ring: light-dark(rgba(74,47,224,.28), rgba(142,138,255,.28));
+  --gd-lilac: light-dark(#dcdfff, #d1d4ff);
+}
+html[data-pwf-theme="gaming-daddy"] body { background: radial-gradient(ellipse 60% 40% at 12% 0%, light-dark(rgba(99,82,251,.2), rgba(99,82,251,.22)), transparent 70%), radial-gradient(ellipse 45% 35% at 95% 30%, light-dark(rgba(240,76,111,.1), rgba(240,76,111,.09)), transparent 70%), radial-gradient(circle at 25% 35%, light-dark(rgba(74,47,224,.16), rgba(142,138,255,.14)) 0 2px, transparent 3px) 0 0 / 7.5rem 6.5rem, radial-gradient(circle at 75% 80%, light-dark(rgba(74,47,224,.1), rgba(255,255,255,.07)) 0 3px, transparent 4px) 0 0 / 11rem 9rem, var(--pwf-color-canvas); background-attachment: fixed; }
+[data-pwf-theme="gaming-daddy"] .pwf-app { background: transparent; }
+[data-pwf-theme="gaming-daddy"] .pwf-app__stage { border: 0; box-shadow: none; }
+
+/* Header: navigation floats as separate glass pills above the page. */
+[data-pwf-theme="gaming-daddy"] .pwf-app__header { border-bottom: 2px solid transparent; background: light-dark(rgba(244,243,251,.92), rgba(23,23,28,.92)); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__brand { font-family: var(--pwf-font-display); font-weight: 900; letter-spacing: -.02em; }
+[data-pwf-theme="gaming-daddy"] .pwf-app__tabs { align-items: center; gap: .4rem; }
+[data-pwf-theme="gaming-daddy"] .pwf-app__tab { height: 2.15rem; border: 1px solid var(--gd-ring); border-radius: 999px; margin: 0; padding-inline: 1rem; background: var(--gd-glass); color: var(--pwf-color-text); font-weight: 700; backdrop-filter: blur(16px) saturate(1.5); -webkit-backdrop-filter: blur(16px) saturate(1.5); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__tab:hover { border-color: #8e8aff; color: var(--pwf-color-text); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__tab:is([aria-current="page"], [data-pwf-current="true"]) { border: 1px solid #8e8aff; background: linear-gradient(180deg, #6352fb, #512cec); color: #ffffff; box-shadow: 0 0 0 3px rgba(99,82,251,.22), 0 6px 18px rgba(81,44,236,.45); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__tab-menu { border-color: var(--gd-ring); border-radius: 1rem; }
+[data-pwf-theme="gaming-daddy"] .pwf-app__action { width: 2.15rem; height: 2.15rem; border: 1px solid var(--gd-ring); border-radius: 50%; background: var(--gd-glass); color: var(--pwf-color-text); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__action:hover { background: #512cec; color: #ffffff; }
+[data-pwf-theme="gaming-daddy"] .pwf-app__mobile-pages { align-items: center; }
+[data-pwf-theme="gaming-daddy"] .pwf-app__mobile-pages summary { height: 2.4rem; border: 1px solid var(--gd-ring); border-radius: 999px; margin: 0; background: var(--gd-glass); color: var(--pwf-color-text); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__subbar { border-bottom: 1px solid var(--pwf-color-border); background: var(--pwf-shell-header); }
+
+/* Headings: heavy capitals, gradient bars under section titles. */
+[data-pwf-theme="gaming-daddy"] :is(h1, .pwf-showcase__title) { font-family: var(--pwf-font-display); font-weight: 900; letter-spacing: -.01em; text-transform: uppercase; }
+[data-pwf-theme="gaming-daddy"] :is(h2, .pwf-panel__title) { font-family: var(--pwf-font-display); font-weight: 900; }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-section-heading h2, .showcase-section__heading h2, .pwf-settings-section__heading h2, .pwf-panel__title, .pwf-markdown h2) { width: fit-content; max-width: 100%; padding-block-end: .45rem; background: linear-gradient(90deg, #3c9d79, #00d3cf 35%, #65e8c7 62%, transparent) left bottom / 100% .28rem no-repeat; }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-settings-section__heading h2, .pwf-markdown h2) { background: linear-gradient(90deg, #9d8f3c, #d3b700 35%, #e8db65 62%, transparent) left bottom / 100% .28rem no-repeat; }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-dialog, .pwf-overlay, .pwf-sheet) :is(h2, .pwf-panel__title) { background: none; padding-block-end: 0; }
+
+[data-pwf-theme="gaming-daddy"] :is(.pwf-page-hero, .pwf-hero) { border: 1px solid var(--gd-ring); border-radius: 1.45rem; background: linear-gradient(to top, light-dark(rgba(255,255,255,.96), rgba(23,23,28,.96)) 18%, transparent 115%), radial-gradient(ellipse 70% 90% at 80% 0%, light-dark(rgba(99,82,251,.35), rgba(99,82,251,.5)), transparent 70%), linear-gradient(135deg, light-dark(#d9d6ff, #2a1d63), light-dark(#f1ecff, #1c133f)); box-shadow: var(--pwf-shadow-md); }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-card, .pwf-panel, .pwf-nav-card, .pwf-info-card, .pwf-settings-section, .pwf-settings-nav, .pwf-empty) { border: 1px solid var(--pwf-color-border); border-radius: var(--pwf-radius-lg); background: var(--pwf-color-surface); box-shadow: var(--pwf-shadow-sm); }
+[data-pwf-theme="gaming-daddy"] .pwf-nav-card { transition: translate .18s ease, border-color .18s ease, box-shadow .18s ease; }
+[data-pwf-theme="gaming-daddy"] .pwf-nav-card:hover { translate: 0 -.2rem; border-color: #8e8aff; box-shadow: 0 0 0 2px rgba(142,138,255,.45), var(--pwf-shadow-md); }
+[data-pwf-theme="gaming-daddy"] .pwf-card__header { border-bottom: 1px solid var(--pwf-color-border); background: var(--pwf-color-surface-muted); font-family: var(--pwf-font-display); font-weight: 700; }
+
+[data-pwf-theme="gaming-daddy"] .pwf-button { border-radius: var(--pwf-radius-md); font-weight: 700; }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)) { border: 1px solid #8e8aff; background: linear-gradient(180deg, #5a47f5, #4a2fe0); color: #ffffff; box-shadow: 0 4px 14px rgba(81,44,236,.4); }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)):hover { background: linear-gradient(180deg, #5f4cf7, #512cec); box-shadow: 0 0 0 3px rgba(142,138,255,.3), 0 6px 18px rgba(81,44,236,.5); }
+[data-pwf-theme="gaming-daddy"] .pwf-button--secondary { border: 1px solid var(--gd-lilac); background: var(--gd-lilac); color: #1c133f; }
+[data-pwf-theme="gaming-daddy"] .pwf-button--secondary:hover { background: #ffffff; }
+[data-pwf-theme="gaming-daddy"] .pwf-button--quiet { color: light-dark(#4a2fe0, #b4b2ff); }
+
+[data-pwf-theme="gaming-daddy"] :is(.pwf-input, .pwf-select, .pwf-textarea, .pwf-file) { border: 1px solid var(--gd-ring); background: light-dark(#ffffff, #17171c); color: var(--pwf-color-text); }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-input, .pwf-select, .pwf-textarea):focus { border-color: #8e8aff; box-shadow: 0 0 0 .2rem rgba(142,138,255,.3); }
+[data-pwf-theme="gaming-daddy"] .pwf-search-field { border-radius: 999px; background: var(--gd-glass); }
+[data-pwf-theme="gaming-daddy"] .pwf-badge { border-radius: 999px; }
+[data-pwf-theme="gaming-daddy"] .pwf-badge:not(.pwf-badge--success, .pwf-badge--warning, .pwf-badge--danger) { border-color: var(--gd-ring); background: rgba(0,0,0,.75); color: #ffffff; }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-dropdown__menu, .pwf-accordion__item, .pwf-list-group__item, .pwf-table, .pwf-tabs__list) { border-color: var(--pwf-color-border); background: var(--pwf-color-surface-solid); color: var(--pwf-color-text); }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-dropdown__menu a, .pwf-dropdown__menu button):hover,
+[data-pwf-theme="gaming-daddy"] .pwf-accordion__item[open] summary { background: var(--pwf-color-surface-muted); color: var(--pwf-color-text); }
+[data-pwf-theme="gaming-daddy"] .pwf-tabs__tab { border: 1px solid transparent; border-radius: 999px; }
+[data-pwf-theme="gaming-daddy"] .pwf-tabs__tab[aria-selected="true"] { border-color: #8e8aff; background: #512cec; color: #ffffff; }
+[data-pwf-theme="gaming-daddy"] .pwf-table th { background: var(--pwf-color-surface-muted); font-family: var(--pwf-font-display); text-transform: uppercase; }
+[data-pwf-theme="gaming-daddy"] .pwf-progress { background: light-dark(#dedbf8, #0f0f13); }
+[data-pwf-theme="gaming-daddy"] .pwf-progress__bar:not([data-pwf-tone]) { background: linear-gradient(90deg, #512cec, #8e8aff 60%, #f04c6f); }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-dialog, .pwf-overlay, .pwf-sheet) { border: 1px solid var(--gd-ring); border-radius: 1.2rem; background: var(--pwf-color-surface-solid); color: var(--pwf-color-text); box-shadow: var(--pwf-shadow-md); }
+[data-pwf-theme="gaming-daddy"] .pwf-player { border: 1px solid var(--gd-ring); border-radius: var(--pwf-radius-lg); background: #000000; color: #ffffff; box-shadow: var(--pwf-shadow-md); }
+[data-pwf-theme="gaming-daddy"] .pwf-player__controls { background: linear-gradient(to top, rgba(0,0,0,.92), rgba(34,33,53,.85)); color: #f3f2f7; }
+[data-pwf-theme="gaming-daddy"] .pwf-player__button { border: 1px solid #8e8aff; border-radius: 50%; background: #512cec; color: #ffffff; }
+[data-pwf-theme="gaming-daddy"] .pwf-player__button[data-pwf-media-play] { border-color: #ff9db1; background: #c9184f; }
+[data-pwf-theme="gaming-daddy"] :is(.pwf-player__meta, .pwf-player__queue button) { border-color: var(--pwf-color-border); background: var(--pwf-color-surface-solid); color: var(--pwf-color-text); }
+
+[data-pwf-theme="gaming-daddy"] .pwf-app__framework-divider { height: 2.4rem; border: 0; background: radial-gradient(circle, #6352fb 0 100%, transparent 100%) 1.2rem .35rem / .45rem .45rem no-repeat, radial-gradient(circle, #8e8aff 0 100%, transparent 100%) 3.6rem 1.1rem / .3rem .3rem no-repeat, radial-gradient(circle, #512cec 0 100%, transparent 100%) 6.1rem .7rem / .55rem .55rem no-repeat; background-color: transparent; }
+[data-pwf-theme="gaming-daddy"] .pwf-app__framework-divider span { opacity: 1; border-radius: 999px; padding: .15rem .8rem; background: var(--pwf-color-surface-solid); color: var(--pwf-color-text-muted); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__footer { border-top: 1px solid var(--pwf-color-border); background: radial-gradient(circle, rgba(99,82,251,.5) 0 2px, transparent 3px) .6rem .5rem / 3.4rem 2.6rem, var(--pwf-shell-footer); }
+[data-pwf-theme="gaming-daddy"] .pwf-app__footer-links a:hover { color: light-dark(#4a2fe0, #b4b2ff); }
+[data-pwf-theme="gaming-daddy"] *::-webkit-scrollbar { width: 10px; height: 10px; }
+[data-pwf-theme="gaming-daddy"] *::-webkit-scrollbar-thumb { border-radius: 999px; background: light-dark(#b9b2f5, #434168); }
+[data-pwf-theme="gaming-daddy"] .pwf-brandmark { border: 1px solid var(--gd-ring); border-radius: .72rem; }
+[data-pwf-theme="gaming-daddy"] .pwf-brandmark > span:nth-child(1) { background: #512cec; color: #ffffff; }
+[data-pwf-theme="gaming-daddy"] .pwf-brandmark > span:nth-child(2) { background: light-dark(#ffffff, #222135); color: var(--pwf-color-text); }
+[data-pwf-theme="gaming-daddy"] .pwf-brandmark > span:nth-child(3) { background: #c9184f; color: #ffffff; }

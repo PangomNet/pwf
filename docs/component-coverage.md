@@ -26,7 +26,7 @@ dependency boundaries, and progressive-enhancement rules.
 | Loading and empty | skeleton placeholders, empty state, loader, progress |
 | Overlays | modal dialog, search/launcher overlays, right side-sheet |
 | Add-ons | capability registry, removable Media Player package and queue foundation |
-| Themes | nineteen independently removable packs, including eleven historical PanPlay surface reconstructions, with an on-demand theme manager |
+| Themes | twenty-one independently removable packs, including eleven player designs in light and dark, with an on-demand theme manager |
 
 ## Next coverage groups
 

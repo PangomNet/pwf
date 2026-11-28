@@ -16,7 +16,7 @@
   --pwf-color-text-muted: #6b7280;
   --pwf-color-border: #d1d5db;
   --pwf-color-focus: #2563eb;
-  --pwf-color-success: #22c55e;
+  --pwf-color-success: #22c55e; --pwf-color-on-success: #06291d;
   --pwf-blur-surface: 18px;
   --pwf-radius-sm: 0.5rem;
   --pwf-radius-md: 0.75rem;
@@ -43,7 +43,7 @@
   --pwf-color-text-muted: #9ca3af;
   --pwf-color-border: #222222;
   --pwf-color-focus: #60a5fa;
-  --pwf-color-success: #22c55e;
+  --pwf-color-success: #22c55e; --pwf-color-on-success: #06291d;
   --pwf-shadow-sm: 0 0.125rem 0.4rem rgba(0, 0, 0, 0.24);
   --pwf-shadow-md: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
   --pwf-shell-header: rgba(10, 10, 10, 0.68);
@@ -67,7 +67,7 @@
     --pwf-color-text-muted: #9ca3af;
     --pwf-color-border: #222222;
     --pwf-color-focus: #60a5fa;
-    --pwf-color-success: #22c55e;
+    --pwf-color-success: #22c55e; --pwf-color-on-success: #06291d;
     --pwf-shadow-sm: 0 0.125rem 0.4rem rgba(0, 0, 0, 0.24);
     --pwf-shadow-md: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
     --pwf-shell-header: rgba(10, 10, 10, 0.68);

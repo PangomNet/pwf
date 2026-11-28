@@ -1,0 +1,106 @@
+/*
+ * Showcase card: a branded tile with a full-bleed gradient in 30 colors. It
+ * ignores the page color scheme, so it redefines the tokens its content uses,
+ * including the surface tokens behind glass buttons.
+ */
+.pwf-showcase {
+  --pwf-color-text: #f2faf8;
+  --pwf-color-text-muted: #c9d8d5;
+  --pwf-color-success: #63e6be;
+  --pwf-color-warning: #ffd43b;
+  --pwf-color-danger: #ff8787;
+  --pwf-color-info: #8ccdfb;
+  --pwf-color-surface: rgba(255, 255, 255, 0.14);
+  --pwf-color-surface-solid: #14181d;
+  --pwf-color-border: rgba(255, 255, 255, 0.34);
+  --pwf-color-accent: #ffffff;
+  --pwf-color-accent-hover: #e3ecf2;
+  --pwf-color-on-accent: #10151a;
+  position: relative;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--pwf-radius-lg);
+  padding: var(--pwf-space-5);
+  /* Colors come from the shared tint palette (tint.css); --pwf-showcase-* overrides them. */
+  background: var(--pwf-showcase-background, var(--pwf-tint-background,
+    radial-gradient(circle at 15% 0, var(--pwf-showcase-glow, var(--pwf-tint-glow, #16456f)) 0, transparent 60%),
+    radial-gradient(circle at 92% 100%, var(--pwf-showcase-edge, var(--pwf-tint-edge, #0d2338)) 0, transparent 55%),
+    var(--pwf-showcase-base, var(--pwf-tint-base, #070d14))));
+  color: var(--pwf-color-text);
+  color-scheme: dark;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+a.pwf-showcase { transition: translate var(--pwf-duration-normal), box-shadow var(--pwf-duration-normal); }
+a.pwf-showcase:hover { translate: 0 -0.15rem; box-shadow: var(--pwf-shadow-md); }
+
+
+/* Light tiles keep dark text in every color scheme. */
+.pwf-showcase:is(.pwf-showcase--silver, .pwf-showcase--snow, .pwf-showcase--sand) {
+  --pwf-color-text: #141c27;
+  --pwf-color-text-muted: #3c4757;
+  --pwf-color-success: #14603a;
+  --pwf-color-warning: #7a4700;
+  --pwf-color-danger: #a31b13;
+  --pwf-color-info: #07507d;
+  --pwf-color-surface: rgba(255, 255, 255, 0.66);
+  --pwf-color-surface-solid: #ffffff;
+  --pwf-color-border: rgba(20, 32, 48, 0.28);
+  --pwf-color-accent: #172231;
+  --pwf-color-accent-hover: #2a3a50;
+  --pwf-color-on-accent: #ffffff;
+  border-color: rgba(20, 32, 48, 0.14);
+  color-scheme: light;
+}
+
+.pwf-showcase--pride { --pwf-color-text-muted: #f2e4f5; }
+
+.pwf-showcase__header { display: flex; align-items: center; gap: 0.85rem; margin-block-end: 0.9rem; }
+.pwf-showcase__header > :last-child:not(:nth-child(2)) { margin-inline-start: auto; }
+.pwf-showcase__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.6rem;
+  padding: 0.3rem;
+  background: color-mix(in srgb, var(--pwf-color-text) 10%, transparent);
+  object-fit: contain;
+}
+.pwf-showcase__eyebrow { display: block; margin-block-end: 0.15rem; color: var(--pwf-color-text-muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.pwf-showcase__title { display: block; margin: 0; color: var(--pwf-color-text); font-size: 1.1rem; font-weight: 800; }
+.pwf-showcase__text { margin: 0 0 0.8rem; color: var(--pwf-color-text-muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+.pwf-showcase__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block-start: 0.6rem; }
+.pwf-showcase__tags-label { width: 100%; color: var(--pwf-color-text-muted); font-size: 0.75rem; }
+.pwf-showcase__tag {
+  max-width: 100%;
+  display: inline-flex;
+  border-radius: var(--pwf-radius-pill);
+  padding: 0.25rem 0.7rem;
+  background: color-mix(in srgb, var(--pwf-color-text) 12%, transparent);
+  color: inherit;
+  font-size: 0.78rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a.pwf-showcase__tag:hover { background: color-mix(in srgb, var(--pwf-color-text) 22%, transparent); }
+.pwf-showcase__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1rem; }
+
+[data-pwf-contrast="more"] .pwf-showcase {
+  --pwf-color-text-muted: var(--pwf-color-text);
+  border-color: currentColor;
+  background: var(--pwf-showcase-base, var(--pwf-tint-base, #070d14));
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-pwf-contrast]) .pwf-showcase,
+  :root[data-pwf-contrast="auto"] .pwf-showcase {
+    --pwf-color-text-muted: var(--pwf-color-text);
+    border-color: currentColor;
+    background: var(--pwf-showcase-base, var(--pwf-tint-base, #070d14));
+  }
+}

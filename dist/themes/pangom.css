@@ -1,33 +1,135 @@
+/*
+ * Pangom: the house look of pangom.net. Deep space with four planet colors in
+ * dark mode, warm paper white in light mode. Complete pages outside the app
+ * frame come from the optional Space Stage add-on, which reads the scene colors
+ * declared here.
+ *
+ * Fonts are named, not shipped: an application may provide Inter, IBM Plex Mono,
+ * and its own display face through @font-face or --pwf-font-display.
+ */
 [data-pwf-theme="pangom"] {
-  --pwf-color-accent: #6d3df5;
-  --pwf-color-accent-hover: #5628d7;
-  --pwf-color-on-accent: #ffffff;
-  --pwf-color-canvas: #f2f0fb;
-  --pwf-color-canvas-accent: rgba(170, 255, 218, 0.48);
-  --pwf-color-surface: rgba(255, 255, 255, 0.72);
-  --pwf-radius-md: 1rem;
-  --pwf-radius-lg: 1.5rem;
-  --pwf-shadow-md: 0 1.5rem 4rem rgba(70, 43, 140, 0.2);
+  --pwf-pangom-red: #ed1c24;
+  --pwf-pangom-blue: #1c75bc;
+  --pwf-pangom-green: #39b54a;
+  --pwf-pangom-lime: #c4d600;
+
+  --pwf-color-accent: light-dark(#d3131b, #ff5a61);
+  --pwf-color-accent-hover: light-dark(#ad0f16, #ff7d82);
+  --pwf-color-on-accent: light-dark(#ffffff, #14040a);
+  --pwf-color-canvas: light-dark(#faf9f6, #05050a);
+  --pwf-color-canvas-accent: light-dark(rgba(28,117,188,.07), rgba(80,110,255,.12));
+  --pwf-color-surface: light-dark(rgba(255,255,255,.92), rgba(18,18,28,.86));
+  --pwf-color-surface-solid: light-dark(#ffffff, #0c0c14);
+  --pwf-color-surface-muted: light-dark(#f1efe9, #15151f);
+  --pwf-color-text: light-dark(#111014, #f4f2ec);
+  --pwf-color-text-muted: light-dark(#5a5866, #a5a3a2);
+  --pwf-color-border: light-dark(#e7e4dc, rgba(244,242,236,.14));
+  --pwf-color-focus: light-dark(#165f9c, #7cc4ff);
+  --pwf-color-danger: light-dark(#b3101c, #ff8087);
+  --pwf-color-on-danger: light-dark(#ffffff, #23040a);
+  --pwf-color-warning: light-dark(#7a5200, #e8c547);
+  --pwf-color-on-warning: light-dark(#ffffff, #1a1400);
+  --pwf-color-success: light-dark(#1f6d2b, #5fd06d);
+  --pwf-color-on-success: light-dark(#ffffff, #04170a);
+  --pwf-color-info: light-dark(#165f9c, #6bb6ee);
+  --pwf-color-backdrop: light-dark(rgba(17,16,20,.42), rgba(0,0,0,.62));
+
+  --pwf-font-sans: Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --pwf-font-display: Rondalo, Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --pwf-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --pwf-radius-sm: .5rem;
+  --pwf-radius-md: .875rem;
+  --pwf-radius-lg: 1rem;
+  --pwf-blur-surface: 10px;
+  --pwf-shadow-sm: 0 .25rem .9rem light-dark(rgba(17,16,20,.06), rgba(0,0,0,.35));
+  --pwf-shadow-md: 0 1.5rem 4rem light-dark(rgba(17,16,20,.14), rgba(0,0,0,.6));
+
+  /* Scene colors read by the Space Stage add-on. */
+  --pwf-scene-color-1: var(--pwf-pangom-red);
+  --pwf-scene-color-2: var(--pwf-pangom-blue);
+  --pwf-scene-color-3: var(--pwf-pangom-green);
+  --pwf-scene-color-4: var(--pwf-pangom-lime);
+  --pwf-scene-highlight: light-dark(#5f6a00, #c4d600);
+
+  /* Space stays space in both modes for the app header and footer. */
+  --pwf-pangom-space: #05050a;
+  --pwf-pangom-space-ink: #f4f2ec;
+  --pwf-pangom-space-dim: #b3b1b0;
+  --pwf-pangom-spectrum: linear-gradient(90deg, #ed1c24 0 25%, #1c75bc 25% 50%, #39b54a 50% 75%, #c4d600 75%);
+  --pwf-pangom-stars: radial-gradient(1px 1px at 12% 30%, rgba(244,242,236,.8), transparent 60%), radial-gradient(1.5px 1.5px at 38% 70%, rgba(244,242,236,.55), transparent 60%), radial-gradient(1px 1px at 57% 22%, rgba(244,242,236,.7), transparent 60%), radial-gradient(2px 2px at 71% 58%, rgba(244,242,236,.4), transparent 60%), radial-gradient(1px 1px at 88% 36%, rgba(244,242,236,.75), transparent 60%), radial-gradient(1px 1px at 96% 82%, rgba(244,242,236,.5), transparent 60%);
 }
 
-[data-pwf-theme="pangom"][data-pwf-color-scheme="dark"],
-.dark[data-pwf-theme="pangom"] {
-  --pwf-color-accent: #bca6ff;
-  --pwf-color-accent-hover: #d1c2ff;
-  --pwf-color-on-accent: #25145d;
-  --pwf-color-canvas: #100c1d;
-  --pwf-color-canvas-accent: rgba(25, 170, 116, 0.24);
-  --pwf-color-surface: rgba(23, 17, 40, 0.76);
+[data-pwf-theme="pangom"][data-pwf-theme-variant="blue"] {
+  --pwf-color-accent: light-dark(#165f9c, #5cb0f0);
+  --pwf-color-accent-hover: light-dark(#104a7b, #85c6f6);
+  --pwf-color-on-accent: light-dark(#ffffff, #03111d);
 }
 
-@media (prefers-color-scheme: dark) {
-  [data-pwf-theme="pangom"]:not([data-pwf-color-scheme]),
-  [data-pwf-theme="pangom"][data-pwf-color-scheme="auto"] {
-    --pwf-color-accent: #bca6ff;
-    --pwf-color-accent-hover: #d1c2ff;
-    --pwf-color-on-accent: #25145d;
-    --pwf-color-canvas: #100c1d;
-    --pwf-color-canvas-accent: rgba(25, 170, 116, 0.24);
-    --pwf-color-surface: rgba(23, 17, 40, 0.76);
-  }
+[data-pwf-theme="pangom"][data-pwf-theme-variant="green"] {
+  --pwf-color-accent: light-dark(#206f2c, #52d364);
+  --pwf-color-accent-hover: light-dark(#185722, #7bde89);
+  --pwf-color-on-accent: light-dark(#ffffff, #04170a);
 }
+
+[data-pwf-theme="pangom"][data-pwf-theme-variant="lime"] {
+  --pwf-color-accent: light-dark(#5a6400, #d3e61a);
+  --pwf-color-accent-hover: light-dark(#454d00, #e1f052);
+  --pwf-color-on-accent: light-dark(#ffffff, #141700);
+}
+
+html[data-pwf-theme="pangom"] body { background: radial-gradient(ellipse 60% 45% at 50% 0%, var(--pwf-color-canvas-accent), transparent 70%), var(--pwf-color-canvas); }
+[data-pwf-theme="pangom"] .pwf-app { background: transparent; }
+
+/* Header: a strip of space with the four planet colors as its horizon line. */
+[data-pwf-theme="pangom"] .pwf-app__header { border-bottom: 3px solid transparent; background: var(--pwf-pangom-spectrum) left bottom / 100% 3px no-repeat border-box, var(--pwf-pangom-stars) 0 0 / 23rem 100% border-box, var(--pwf-pangom-space) border-box; color: var(--pwf-pangom-space-ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-pwf-theme="pangom"] .pwf-app__brand { color: var(--pwf-pangom-space-ink); font-family: var(--pwf-font-display); font-weight: 500; }
+[data-pwf-theme="pangom"] .pwf-app__tab { color: var(--pwf-pangom-space-dim); }
+[data-pwf-theme="pangom"] .pwf-app__tab:hover { color: #ffffff; }
+[data-pwf-theme="pangom"] .pwf-app__tab:is([aria-current="page"], [data-pwf-current="true"]) { border-bottom-color: #c4d600; background: transparent; color: #ffffff; }
+[data-pwf-theme="pangom"] .pwf-app__action { border: 1px solid rgba(244,242,236,.18); border-radius: 50%; background: rgba(255,255,255,.04); color: var(--pwf-pangom-space-ink); }
+[data-pwf-theme="pangom"] .pwf-app__action:hover { border-color: rgba(244,242,236,.6); color: #ffffff; }
+[data-pwf-theme="pangom"] .pwf-app__mobile-pages summary { color: var(--pwf-pangom-space-ink); }
+[data-pwf-theme="pangom"] .pwf-app__subbar { border-bottom: 1px solid var(--pwf-color-border); background: var(--pwf-color-surface-solid); }
+[data-pwf-theme="pangom"] .pwf-app__stage { border: 0; background: transparent; box-shadow: none; }
+
+/* Type: display face for headlines, mono kickers above them. */
+[data-pwf-theme="pangom"] :is(h1, h2, .pwf-panel__title, .pwf-card__title, .pwf-dialog__title, .pwf-showcase__title) { font-family: var(--pwf-font-display); font-weight: 500; letter-spacing: -.005em; }
+[data-pwf-theme="pangom"] .pwf-eyebrow { color: var(--pwf-color-accent); font-family: var(--pwf-font-mono); font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+
+[data-pwf-theme="pangom"] :is(.pwf-page-hero, .pwf-hero) { border: 1px solid var(--pwf-color-border); border-radius: 1.25rem; background: radial-gradient(ellipse 55% 90% at 88% 0%, color-mix(in srgb, #1c75bc 20%, transparent), transparent 70%), radial-gradient(ellipse 45% 70% at 0% 100%, color-mix(in srgb, #ed1c24 12%, transparent), transparent 70%), var(--pwf-color-surface-solid); box-shadow: var(--pwf-shadow-sm); }
+[data-pwf-theme="pangom"] :is(.pwf-card, .pwf-panel, .pwf-nav-card, .pwf-info-card, .pwf-settings-section, .pwf-settings-nav, .pwf-empty) { border: 1px solid var(--pwf-color-border); border-radius: var(--pwf-radius-lg); background: var(--pwf-color-surface); box-shadow: none; }
+[data-pwf-theme="pangom"] .pwf-nav-card { transition: translate .2s ease, border-color .2s ease, box-shadow .2s ease; }
+[data-pwf-theme="pangom"] :is(.pwf-nav-card, .pwf-card--interactive):hover { translate: 0 -.15rem; border-color: var(--pwf-color-accent); box-shadow: 0 0 20px -2px color-mix(in srgb, var(--pwf-color-accent) 45%, transparent); }
+[data-pwf-theme="pangom"] .pwf-card__header { border-bottom: 1px solid var(--pwf-color-border); background: color-mix(in srgb, var(--pwf-color-text) 3%, transparent); }
+
+/* Buttons are small planets: lit from the upper left, with a soft halo. */
+[data-pwf-theme="pangom"] .pwf-button { border-radius: var(--pwf-radius-pill); }
+[data-pwf-theme="pangom"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)) { border: 1px solid transparent; background: radial-gradient(90% 150% at 10% -35%, light-dark(rgba(255,255,255,.34), rgba(255,255,255,.5)), transparent 42%) border-box, var(--pwf-color-accent) border-box; color: var(--pwf-color-on-accent); box-shadow: 0 0 18px -5px var(--pwf-color-accent); }
+[data-pwf-theme="pangom"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)):hover { background: radial-gradient(90% 150% at 10% -35%, light-dark(rgba(255,255,255,.2), rgba(255,255,255,.4)), transparent 42%) border-box, var(--pwf-color-accent-hover) border-box; box-shadow: 0 0 24px -3px var(--pwf-color-accent); }
+[data-pwf-theme="pangom"] .pwf-button--secondary { border: 1px solid light-dark(#cfcabd, rgba(244,242,236,.3)); background: transparent; color: var(--pwf-color-text); }
+[data-pwf-theme="pangom"] .pwf-button--secondary:hover { border-color: var(--pwf-color-text-muted); background: color-mix(in srgb, var(--pwf-color-text) 5%, transparent); }
+
+[data-pwf-theme="pangom"] :is(.pwf-input, .pwf-select, .pwf-textarea, .pwf-file) { border: 1px solid light-dark(#d6d2c8, rgba(244,242,236,.18)); border-radius: var(--pwf-radius-sm); background: light-dark(#ffffff, #15151f); color: var(--pwf-color-text); }
+[data-pwf-theme="pangom"] :is(.pwf-input, .pwf-select, .pwf-textarea):focus { border-color: var(--pwf-color-accent); box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--pwf-color-accent) 30%, transparent); }
+[data-pwf-theme="pangom"] .pwf-badge { border-radius: var(--pwf-radius-pill); font-family: var(--pwf-font-mono); letter-spacing: .04em; }
+[data-pwf-theme="pangom"] .pwf-table th { font-family: var(--pwf-font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+[data-pwf-theme="pangom"] .pwf-tabs__tab { border: 1px solid transparent; border-radius: var(--pwf-radius-pill); }
+[data-pwf-theme="pangom"] .pwf-tabs__tab[aria-selected="true"] { border-color: var(--pwf-color-accent); background: color-mix(in srgb, var(--pwf-color-accent) 14%, transparent); color: var(--pwf-color-text); }
+[data-pwf-theme="pangom"] .pwf-progress__bar:not([data-pwf-tone]) { background: var(--pwf-pangom-spectrum); }
+[data-pwf-theme="pangom"] :is(.pwf-dialog, .pwf-overlay, .pwf-sheet) { border: 1px solid var(--pwf-color-border); background: var(--pwf-color-surface-solid); color: var(--pwf-color-text); box-shadow: var(--pwf-shadow-md); }
+[data-pwf-theme="pangom"] :is(.pwf-dialog, .pwf-overlay) { border-radius: 1.25rem; }
+
+[data-pwf-theme="pangom"] .pwf-app__footer { border-top: 3px solid transparent; background: var(--pwf-pangom-spectrum) left top / 100% 3px no-repeat border-box, var(--pwf-pangom-stars) 0 0 / 31rem 100% border-box, var(--pwf-pangom-space) border-box; color: var(--pwf-pangom-space-dim); }
+[data-pwf-theme="pangom"] .pwf-app__footer :is(a, strong, p, span, small) { color: var(--pwf-pangom-space-dim); }
+[data-pwf-theme="pangom"] .pwf-app__footer a:hover { color: #ffffff; }
+[data-pwf-theme="pangom"] .pwf-app__tab-menu { border-color: rgba(244,242,236,.16); background: #0c0c14; color: var(--pwf-pangom-space-ink); }
+[data-pwf-theme="pangom"] .pwf-app__tab-menu a { color: var(--pwf-pangom-space-ink); }
+[data-pwf-theme="pangom"] .pwf-app__tab-menu a:hover { background: #15151f; }
+[data-pwf-theme="pangom"] :is(.pwf-dropdown__menu, .pwf-accordion__item, .pwf-list-group__item) { border-color: var(--pwf-color-border); background: var(--pwf-color-surface-solid); color: var(--pwf-color-text); }
+[data-pwf-theme="pangom"] .pwf-dropdown__menu { border-radius: var(--pwf-radius-md); box-shadow: var(--pwf-shadow-md); }
+[data-pwf-theme="pangom"] :is(.pwf-dropdown__menu a, .pwf-dropdown__menu button):hover { background: var(--pwf-color-surface-muted); }
+[data-pwf-theme="pangom"] .pwf-player { border: 1px solid rgba(244,242,236,.16); border-radius: var(--pwf-radius-lg); background: #05050a; color: #f4f2ec; box-shadow: var(--pwf-shadow-md); }
+[data-pwf-theme="pangom"] .pwf-player__controls { background: linear-gradient(to top, rgba(5,5,10,.96), rgba(12,12,20,.86)); color: #f4f2ec; }
+[data-pwf-theme="pangom"] .pwf-player__button { border: 0; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.75) 0, #1c75bc 34%, #0a2c47 100%); color: #ffffff; box-shadow: 0 0 14px -2px rgba(28,117,188,.7); }
+[data-pwf-theme="pangom"] .pwf-player__button[data-pwf-media-play] { background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.75) 0, #d3131b 34%, #4a0508 100%); box-shadow: 0 0 16px -2px rgba(237,28,36,.75); }
+[data-pwf-theme="pangom"] :is(.pwf-player__meta, .pwf-player__queue button) { border-color: var(--pwf-color-border); background: var(--pwf-color-surface-solid); color: var(--pwf-color-text); }

@@ -11,7 +11,7 @@ const documents = {
   ona: { title: 'PWF und ONA Monitor', section: 'Projekt', source: '../../docs/ona-monitor-relationship.md' },
   standard: { title: 'PWF Standard', section: 'Design', source: '../../docs/design-standard.md' },
   themes: { title: 'Themes erstellen', section: 'Design', source: '../../docs/themes.md' },
-  'theme-parity': { title: 'PanPlay Theme-Parität', section: 'Design', source: '../../docs/panplay-theme-parity.md' },
+  'player-themes': { title: 'Player-Themes', section: 'Design', source: '../../docs/player-themes.md' },
   addons: { title: 'Add-ons und Media', section: 'Entwicklung', source: '../../docs/addons.md' },
   shell: { title: 'Application Shell', section: 'Komponenten', source: '../../docs/components/shell.md' },
   foundation: { title: 'Foundation-Komponenten', section: 'Komponenten', source: '../../docs/components/foundation.md' },

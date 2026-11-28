@@ -1,4 +1,63 @@
-[data-pwf-theme="stadium"] { --pwf-color-accent:#16883a; --pwf-color-accent-hover:#0f6d2e; --pwf-color-on-accent:#fff; --pwf-color-canvas:#edf8e8; --pwf-color-canvas-accent:rgba(250,204,21,0.22); --pwf-color-surface:rgba(255,255,255,0.78); --pwf-color-surface-muted:#eef7df; --pwf-color-border:rgba(22,136,58,0.25); --pwf-radius-md:0.8rem; --pwf-radius-lg:1.35rem; --pwf-shell-header:rgba(250,255,247,0.78); --pwf-shell-stage:#f7fbf1; --pwf-shell-footer:#edf6e7; --pwf-shell-divider:#dcefd2; }
-html[data-pwf-theme="stadium"] body { background-image: radial-gradient(circle at 8% 5%, rgba(34,197,94,0.24), transparent 30%), radial-gradient(circle at 92% 80%, rgba(250,204,21,0.2), transparent 34%); }
-[data-pwf-theme="stadium"][data-pwf-color-scheme="dark"] { --pwf-color-accent:#4ade80; --pwf-color-accent-hover:#86efac; --pwf-color-on-accent:#052e16; --pwf-color-canvas:#031108; --pwf-color-canvas-accent:rgba(250,204,21,0.12); --pwf-color-surface:rgba(5,31,14,0.78); --pwf-color-surface-solid:#071b0d; --pwf-color-surface-muted:#0d2815; --pwf-color-text:#f3fff5; --pwf-color-text-muted:#9bc9a5; --pwf-color-border:rgba(74,222,128,0.2); --pwf-shell-header:rgba(4,24,11,0.78); --pwf-shell-stage:#020b05; --pwf-shell-footer:#07170c; --pwf-shell-divider:#0b2111; }
-@media (prefers-color-scheme: dark) { [data-pwf-theme="stadium"]:is(:not([data-pwf-color-scheme]), [data-pwf-color-scheme="auto"]) { --pwf-color-accent:#4ade80; --pwf-color-accent-hover:#86efac; --pwf-color-on-accent:#052e16; --pwf-color-canvas:#031108; --pwf-color-canvas-accent:rgba(250,204,21,0.12); --pwf-color-surface:rgba(5,31,14,0.78); --pwf-color-surface-solid:#071b0d; --pwf-color-surface-muted:#0d2815; --pwf-color-text:#f3fff5; --pwf-color-text-muted:#9bc9a5; --pwf-color-border:rgba(74,222,128,0.2); --pwf-shell-header:rgba(4,24,11,0.78); --pwf-shell-stage:#020b05; --pwf-shell-footer:#07170c; --pwf-shell-divider:#0b2111; } }
+/*
+ * Stadium: a football pitch with mowing stripes, chalk lines, floodlights and a scoreboard header. Seasonal.
+ * Light and dark variants follow data-pwf-color-scheme through light-dark().
+ */
+[data-pwf-theme="stadium"] {
+  --pwf-color-accent: light-dark(#0f6b2b, #ffd43b);
+  --pwf-color-accent-hover: light-dark(#0a5421, #ffe27a);
+  --pwf-color-on-accent: light-dark(#ffffff, #14210f);
+  --pwf-color-canvas: light-dark(#4f9e3f, #0b2a13);
+  --pwf-color-canvas-accent: light-dark(rgba(255,255,255,.2), rgba(255,250,214,.16));
+  --pwf-color-surface: light-dark(rgba(255,255,255,.95), rgba(10,28,16,.94));
+  --pwf-color-surface-solid: light-dark(#ffffff, #0d2214);
+  --pwf-color-surface-muted: light-dark(#e6f2df, #163520);
+  --pwf-color-text: light-dark(#0f2414, #f2fff4);
+  --pwf-color-text-muted: light-dark(#38513d, #b6d7bd);
+  --pwf-color-border: light-dark(rgba(15,107,43,.35), rgba(190,240,200,.28));
+  --pwf-color-focus: light-dark(#0f6b2b, #ffd43b);
+  --pwf-color-danger: light-dark(#b3231b, #ff8f8f);
+  --pwf-color-on-danger: light-dark(#ffffff, #2b0505);
+  --pwf-color-warning: light-dark(#8a5300, #ffd43b);
+  --pwf-color-on-warning: light-dark(#ffffff, #171717);
+  --pwf-color-success: light-dark(#1a6b40, #63e6be);
+  --pwf-color-on-success: light-dark(#ffffff, #06291d);
+  --pwf-color-info: light-dark(#0a5d87, #8ed0f7);
+  --pwf-color-backdrop: light-dark(rgba(20,26,34,.5), rgba(0,0,0,.72));
+  --pwf-shell-header: #0c1a10;
+  --pwf-shell-stage: repeating-linear-gradient(90deg, light-dark(#e6f4de, #071c0d) 0 5.5rem, light-dark(#d3ebc6, #0b2a15) 5.5rem 11rem);
+  --pwf-shell-footer: #0c1a10;
+  --pwf-shell-divider: light-dark(#0f6b2b, #08210f);
+  --pwf-font-display: "Bahnschrift", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
+  --pwf-radius-md: .5rem;
+  --pwf-radius-lg: .75rem;
+}
+html[data-pwf-theme="stadium"] body { background: radial-gradient(circle at 50% 50%, transparent 0 12.8rem, rgba(255,255,255,.45) 12.9rem 13.2rem, transparent 13.3rem), radial-gradient(circle at 50% 50%, rgba(255,255,255,.55) 0 .6rem, transparent .7rem), linear-gradient(90deg, transparent calc(50% - .15rem), rgba(255,255,255,.45) calc(50% - .15rem) calc(50% + .15rem), transparent calc(50% + .15rem)), radial-gradient(ellipse 40% 55% at 0% 0%, light-dark(rgba(255,255,255,.35), rgba(255,250,214,.42)), transparent 70%), radial-gradient(ellipse 40% 55% at 100% 0%, light-dark(rgba(255,255,255,.35), rgba(255,250,214,.42)), transparent 70%), repeating-linear-gradient(90deg, light-dark(#4f9e3f, #0f3d1c) 0 5.5rem, light-dark(#5bab49, #13491f) 5.5rem 11rem); background-attachment: fixed; }
+[data-pwf-theme="stadium"] .pwf-app { background: transparent; }
+[data-pwf-theme="stadium"] .pwf-app__stage { border-inline: .25rem solid rgba(255,255,255,.85); }
+[data-pwf-theme="stadium"] .pwf-app__content { background: radial-gradient(circle at 50% 26rem, transparent 0 11.8rem, light-dark(rgba(255,255,255,.95), rgba(255,255,255,.22)) 11.9rem 12.2rem, transparent 12.3rem) no-repeat; }
+[data-pwf-theme="stadium"] :is(.pwf-app__header, .pwf-app__footer) { color-scheme: dark; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px), #0c1a10; color: #f2fff4; }
+[data-pwf-theme="stadium"] .pwf-app__header { border-bottom: .3rem solid #ffd43b; }
+[data-pwf-theme="stadium"] .pwf-app__subbar { background: light-dark(#0f6b2b, #0a3d19); color: #fff; border-bottom: .15rem solid rgba(255,255,255,.8); }
+[data-pwf-theme="stadium"] .pwf-app__subbar :is(.pwf-breadcrumb, .pwf-context-nav, .pwf-breadcrumb li::before) { color: #fff; }
+[data-pwf-theme="stadium"] .pwf-app__tab { color: #dff3e2; font-family: var(--pwf-font-display); letter-spacing: .08em; text-transform: uppercase; }
+[data-pwf-theme="stadium"] .pwf-app__tab:is([aria-current="page"], [data-pwf-current="true"]) { border-top-color: #ffd43b; border-inline-color: #2b4a32; border-bottom-color: #ffd43b; background: #000; color: #ffd43b; text-shadow: 0 0 .5rem rgba(255,212,59,.7); }
+[data-pwf-theme="stadium"] .pwf-app__mobile-pages summary { background: #000; color: #ffd43b; }
+[data-pwf-theme="stadium"] .pwf-app__action { color: #f2fff4; }
+[data-pwf-theme="stadium"] .pwf-app__framework-divider { background: #fff; color: #0c1a10; }
+[data-pwf-theme="stadium"] .pwf-app__framework-divider span { opacity: 1; color: #0c1a10; }
+[data-pwf-theme="stadium"] :is(h1, h2, .pwf-card__title, .pwf-panel__title, .pwf-showcase__title) { font-family: var(--pwf-font-display); letter-spacing: .03em; text-transform: uppercase; }
+[data-pwf-theme="stadium"] :is(.pwf-page-hero, .pwf-hero) { border: .2rem solid #fff; background: radial-gradient(circle at 100% 50%, transparent 0 5.8rem, rgba(255,255,255,.65) 5.9rem 6.1rem, transparent 6.2rem), repeating-linear-gradient(90deg, #14561f 0 3.5rem, #176124 3.5rem 7rem); color: #fff; box-shadow: var(--pwf-shadow-md); }
+[data-pwf-theme="stadium"] :is(.pwf-page-hero, .pwf-hero) :is(h1, h2, h3, p, .pwf-eyebrow) { color: #fff; }
+[data-pwf-theme="stadium"] :is(.pwf-card, .pwf-panel, .pwf-nav-card, .pwf-info-card, .pwf-settings-section) { border-top: .3rem solid light-dark(#0f6b2b, #ffd43b); background-color: var(--pwf-color-surface); }
+[data-pwf-theme="stadium"] .pwf-card__header { background: repeating-linear-gradient(45deg, transparent 0 6px, rgba(255,255,255,.16) 6px 7px), repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255,255,255,.16) 6px 7px), #12401f; color: #fff; font-family: var(--pwf-font-display); letter-spacing: .1em; text-transform: uppercase; }
+[data-pwf-theme="stadium"] :is(.pwf-nav-card, .pwf-info-card) { background: var(--pwf-color-surface); }
+[data-pwf-theme="stadium"] .pwf-button { border-radius: 999px; font-family: var(--pwf-font-display); letter-spacing: .06em; text-transform: uppercase; }
+[data-pwf-theme="stadium"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)) { border: .15rem solid light-dark(#ffd43b, #fff); }
+[data-pwf-theme="stadium"] .pwf-badge:not(.pwf-badge--success, .pwf-badge--warning, .pwf-badge--danger) { border-color: #8a6d00; border-radius: .2rem; background: #ffd43b; color: #14210f; }
+[data-pwf-theme="stadium"] .pwf-table th { background: #0c1a10; color: #ffd43b; font-family: var(--pwf-font-display); text-transform: uppercase; }
+[data-pwf-theme="stadium"] .pwf-progress { border: 2px solid #fff; background: light-dark(#cfe6c7, #08210f); }
+[data-pwf-theme="stadium"] .pwf-loader { border-radius: 50%; border-color: #fff #0c1a10 #fff #0c1a10; }
+[data-pwf-theme="stadium"] .pwf-brandmark { border: .15rem solid #fff; border-radius: 999px; }
+[data-pwf-theme="stadium"] .pwf-brandmark > span:nth-child(1) { background: #0f6b2b; color: #fff; }
+[data-pwf-theme="stadium"] .pwf-brandmark > span:nth-child(2) { background: #ffffff; color: #0c1a10; }
+[data-pwf-theme="stadium"] .pwf-brandmark > span:nth-child(3) { background: #ffd43b; color: #14210f; }

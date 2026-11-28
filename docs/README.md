@@ -7,6 +7,8 @@ site doubles as a reference implementation and a continuous integration target.
 ## Learn
 
 - The repository [README](../README.md) gives the shortest setup path.
+- [Design principles](design-principles.md) states the guiding question, the
+  principles, and the acceptance checks.
 - [Framework behavior](framework-behavior.md) explains the runtime model,
   progressive enhancement, preferences, state, themes, and failure behavior.
 - The [PWF Showcase](../examples/shell/index.html) is the canonical executable
@@ -33,10 +35,12 @@ site doubles as a reference implementation and a continuous integration target.
 - [PWF Standard design language](design-standard.md) records the exact shell
   geometry, surface hierarchy, route accents, typography boundary, and responsive behavior.
 - [Theme authoring](themes.md) explains removable themes and fixed/adaptive mode contracts.
-- [PanPlay theme parity](panplay-theme-parity.md) records source mappings,
+- [Player themes](player-themes.md) records source mappings,
   distinctive markers, and the component-by-component visual review matrix.
 - [Add-ons and Media](addons.md) documents capability-gated removable packages
   and the first audio/video player foundation.
+- [Migrating to 0.1.0-alpha.7](migration-0.1.0-alpha.7.md) lists what changes for
+  applications that carry a copy of 0.1.0-alpha.6.
 - [Versioning](versioning.md) explains independent framework, application,
   theme, extension, and schema versions.
 - [Architecture](../ARCHITECTURE.md) explains package boundaries and stable
@@ -44,11 +48,13 @@ site doubles as a reference implementation and a continuous integration target.
 
 ## Contribute
 
+- [How AI is used in PWF](ai-assistance.md) is open about AI-written parts and
+  what was and was not checked.
 - [Documentation system](documentation-system.md) defines what every module page
   must contain and how documentation stays synchronized with code.
 - [Roadmap](../ROADMAP.md) shows which shell, platform, content, and integration
   documentation is still planned.
-- `catalog/components.json` is the machine-readable index used by tests and the
+- `pwf/catalog/components.json` is the machine-readable index used by tests and the
   future documentation site.
 
 ## PWF-powered documentation showcase

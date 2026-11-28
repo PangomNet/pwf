@@ -1,10 +1,12 @@
-/*! Pangom Web Framework v0.1.0-alpha.6 | MIT */
+/*! Pangom Web Framework v0.1.0-alpha.7 | MIT */
 /* Build manifest. scripts/build.mjs resolves these imports in order. */
 
-/* src/core/tokens.css */
+/* pwf/src/core/tokens.css */
 :root {
   color-scheme: light dark;
   --pwf-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Decorative face for wordmarks and headings; themes or applications override it. */
+  --pwf-font-display: var(--pwf-font-sans);
   --pwf-font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --pwf-font-size-base: 1rem;
   --pwf-line-height: 1.5;
@@ -42,6 +44,9 @@
   --pwf-color-danger: #c92a2a;
   --pwf-color-success: #087f5b;
   --pwf-color-warning: #a15c00;
+  --pwf-color-on-danger: #ffffff;
+  --pwf-color-on-warning: #ffffff;
+  --pwf-color-on-success: #ffffff;
   --pwf-color-info: #0874a6;
   --pwf-color-backdrop: rgba(13, 22, 31, 0.56);
 
@@ -52,6 +57,9 @@
   --pwf-duration-normal: 200ms;
   --pwf-ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
+
+/* An explicit choice must win over the operating system, also for light-dark(). */
+[data-pwf-color-scheme="light"] { color-scheme: light; }
 
 [data-pwf-color-scheme="dark"],
 .dark {
@@ -71,6 +79,9 @@
   --pwf-color-danger: #ff8787;
   --pwf-color-success: #63e6be;
   --pwf-color-warning: #ffd43b;
+  --pwf-color-on-danger: #2b0505;
+  --pwf-color-on-warning: #171717;
+  --pwf-color-on-success: #06291d;
   --pwf-color-info: #74c0fc;
   --pwf-color-backdrop: rgba(0, 0, 0, 0.72);
   --pwf-shadow-sm: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.25);
@@ -96,6 +107,9 @@
     --pwf-color-danger: #ff8787;
     --pwf-color-success: #63e6be;
     --pwf-color-warning: #ffd43b;
+    --pwf-color-on-danger: #2b0505;
+    --pwf-color-on-warning: #171717;
+    --pwf-color-on-success: #06291d;
     --pwf-color-info: #74c0fc;
     --pwf-color-backdrop: rgba(0, 0, 0, 0.72);
     --pwf-shadow-sm: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.25);
@@ -104,7 +118,7 @@
 }
 
 
-/* src/core/base.css */
+/* pwf/src/core/base.css */
 *,
 *::before,
 *::after {
@@ -155,6 +169,8 @@ a {
   display: none !important;
 }
 
+.pwf-display { font-family: var(--pwf-font-display); }
+
 .pwf-visually-hidden {
   position: absolute !important;
   width: 1px !important;
@@ -185,7 +201,7 @@ a {
 }
 
 
-/* src/core/layout.css */
+/* pwf/src/core/layout.css */
 .pwf-layout {
   width: min(100%, var(--pwf-layout-normal));
   margin-inline: auto;
@@ -227,7 +243,9 @@ a {
 }
 
 
-/* src/core/preferences.css */
+/* pwf/src/core/preferences.css */
+/* :root raises specificity so that theme tokens cannot undo this choice. */
+:root[data-pwf-contrast="more"],
 [data-pwf-contrast="more"] {
   --pwf-color-border: currentColor;
   --pwf-color-text-muted: var(--pwf-color-text);
@@ -235,8 +253,8 @@ a {
 }
 
 @media (prefers-contrast: more) {
-  :root:not([data-pwf-contrast]),
-  :root[data-pwf-contrast="auto"] {
+  :root:root:not([data-pwf-contrast]),
+  :root:root[data-pwf-contrast="auto"] {
     --pwf-color-border: currentColor;
     --pwf-color-text-muted: var(--pwf-color-text);
     --pwf-shadow-sm: 0 0 0 0.125rem currentColor;
@@ -264,7 +282,7 @@ a {
 }
 
 
-/* src/components/panel.css */
+/* pwf/src/components/panel.css */
 .pwf-panel {
   border: 1px solid var(--pwf-color-border);
   border-radius: var(--pwf-radius-lg);
@@ -288,7 +306,7 @@ a {
 }
 
 
-/* src/components/button.css */
+/* pwf/src/components/button.css */
 .pwf-button {
   display: inline-flex;
   min-height: 2.75rem;
@@ -340,8 +358,48 @@ a {
   cursor: not-allowed;
 }
 
+/* Glass pills: translucent, blurred surfaces. Both classes work on their own. */
+.pwf-button--glass,
+.pwf-button--glass-accent {
+  border-color: color-mix(in srgb, var(--pwf-color-border) 60%, transparent);
+  border-radius: var(--pwf-radius-pill);
+  background: var(--pwf-color-surface);
+  color: var(--pwf-color-text);
+  box-shadow: var(--pwf-shadow-sm);
+  backdrop-filter: blur(var(--pwf-blur-surface)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--pwf-blur-surface)) saturate(1.4);
+  transition: translate var(--pwf-duration-fast), box-shadow var(--pwf-duration-fast), background var(--pwf-duration-fast);
+}
 
-/* src/components/forms.css */
+.pwf-button--glass:hover {
+  background: color-mix(in srgb, var(--pwf-color-surface) 80%, var(--pwf-color-accent) 20%);
+}
+
+.pwf-button--glass-accent {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--pwf-color-accent) 94%, transparent);
+  color: var(--pwf-color-on-accent);
+}
+
+.pwf-button--glass-accent:hover { background: var(--pwf-color-accent-hover); }
+
+.pwf-button--glass:hover,
+.pwf-button--glass-accent:hover { translate: 0 -1px; box-shadow: var(--pwf-shadow-md); }
+
+.pwf-button:is(.pwf-button--glass, .pwf-button--glass-accent):is(:disabled, [aria-disabled="true"]) { translate: none; box-shadow: none; }
+
+[data-pwf-contrast="more"] .pwf-button--glass,
+[data-pwf-contrast="more"] .pwf-button--glass-accent { border-color: currentColor; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-pwf-contrast="more"] .pwf-button--glass { background: var(--pwf-color-surface-solid); }
+[data-pwf-contrast="more"] .pwf-button--glass-accent { background: var(--pwf-color-accent); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .pwf-button--glass { background: var(--pwf-color-surface-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .pwf-button--glass-accent { background: var(--pwf-color-accent); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+
+/* pwf/src/components/forms.css */
 .pwf-field {
   display: grid;
   gap: var(--pwf-space-2);
@@ -428,7 +486,57 @@ progress {
 @media (max-width: 42rem) { .pwf-form-grid > * { grid-column: 1 / -1; } }
 
 
-/* src/components/dialog.css */
+/* pwf/src/components/preference-controls.css */
+/* Compact display controls: color scheme, scale, contrast. */
+.pwf-prefs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: start;
+  gap: 0.6rem;
+  color: var(--pwf-color-text-muted);
+}
+
+.pwf-segmented {
+  display: inline-flex;
+  gap: 2px;
+  border: 1px solid var(--pwf-color-border);
+  border-radius: var(--pwf-radius-pill);
+  padding: 2px;
+}
+
+.pwf-prefs__button {
+  width: 2.1rem;
+  height: 2.1rem;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  color: var(--pwf-color-text-muted);
+  cursor: pointer;
+}
+
+.pwf-prefs__button:hover { background: var(--pwf-color-surface-muted); color: var(--pwf-color-text); }
+.pwf-prefs__button[aria-pressed="true"] { background: var(--pwf-color-accent); color: var(--pwf-color-on-accent); }
+.pwf-prefs__button:disabled { opacity: 0.45; cursor: not-allowed; }
+.pwf-prefs__button .pwf-icon { width: 1.1rem; height: 1.1rem; }
+
+.pwf-prefs__scale { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; }
+.pwf-prefs__scale .pwf-icon { width: 1.1rem; height: 1.1rem; }
+.pwf-prefs__scale input { width: 7rem; min-height: 2rem; }
+/* A fixed width keeps the toolbar still while the number changes. */
+.pwf-prefs__scale output { min-width: 3.4em; font-size: 0.75rem; font-variant-numeric: tabular-nums; text-align: end; }
+
+@media (max-width: 40rem) {
+  .pwf-prefs { justify-self: center; justify-content: center; }
+  .pwf-prefs__scale input { width: 5rem; }
+}
+
+
+/* pwf/src/components/dialog.css */
 .pwf-dialog {
   width: min(36rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -468,8 +576,120 @@ progress {
   to { opacity: 1; transform: none; }
 }
 
+/*
+ * Framed dialog: title bar with window controls, scrolling content, and an
+ * action area that stays visible. A form wrapping the three parts takes
+ * .pwf-dialog__frame.
+ */
+.pwf-dialog--framed[open],
+.pwf-dialog--framed[role="dialog"]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 
-/* src/components/tabs.css */
+.pwf-dialog__frame {
+  min-height: 0;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: 0;
+}
+
+.pwf-dialog__header {
+  min-height: 3.25rem;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pwf-space-3);
+  border-bottom: 1px solid var(--pwf-color-border);
+  padding: var(--pwf-space-2) var(--pwf-space-2) var(--pwf-space-2) var(--pwf-space-5);
+  /* Derived from the text color so themes with their own dialog surface stay legible. */
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.pwf-dialog__title {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.pwf-dialog__controls { display: flex; flex: 0 0 auto; gap: var(--pwf-space-1); }
+
+.pwf-dialog__control {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--pwf-radius-sm);
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pwf-dialog__control:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.pwf-dialog__control .pwf-icon { width: 1.1rem; height: 1.1rem; }
+
+.pwf-dialog--framed .pwf-dialog__body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pwf-dialog__body > :first-child { margin-block-start: 0; }
+.pwf-dialog__body > :last-child { margin-block-end: 0; }
+.pwf-dialog--framed .pwf-dialog__footer { flex: 0 0 auto; background: color-mix(in srgb, currentColor 3%, transparent); }
+/* Secondary tools such as "Delete" stay at the start of the action area. */
+.pwf-dialog__footer-start { margin-inline-end: auto; }
+
+.pwf-dialog--compact { width: min(26rem, calc(100% - 2rem)); }
+
+/* The type selector outranks theme rules for rounded, bordered dialogs. */
+dialog.pwf-dialog:is(.pwf-dialog--fullscreen, [data-pwf-maximized]) {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-height: 100%;
+  max-height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.pwf-dialog--fullscreen [data-pwf-dialog-maximize] { display: none; }
+
+html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: none; }
+
+@media (max-width: 40rem) {
+  dialog.pwf-dialog.pwf-dialog--responsive {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-height: 100%;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .pwf-dialog--responsive [data-pwf-dialog-maximize] { display: none; }
+  .pwf-dialog--framed .pwf-dialog__header { padding-inline-start: var(--pwf-space-4); }
+  .pwf-dialog--framed .pwf-dialog__body { padding: var(--pwf-space-4); }
+  .pwf-dialog--framed .pwf-dialog__footer { padding: var(--pwf-space-3) var(--pwf-space-4) max(var(--pwf-space-3), env(safe-area-inset-bottom)); }
+  .pwf-dialog--framed .pwf-dialog__footer > .pwf-button { flex: 1 1 8rem; }
+}
+
+
+/* pwf/src/components/tabs.css */
 .pwf-tabs__list {
   display: flex;
   gap: var(--pwf-space-1);
@@ -498,7 +718,7 @@ progress {
 }
 
 
-/* src/components/table.css */
+/* pwf/src/components/table.css */
 .pwf-table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -530,7 +750,7 @@ progress {
 }
 
 
-/* src/components/loader.css */
+/* pwf/src/components/loader.css */
 .pwf-loader {
   display: inline-grid;
   place-items: center;
@@ -547,7 +767,7 @@ progress {
 }
 
 
-/* src/components/toast.css */
+/* pwf/src/components/toast.css */
 .pwf-toast-region {
   position: fixed;
   z-index: 9000;
@@ -587,7 +807,65 @@ progress {
 }
 
 
-/* src/components/scroll-rail.css */
+/* pwf/src/components/motion.css */
+/*
+ * Opt-in motion utilities. Add .pwf-motion plus one effect. Entrances use
+ * fill-mode backwards, so no transform stays behind to affect sticky or fixed
+ * descendants. Reduced motion removes durations and delays.
+ */
+.pwf-motion {
+  animation-duration: var(--pwf-motion-duration, 0.5s);
+  animation-delay: var(--pwf-motion-delay, 0s);
+  animation-timing-function: var(--pwf-motion-easing, cubic-bezier(0.16, 1, 0.3, 1));
+  animation-fill-mode: backwards;
+}
+
+.pwf-motion--fade-in { animation-name: pwf-fade-in; }
+.pwf-motion--rise-in { animation-name: pwf-rise-in; }
+.pwf-motion--slide-in-start { animation-name: pwf-slide-in-start; }
+.pwf-motion--slide-in-end { animation-name: pwf-slide-in-end; }
+.pwf-motion--zoom-in { animation-name: pwf-zoom-in; }
+.pwf-motion--flip-in { animation-name: pwf-flip-in; }
+.pwf-motion--pop-in { animation-name: pwf-pop-in; }
+/* Attention effects stop on their own; endless movement would need a pause control. */
+.pwf-motion--pulse { animation-name: pwf-pulse; animation-iteration-count: 3; }
+.pwf-motion--shake { animation-name: pwf-shake; }
+
+.pwf-motion-stagger > * { animation-delay: calc(var(--pwf-motion-delay, 0s) + var(--pwf-motion-order, 0) * var(--pwf-motion-step, 0.06s)); }
+.pwf-motion-stagger > :nth-child(2) { --pwf-motion-order: 1; }
+.pwf-motion-stagger > :nth-child(3) { --pwf-motion-order: 2; }
+.pwf-motion-stagger > :nth-child(4) { --pwf-motion-order: 3; }
+.pwf-motion-stagger > :nth-child(5) { --pwf-motion-order: 4; }
+.pwf-motion-stagger > :nth-child(6) { --pwf-motion-order: 5; }
+.pwf-motion-stagger > :nth-child(7) { --pwf-motion-order: 6; }
+.pwf-motion-stagger > :nth-child(8) { --pwf-motion-order: 7; }
+.pwf-motion-stagger > :nth-child(n + 9) { --pwf-motion-order: 8; }
+
+@keyframes pwf-fade-in { from { opacity: 0; } }
+@keyframes pwf-rise-in { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes pwf-slide-in-start { from { opacity: 0; translate: -2.5rem 0; } }
+@keyframes pwf-slide-in-end { from { opacity: 0; translate: 2.5rem 0; } }
+@keyframes pwf-zoom-in { from { opacity: 0; scale: 0.82; } }
+@keyframes pwf-flip-in { from { opacity: 0; transform: perspective(60rem) rotateY(-70deg); } }
+@keyframes pwf-pop-in { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.06; } 100% { scale: 1; } }
+@keyframes pwf-pulse { 50% { scale: 1.06; } }
+@keyframes pwf-shake {
+  10%, 90% { translate: -0.1rem 0; }
+  20%, 80% { translate: 0.2rem 0; }
+  30%, 50%, 70% { translate: -0.4rem 0; }
+  40%, 60% { translate: 0.4rem 0; }
+}
+
+[data-pwf-motion="reduce"] .pwf-motion,
+[data-pwf-motion="reduce"] .pwf-motion-stagger > * { animation-delay: 0s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pwf-motion,
+  .pwf-motion-stagger > * { animation-delay: 0s !important; }
+}
+
+
+/* pwf/src/components/scroll-rail.css */
 .pwf-scroll-rail { min-width: 0; }
 
 .pwf-scroll-rail__viewport {
@@ -631,7 +909,7 @@ progress {
 .pwf-scroll-rail__thumb:focus-visible { outline: 2px solid var(--pwf-color-focus); outline-offset: 2px; }
 
 
-/* src/components/status.css */
+/* pwf/src/components/status.css */
 .pwf-alert {
   --pwf-alert-color: var(--pwf-color-info);
   display: grid;
@@ -695,15 +973,15 @@ progress {
 .pwf-progress__bar[data-pwf-tone="warning"] { --pwf-progress-color: var(--pwf-color-warning); }
 .pwf-progress__bar[data-pwf-tone="danger"] { --pwf-progress-color: var(--pwf-color-danger); }
 
-.pwf-button--success { background: var(--pwf-color-success); color: var(--pwf-color-on-accent); }
-.pwf-button--warning { background: var(--pwf-color-warning); color: #171717; }
-.pwf-button--danger { background: var(--pwf-color-danger); color: #ffffff; }
+.pwf-button--success { background: var(--pwf-color-success); color: var(--pwf-color-on-success); }
+.pwf-button--warning { background: var(--pwf-color-warning); color: var(--pwf-color-on-warning); }
+.pwf-button--danger { background: var(--pwf-color-danger); color: var(--pwf-color-on-danger); }
 .pwf-button--success:hover,
 .pwf-button--warning:hover,
 .pwf-button--danger:hover { filter: brightness(1.08); }
 
 
-/* src/components/card.css */
+/* pwf/src/components/card.css */
 .pwf-card {
   min-width: 0;
   overflow: hidden;
@@ -731,7 +1009,250 @@ progress {
 .pwf-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--pwf-space-4); }
 
 
-/* src/components/disclosure.css */
+/* pwf/src/components/showcase.css */
+/*
+ * Showcase card: a branded tile with a full-bleed gradient in 30 colors. It
+ * ignores the page color scheme, so it redefines the tokens its content uses,
+ * including the surface tokens behind glass buttons.
+ */
+.pwf-showcase {
+  --pwf-color-text: #f2faf8;
+  --pwf-color-text-muted: #c9d8d5;
+  --pwf-color-success: #63e6be;
+  --pwf-color-warning: #ffd43b;
+  --pwf-color-danger: #ff8787;
+  --pwf-color-info: #8ccdfb;
+  --pwf-color-surface: rgba(255, 255, 255, 0.14);
+  --pwf-color-surface-solid: #14181d;
+  --pwf-color-border: rgba(255, 255, 255, 0.34);
+  --pwf-color-accent: #ffffff;
+  --pwf-color-accent-hover: #e3ecf2;
+  --pwf-color-on-accent: #10151a;
+  position: relative;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--pwf-radius-lg);
+  padding: var(--pwf-space-5);
+  /* Colors come from the shared tint palette (tint.css); --pwf-showcase-* overrides them. */
+  background: var(--pwf-showcase-background, var(--pwf-tint-background,
+    radial-gradient(circle at 15% 0, var(--pwf-showcase-glow, var(--pwf-tint-glow, #16456f)) 0, transparent 60%),
+    radial-gradient(circle at 92% 100%, var(--pwf-showcase-edge, var(--pwf-tint-edge, #0d2338)) 0, transparent 55%),
+    var(--pwf-showcase-base, var(--pwf-tint-base, #070d14))));
+  color: var(--pwf-color-text);
+  color-scheme: dark;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+a.pwf-showcase { transition: translate var(--pwf-duration-normal), box-shadow var(--pwf-duration-normal); }
+a.pwf-showcase:hover { translate: 0 -0.15rem; box-shadow: var(--pwf-shadow-md); }
+
+
+/* Light tiles keep dark text in every color scheme. */
+.pwf-showcase:is(.pwf-showcase--silver, .pwf-showcase--snow, .pwf-showcase--sand) {
+  --pwf-color-text: #141c27;
+  --pwf-color-text-muted: #3c4757;
+  --pwf-color-success: #14603a;
+  --pwf-color-warning: #7a4700;
+  --pwf-color-danger: #a31b13;
+  --pwf-color-info: #07507d;
+  --pwf-color-surface: rgba(255, 255, 255, 0.66);
+  --pwf-color-surface-solid: #ffffff;
+  --pwf-color-border: rgba(20, 32, 48, 0.28);
+  --pwf-color-accent: #172231;
+  --pwf-color-accent-hover: #2a3a50;
+  --pwf-color-on-accent: #ffffff;
+  border-color: rgba(20, 32, 48, 0.14);
+  color-scheme: light;
+}
+
+.pwf-showcase--pride { --pwf-color-text-muted: #f2e4f5; }
+
+.pwf-showcase__header { display: flex; align-items: center; gap: 0.85rem; margin-block-end: 0.9rem; }
+.pwf-showcase__header > :last-child:not(:nth-child(2)) { margin-inline-start: auto; }
+.pwf-showcase__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.6rem;
+  padding: 0.3rem;
+  background: color-mix(in srgb, var(--pwf-color-text) 10%, transparent);
+  object-fit: contain;
+}
+.pwf-showcase__eyebrow { display: block; margin-block-end: 0.15rem; color: var(--pwf-color-text-muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.pwf-showcase__title { display: block; margin: 0; color: var(--pwf-color-text); font-size: 1.1rem; font-weight: 800; }
+.pwf-showcase__text { margin: 0 0 0.8rem; color: var(--pwf-color-text-muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+.pwf-showcase__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block-start: 0.6rem; }
+.pwf-showcase__tags-label { width: 100%; color: var(--pwf-color-text-muted); font-size: 0.75rem; }
+.pwf-showcase__tag {
+  max-width: 100%;
+  display: inline-flex;
+  border-radius: var(--pwf-radius-pill);
+  padding: 0.25rem 0.7rem;
+  background: color-mix(in srgb, var(--pwf-color-text) 12%, transparent);
+  color: inherit;
+  font-size: 0.78rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a.pwf-showcase__tag:hover { background: color-mix(in srgb, var(--pwf-color-text) 22%, transparent); }
+.pwf-showcase__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1rem; }
+
+[data-pwf-contrast="more"] .pwf-showcase {
+  --pwf-color-text-muted: var(--pwf-color-text);
+  border-color: currentColor;
+  background: var(--pwf-showcase-base, var(--pwf-tint-base, #070d14));
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-pwf-contrast]) .pwf-showcase,
+  :root[data-pwf-contrast="auto"] .pwf-showcase {
+    --pwf-color-text-muted: var(--pwf-color-text);
+    border-color: currentColor;
+    background: var(--pwf-showcase-base, var(--pwf-tint-base, #070d14));
+  }
+}
+
+
+/* pwf/src/components/tint.css */
+/*
+ * Tint palette: the 30 showcase colors for other surfaces. Put
+ * data-pwf-tint="teal" on a button, badge, card, title bar, dialog, navbar, or
+ * the application header. The doubled attribute and :root raise specificity so
+ * decorative themes do not repaint tinted elements.
+ */
+.pwf-showcase--teal,
+[data-pwf-tint="teal"] { --pwf-tint-glow: #1d5d4f; --pwf-tint-edge: #123a33; --pwf-tint-base: #07110f; }
+.pwf-showcase--amber,
+[data-pwf-tint="amber"] { --pwf-tint-glow: #5a4408; --pwf-tint-edge: #2c2305; --pwf-tint-base: #130f04; }
+.pwf-showcase--violet,
+[data-pwf-tint="violet"] { --pwf-tint-glow: #4a1a5e; --pwf-tint-edge: #2a0f3a; --pwf-tint-base: #0f0714; }
+.pwf-showcase--blue,
+[data-pwf-tint="blue"] { --pwf-tint-glow: #16456f; --pwf-tint-edge: #0d2338; --pwf-tint-base: #070d14; }
+.pwf-showcase--rose,
+[data-pwf-tint="rose"] { --pwf-tint-glow: #6f1d3a; --pwf-tint-edge: #3a0d1f; --pwf-tint-base: #140509; }
+.pwf-showcase--slate,
+[data-pwf-tint="slate"] { --pwf-tint-glow: #3a4450; --pwf-tint-edge: #202830; --pwf-tint-base: #0b0e12; }
+.pwf-showcase--emerald,
+[data-pwf-tint="emerald"] { --pwf-tint-glow: #06603f; --pwf-tint-edge: #033a28; --pwf-tint-base: #02130d; }
+.pwf-showcase--forest,
+[data-pwf-tint="forest"] { --pwf-tint-glow: #2c5420; --pwf-tint-edge: #183311; --pwf-tint-base: #091207; }
+.pwf-showcase--lime,
+[data-pwf-tint="lime"] { --pwf-tint-glow: #47590a; --pwf-tint-edge: #2a3606; --pwf-tint-base: #0e1203; }
+.pwf-showcase--olive,
+[data-pwf-tint="olive"] { --pwf-tint-glow: #55521f; --pwf-tint-edge: #32300f; --pwf-tint-base: #121106; }
+.pwf-showcase--gold,
+[data-pwf-tint="gold"] { --pwf-tint-glow: #6b5200; --pwf-tint-edge: #3d2f00; --pwf-tint-base: #151000; }
+.pwf-showcase--orange,
+[data-pwf-tint="orange"] { --pwf-tint-glow: #7d3a06; --pwf-tint-edge: #481f02; --pwf-tint-base: #180a01; }
+.pwf-showcase--rust,
+[data-pwf-tint="rust"] { --pwf-tint-glow: #702c16; --pwf-tint-edge: #40170a; --pwf-tint-base: #160704; }
+.pwf-showcase--red,
+[data-pwf-tint="red"] { --pwf-tint-glow: #7c1518; --pwf-tint-edge: #47090b; --pwf-tint-base: #170203; }
+.pwf-showcase--crimson,
+[data-pwf-tint="crimson"] { --pwf-tint-glow: #7a0a30; --pwf-tint-edge: #47041b; --pwf-tint-base: #18010a; }
+.pwf-showcase--wine,
+[data-pwf-tint="wine"] { --pwf-tint-glow: #561227; --pwf-tint-edge: #340a18; --pwf-tint-base: #120308; }
+.pwf-showcase--magenta,
+[data-pwf-tint="magenta"] { --pwf-tint-glow: #74105c; --pwf-tint-edge: #420834; --pwf-tint-base: #160211; }
+.pwf-showcase--plum,
+[data-pwf-tint="plum"] { --pwf-tint-glow: #56234f; --pwf-tint-edge: #33142f; --pwf-tint-base: #12070f; }
+.pwf-showcase--indigo,
+[data-pwf-tint="indigo"] { --pwf-tint-glow: #2e2778; --pwf-tint-edge: #191546; --pwf-tint-base: #090818; }
+.pwf-showcase--navy,
+[data-pwf-tint="navy"] { --pwf-tint-glow: #12295c; --pwf-tint-edge: #0a1736; --pwf-tint-base: #030813; }
+.pwf-showcase--ocean,
+[data-pwf-tint="ocean"] { --pwf-tint-glow: #07507a; --pwf-tint-edge: #042e48; --pwf-tint-base: #01101a; }
+.pwf-showcase--cyan,
+[data-pwf-tint="cyan"] { --pwf-tint-glow: #035d6b; --pwf-tint-edge: #02363f; --pwf-tint-base: #011316; }
+.pwf-showcase--copper,
+[data-pwf-tint="copper"] { --pwf-tint-glow: #6e3f1e; --pwf-tint-edge: #3f230f; --pwf-tint-base: #160c05; }
+.pwf-showcase--coffee,
+[data-pwf-tint="coffee"] { --pwf-tint-glow: #4a3427; --pwf-tint-edge: #2b1e16; --pwf-tint-base: #100b08; }
+.pwf-showcase--graphite,
+[data-pwf-tint="graphite"] { --pwf-tint-glow: #454545; --pwf-tint-edge: #262626; --pwf-tint-base: #0f0f0f; }
+.pwf-showcase--black,
+[data-pwf-tint="black"] { --pwf-tint-glow: #1f1f1f; --pwf-tint-edge: #0c0c0c; --pwf-tint-base: #000000; }
+.pwf-showcase--silver,
+[data-pwf-tint="silver"] { --pwf-tint-glow: #ffffff; --pwf-tint-edge: #c4ccd6; --pwf-tint-base: #dde2e9; }
+.pwf-showcase--snow,
+[data-pwf-tint="snow"] { --pwf-tint-glow: #ffffff; --pwf-tint-edge: #dcebfa; --pwf-tint-base: #f6faff; }
+.pwf-showcase--sand,
+[data-pwf-tint="sand"] { --pwf-tint-glow: #fff6e2; --pwf-tint-edge: #ecd6ad; --pwf-tint-base: #f6e8cb; }
+
+.pwf-showcase--pride,
+[data-pwf-tint="pride"] {
+  --pwf-tint-glow: #7c26a0;
+  --pwf-tint-edge: #1e56d6;
+  --pwf-tint-base: #170c1d;
+  --pwf-tint-background:
+    radial-gradient(circle at 0 0, rgba(214, 40, 52, 0.62), transparent 48%),
+    radial-gradient(circle at 34% -8%, rgba(214, 104, 10, 0.5), transparent 46%),
+    radial-gradient(circle at 72% -10%, rgba(150, 128, 0, 0.5), transparent 46%),
+    radial-gradient(circle at 104% 34%, rgba(10, 126, 62, 0.55), transparent 48%),
+    radial-gradient(circle at 74% 112%, rgba(30, 86, 214, 0.62), transparent 52%),
+    radial-gradient(circle at 6% 108%, rgba(124, 38, 160, 0.66), transparent 54%),
+    #170c1d;
+  --pwf-tint-surface: linear-gradient(100deg, #8d1d33, #8a4308 26%, #1d5f33 52%, #1d478f 76%, #5b2277);
+}
+
+:root :is(
+  .pwf-button[data-pwf-tint],
+  .pwf-badge[data-pwf-tint],
+  .pwf-card__header[data-pwf-tint],
+  .pwf-card[data-pwf-tint] > .pwf-card__header,
+  .pwf-dialog__header[data-pwf-tint],
+  .pwf-dialog[data-pwf-tint] .pwf-dialog__header,
+  .pwf-overlay[data-pwf-tint] > .pwf-overlay__header,
+  .pwf-navbar[data-pwf-tint],
+  .pwf-app__header[data-pwf-tint],
+  .pwf-app__subbar[data-pwf-tint]
+):is([data-pwf-tint], :not(#pwf-tint)) {
+  --pwf-color-text: var(--pwf-tint-text, #ffffff);
+  --pwf-color-text-muted: var(--pwf-tint-text, #ffffff);
+  background: var(--pwf-tint-surface, linear-gradient(135deg,
+    color-mix(in srgb, var(--pwf-tint-glow) 92%, #ffffff), var(--pwf-tint-edge)));
+  color: var(--pwf-tint-text, #ffffff);
+  text-shadow: none;
+}
+
+/* Text inside a tinted bar follows the bar, not the theme. */
+:root :is(
+  .pwf-button[data-pwf-tint],
+  .pwf-badge[data-pwf-tint],
+  .pwf-card__header[data-pwf-tint],
+  .pwf-card[data-pwf-tint] > .pwf-card__header,
+  .pwf-dialog__header[data-pwf-tint],
+  .pwf-dialog[data-pwf-tint] .pwf-dialog__header,
+  .pwf-overlay[data-pwf-tint] > .pwf-overlay__header,
+  .pwf-navbar[data-pwf-tint],
+  .pwf-app__header[data-pwf-tint],
+  .pwf-app__subbar[data-pwf-tint]
+):is([data-pwf-tint], :not(#pwf-tint)) :is(h1, h2, h3, h4, strong, a, span, label, .pwf-icon, .pwf-eyebrow, .pwf-dialog__control, .pwf-overlay__close) {
+  color: var(--pwf-tint-text, #ffffff);
+}
+
+:root .pwf-button[data-pwf-tint]:is([data-pwf-tint], :not(#pwf-tint)) {
+  border: 1px solid color-mix(in srgb, var(--pwf-tint-glow) 55%, #ffffff);
+}
+:root .pwf-button[data-pwf-tint]:is([data-pwf-tint], :not(#pwf-tint)):hover { filter: brightness(1.18); }
+
+/* Light tints use dark text. */
+[data-pwf-tint="silver"],
+[data-pwf-tint="snow"],
+[data-pwf-tint="sand"] {
+  --pwf-tint-text: #141c27;
+  --pwf-tint-surface: linear-gradient(135deg, var(--pwf-tint-glow), var(--pwf-tint-edge));
+}
+
+[data-pwf-contrast="more"] [data-pwf-tint] { text-decoration-thickness: 0.15em; outline: 1px solid currentColor; outline-offset: -1px; }
+
+
+/* pwf/src/components/disclosure.css */
 .pwf-accordion { display: grid; gap: var(--pwf-space-2); }
 
 .pwf-accordion__item {
@@ -801,7 +1322,7 @@ progress {
 .pwf-dropdown__divider { height: 1px; margin: 0.25rem; background: var(--pwf-color-border); }
 
 
-/* src/components/navigation.css */
+/* pwf/src/components/navigation.css */
 .pwf-list-group { display: grid; overflow: hidden; border: 1px solid var(--pwf-color-border); border-radius: var(--pwf-radius-md); background: var(--pwf-color-surface-solid); }
 .pwf-list-group__item { display: flex; align-items: center; justify-content: space-between; gap: var(--pwf-space-4); border: 0; border-bottom: 1px solid var(--pwf-color-border); padding: 0.8rem 1rem; background: transparent; color: var(--pwf-color-text); text-align: start; text-decoration: none; }
 .pwf-list-group__item:last-child { border-bottom: 0; }
@@ -821,7 +1342,7 @@ progress {
 .pwf-button-group > .pwf-button:last-child { border-start-end-radius: var(--pwf-radius-md); border-end-end-radius: var(--pwf-radius-md); }
 
 
-/* src/components/patterns.css */
+/* pwf/src/components/patterns.css */
 .pwf-navbar {
   display: flex;
   align-items: center;
@@ -967,11 +1488,14 @@ progress {
 }
 
 
-/* src/shell/app-shell.css */
+/* pwf/src/shell/app-shell.css */
 .pwf-app {
   --pwf-route-accent: var(--pwf-color-accent);
+  --pwf-shell-header-height: 3.5rem;
   min-height: 100dvh;
   display: grid;
+  /* Without this, a long non-wrapping row widens the whole page on phones. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr) auto auto;
   background:
     radial-gradient(circle at top left, var(--pwf-color-canvas-accent), transparent 34%),
@@ -998,7 +1522,7 @@ progress {
 
 .pwf-app__header-inner {
   width: min(100%, var(--pwf-layout-wide));
-  height: 3.5rem;
+  height: var(--pwf-shell-header-height);
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -1026,6 +1550,19 @@ progress {
   color: var(--pwf-color-text);
   text-decoration: none;
 }
+
+/* Logo and name instead of the fixed-size brandmark. */
+.pwf-app__brand--wordmark {
+  width: auto;
+  flex: 0 0 auto;
+  gap: 0.5rem;
+  padding-inline: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pwf-app__brand-logo { width: 1.75rem; height: 1.75rem; border-radius: 0.4rem; object-fit: contain; }
 
 .pwf-brandmark {
   width: 100%;
@@ -1071,7 +1608,7 @@ progress {
   border-inline: 1px solid transparent;
   margin-block-end: -2px;
   padding-inline: 1.5rem;
-  color: #6b7280;
+  color: var(--pwf-color-text-muted);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -1080,7 +1617,8 @@ progress {
 
 .pwf-app__tab:hover { color: var(--pwf-route-accent); }
 
-.pwf-app__tab[aria-current="page"] {
+.pwf-app__tab[aria-current="page"],
+.pwf-app__tab[data-pwf-current="true"] {
   z-index: 2;
   border-top-color: var(--pwf-route-accent);
   border-inline-color: var(--pwf-color-border);
@@ -1088,6 +1626,43 @@ progress {
   background: var(--pwf-color-surface-muted);
   color: var(--pwf-color-text);
 }
+
+/* A tab that opens a dropdown of related pages. */
+.pwf-app__tab-group { position: relative; height: 100%; }
+.pwf-app__tab-group > summary { list-style: none; cursor: pointer; }
+.pwf-app__tab-group > summary::-webkit-details-marker { display: none; }
+.pwf-app__tab-caret { width: 0.75rem; height: 0.75rem; opacity: 0.7; transition: rotate var(--pwf-duration-normal); }
+.pwf-app__tab-group[open] .pwf-app__tab-caret { rotate: 180deg; }
+
+.pwf-app__tab-menu {
+  position: absolute;
+  z-index: 1250;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 0;
+  min-width: 12rem;
+  display: grid;
+  gap: 0.15rem;
+  border: 1px solid var(--pwf-color-border);
+  border-radius: var(--pwf-radius-md);
+  padding: 0.3rem;
+  background: var(--pwf-color-surface-solid);
+  box-shadow: var(--pwf-shadow-md);
+}
+
+.pwf-app__tab-menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--pwf-radius-sm);
+  padding: 0.5rem 0.7rem;
+  color: var(--pwf-color-text);
+  font-size: 0.875rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pwf-app__tab-menu a:hover { background: var(--pwf-color-surface-muted); }
+.pwf-app__tab-menu a[aria-current="page"] { background: color-mix(in srgb, var(--pwf-route-accent) 14%, transparent); font-weight: 700; }
 
 .pwf-app__actions {
   display: flex;
@@ -1111,6 +1686,8 @@ progress {
   cursor: pointer;
   transition: color var(--pwf-duration-normal), background var(--pwf-duration-normal);
 }
+
+.pwf-app__action[aria-current="page"] { color: var(--pwf-route-accent); }
 
 .pwf-app__action:hover {
   background: color-mix(in srgb, var(--pwf-color-text) 5%, transparent);
@@ -1164,46 +1741,39 @@ progress {
 .pwf-app__mobile-pages summary:focus-visible { outline: 2px solid var(--pwf-color-focus); outline-offset: -3px; }
 .pwf-app__mobile-current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pwf-app__mobile-disclosure {
-  position: relative;
   width: 1.65rem;
   height: 1.65rem;
+  display: grid;
   flex: 0 0 1.65rem;
+  place-items: center;
   margin-inline-start: auto;
-  border: 1px solid var(--pwf-color-border);
-  border-radius: 0.55rem;
-  background: color-mix(in srgb, var(--pwf-color-text) 5%, transparent);
+  border-radius: 50%;
   color: var(--pwf-route-accent);
-  transition: border-color var(--pwf-duration-normal), background var(--pwf-duration-normal);
+  transition: background var(--pwf-duration-normal);
 }
 
-.pwf-app__mobile-disclosure::before,
-.pwf-app__mobile-disclosure::after {
+.pwf-app__mobile-disclosure::before {
   content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  width: 0.7rem;
-  height: 0.125rem;
-  border-radius: 9999px;
-  background: currentColor;
-  translate: -50% -50%;
-  transition: opacity var(--pwf-duration-normal), scale var(--pwf-duration-normal);
+  width: 0.45rem;
+  height: 0.45rem;
+  border-inline-end: 0.15rem solid currentColor;
+  border-block-end: 0.15rem solid currentColor;
+  rotate: 45deg;
+  translate: 0 -0.12rem;
+  transition: rotate var(--pwf-duration-normal), translate var(--pwf-duration-normal);
 }
 
-.pwf-app__mobile-disclosure::after { rotate: 90deg; }
-.pwf-app__mobile-pages[open] .pwf-app__mobile-disclosure {
-  border-color: color-mix(in srgb, var(--pwf-route-accent) 55%, var(--pwf-color-border));
-  background: color-mix(in srgb, var(--pwf-route-accent) 14%, transparent);
-}
-.pwf-app__mobile-pages[open] .pwf-app__mobile-disclosure::after { opacity: 0; scale: 0.35 1; }
+.pwf-app__mobile-pages[open] .pwf-app__mobile-disclosure { background: color-mix(in srgb, var(--pwf-route-accent) 14%, transparent); }
+.pwf-app__mobile-pages[open] .pwf-app__mobile-disclosure::before { rotate: 225deg; translate: 0 0.12rem; }
 
 .pwf-app__mobile-menu {
   position: fixed;
   z-index: 1250;
   inset-block-start: 4rem;
   inset-inline: 1rem;
+  max-height: calc(100dvh - 5rem);
   display: grid;
-  overflow: hidden;
+  overflow-y: auto;
   border: 1px solid var(--pwf-color-border);
   border-radius: 0.75rem;
   background: var(--pwf-color-surface-solid);
@@ -1228,6 +1798,10 @@ progress {
 }
 
 .pwf-app__subbar {
+  position: sticky;
+  z-index: 1150;
+  /* Directly below the sticky header: its inner height plus its 2px border. */
+  inset-block-start: calc(var(--pwf-shell-header-height) + 2px);
   border-bottom: 1px solid var(--pwf-color-border);
   background: var(--pwf-shell-header, var(--pwf-color-surface-solid));
   backdrop-filter: blur(var(--pwf-blur-surface)) saturate(1.2);
@@ -1236,18 +1810,22 @@ progress {
 
 .pwf-app__subbar-inner {
   width: min(100%, var(--pwf-layout-wide));
-  height: 2.25rem;
+  min-height: 2.25rem;
   margin-inline: auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-inline: 1rem;
+  gap: 0.35rem 1rem;
+  padding: 0.4rem 1rem;
 }
 
 .pwf-breadcrumb,
 .pwf-context-nav {
+  min-width: 0;
+  max-width: 100%;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1.25rem;
   color: var(--pwf-color-text-muted);
@@ -1258,6 +1836,7 @@ progress {
 
 .pwf-breadcrumb ol {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   margin: 0;
@@ -1374,7 +1953,7 @@ progress {
   .pwf-app__tabs { display: none; }
   .pwf-app__mobile-pages { display: flex; }
   .pwf-app__content { padding: 1.5rem 1rem 3rem; }
-  .pwf-context-nav { overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .pwf-context-nav { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   .pwf-context-nav::-webkit-scrollbar { display: none; }
   .pwf-app__footer-inner { grid-template-columns: 1fr auto; }
   .pwf-app__footer-links { grid-column: 1 / -1; grid-row: 1; }
@@ -1384,6 +1963,8 @@ progress {
   .pwf-app__header-inner { gap: 0.5rem; }
   .pwf-app__header-primary { width: 0; gap: 0.35rem; }
   .pwf-app__brand { width: 2.85rem; height: 2.85rem; flex-basis: 2.85rem; }
+  .pwf-app__brand--wordmark { width: auto; flex-basis: auto; padding-inline: 0; }
+  .pwf-app__brand-logo + .pwf-app__brand-name { display: none; }
   .pwf-brandmark { grid-template-columns: 1fr; border-radius: 0.55rem; }
   .pwf-brandmark > span { display: none; }
   .pwf-brandmark > span:first-child { display: grid; font-size: 1.25rem; }
@@ -1405,7 +1986,7 @@ progress {
 }
 
 
-/* src/shell/content.css */
+/* pwf/src/shell/content.css */
 .pwf-eyebrow {
   margin: 0;
   color: var(--pwf-color-text-muted);
@@ -1692,7 +2273,7 @@ progress {
 }
 
 
-/* src/shell/overlays.css */
+/* pwf/src/shell/overlays.css */
 .pwf-overlay {
   width: min(32rem, calc(100vw - 2rem));
   max-width: calc(100vw - 2rem);
@@ -1879,7 +2460,7 @@ html:has(.pwf-overlay[open]) { overflow: hidden; overscroll-behavior: none; }
 }
 
 
-/* src/content/markdown.css */
+/* pwf/src/content/markdown.css */
 .pwf-document-layout {
   display: grid;
   grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
@@ -1940,12 +2521,15 @@ html:has(.pwf-overlay[open]) { overflow: hidden; overscroll-behavior: none; }
 .pwf-markdown__fallback { border: 1px dashed var(--pwf-color-border); border-radius: 1rem; padding: 1rem; color: var(--pwf-color-text-muted); }
 
 @media (max-width: 56rem) {
-  .pwf-document-layout { grid-template-columns: 1fr; }
+  .pwf-document-layout { grid-template-columns: minmax(0, 1fr); }
   .pwf-document-nav-wrap { position: static; }
-  .pwf-document-nav { width: max-content; min-width: 100%; grid-auto-flow: column; grid-auto-columns: max-content; }
+  .pwf-document-nav { width: 100%; overflow-x: auto; grid-auto-flow: column; grid-auto-columns: max-content; }
 }
 
 @media (max-width: 40rem) {
   .pwf-markdown { padding: 1.25rem; }
   .pwf-markdown table { display: block; overflow-x: auto; }
 }
+
+/* Long paths and identifiers must not widen narrow screens. */
+.pwf-markdown :not(pre) > code { overflow-wrap: anywhere; }

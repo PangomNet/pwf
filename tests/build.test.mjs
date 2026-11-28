@@ -13,6 +13,11 @@ test('foundation build is complete and application-neutral', async () => {
   assert.match(css, /\.pwf-app__header/);
   assert.match(css, /\.pwf-app__framework-divider/);
   assert.match(css, /\.pwf-overlay/);
+  assert.match(css, /\.pwf-dialog--framed/);
+  assert.match(css, /\.pwf-dialog--responsive/);
+  assert.match(css, /\.pwf-motion--rise-in/);
+  assert.equal(new Set(css.match(/\[data-pwf-tint="[a-z]+"\](?=\s*\{ --pwf-tint-glow|\s*\{\n  --pwf-tint-glow)/g)).size, 30, 'thirty tint colors');
+  assert.match(css, /--pwf-color-on-danger/);
   assert.match(css, /\.pwf-markdown/);
   assert.match(css, /\.pwf-settings-layout/);
   assert.match(css, /\.pwf-scroll-rail__thumb/);
@@ -44,11 +49,15 @@ test('shell reference keeps navigation usable as complete page links', async () 
   assert.doesNotMatch(home, /<button[^>]+pwf-nav-card/);
   assert.match(settings, /id="appearance"/);
   assert.match(settings, /id="privacy"/);
-  assert.match(settings, /data-shell-color-scheme/);
+  assert.match(settings, /data-pwf-pref="colorScheme"/);
   const documentPage = await read('../examples/shell/document.html');
   const documentRuntime = await read('../examples/shell/document.js');
   const onaRelationship = await read('../docs/ona-monitor-relationship.md');
   const components = await read('../examples/shell/components.html');
+  for (const page of [home, documentPage, components]) {
+    assert.match(page, /class="pwf-prefs" role="group" aria-label="Darstellung" data-pwf-pref-container hidden/);
+    assert.doesNotMatch(page, /role="radiogroup"/);
+  }
   assert.match(documentPage, /data-pwf-markdown-viewer/);
   assert.match(documentPage, /data-pwf-overlay-placement="search"/);
   assert.match(documentPage, /data-pwf-overlay-placement="top-end"/);
@@ -81,7 +90,7 @@ test('shell reference keeps navigation usable as complete page links', async () 
 });
 
 test('launcher pins are functional and persistence stays injected', async () => {
-  const launcher = await read('../src/js/launcher.js');
+  const launcher = await read('../pwf/src/js/launcher.js');
   const shellExample = await read('../examples/shell/shell.js');
   assert.match(launcher, /export function initLaunchers/);
   assert.match(launcher, /aria-pressed/);
@@ -93,12 +102,12 @@ test('launcher pins are functional and persistence stays injected', async () => 
 });
 
 test('search and custom scroll rail implement the usability contract', async () => {
-  const overlays = await read('../src/shell/overlays.css');
-  const rail = await read('../src/js/scroll-rail.js');
-  const dialog = await read('../src/js/dialog.js');
+  const overlays = await read('../pwf/src/shell/overlays.css');
+  const rail = await read('../pwf/src/js/scroll-rail.js');
+  const dialog = await read('../pwf/src/js/dialog.js');
   assert.match(overlays, /data-pwf-overlay-placement="search"\]::backdrop[\s\S]+background: transparent/);
   assert.match(dialog, /data-pwf-dialog-select/);
-  assert.match(dialog, /querySelector\('\[autofocus\], \[data-pwf-dialog-focus\]'\)/);
+  assert.match(dialog, /'\[autofocus\], \[data-pwf-dialog-focus\]'/);
   assert.match(rail, /pointerdown/);
   assert.match(rail, /wheel/);
   assert.match(rail, /ArrowLeft/);
@@ -108,7 +117,7 @@ test('search and custom scroll rail implement the usability contract', async () 
 });
 
 test('Markdown content module is dependency-free and avoids HTML injection', async () => {
-  const source = await read('../src/js/markdown-viewer.js');
+  const source = await read('../pwf/src/js/markdown-viewer.js');
   const built = await read('../dist/markdown-viewer.js');
   assert.match(source, /export function renderMarkdown/);
   assert.match(source, /export async function loadMarkdownViewer/);
@@ -130,61 +139,127 @@ test('themes remain outside the core bundle', async () => {
   assert.match(quiet, /data-pwf-theme="quiet"/);
   assert.match(standard, /data-pwf-theme="standard"/);
   assert.match(standard, /--pwf-layout-wide: 1600px/);
-  const files = await readdir(new URL('../src/themes/', import.meta.url));
+  const files = await readdir(new URL('../pwf/src/themes/', import.meta.url));
   const manifests = files.filter((file) => file.endsWith('.theme.json'));
-  assert.equal(manifests.length, 19);
+  assert.equal(manifests.length, 26);
+  const parsed = [];
   for (const file of manifests) {
-    const manifest = JSON.parse(await read(`../src/themes/${file}`));
+    const manifest = JSON.parse(await read(`../pwf/src/themes/${file}`));
+    parsed.push(manifest);
     assert.equal(manifest.removable, true);
     assert.ok(manifest.category && manifest.provenance && Array.isArray(manifest.assets));
     assert.ok(Array.isArray(manifest.modes) && manifest.modes.length >= 1 && manifest.modes.length <= 2);
-    await access(new URL(`../src/themes/${manifest.styles[0]}`, import.meta.url));
+    await access(new URL(`../pwf/src/themes/${manifest.styles[0]}`, import.meta.url));
   }
-  const historical = await Promise.all(manifests.filter((file) => file.startsWith('panplay-') && file !== 'panplay-studio.theme.json').map(async (file) => JSON.parse(await read(`../src/themes/${file}`))));
-  assert.equal(historical.length, 11);
-  assert.ok(historical.every((manifest) => manifest.modes.length === 1));
-  assert.deepEqual(historical.find((manifest) => manifest.id === 'panplay-cosmo').modes, ['dark']);
+  assert.equal(parsed.filter((manifest) => manifest.category === 'retro').length, 4);
+  assert.ok(parsed.every((manifest) => manifest.category !== 'player'));
+  assert.deepEqual(parsed.find((manifest) => manifest.id === 'chunky-90s').features, ['groupbox']);
+  assert.ok(parsed.every((manifest) => manifest.modes.includes('light') && manifest.modes.includes('dark')), 'light and dark are mandatory');
+  assert.equal(JSON.parse(await read('../pwf/schemas/theme.schema.json')).properties.modes.minItems, 2);
+  for (const manifest of parsed.filter((entry) => entry.variants)) {
+    const css = await read(`../pwf/src/themes/${manifest.styles[0]}`);
+    for (const variant of manifest.variants.slice(1)) {
+      const selector = `[data-pwf-theme="${manifest.id}"][data-pwf-theme-variant="${variant.id}"]`;
+      const start = css.indexOf(`${selector} {`);
+      assert.ok(start >= 0, `${manifest.id}/${variant.id} has a token block`);
+      const block = css.slice(start, css.indexOf('}', start));
+      assert.match(block, /--pwf-color-accent: (light-dark\(|#)/, `${manifest.id}/${variant.id} accent`);
+      assert.match(block, /light-dark\(/, `${manifest.id}/${variant.id} defines light and dark`);
+      assert.doesNotMatch(block, /color-scheme:/, 'a variant never fixes the color scheme');
+    }
+  }
+  assert.ok(parsed.every((manifest) => !/panplay|windows|bluey|cosmo/i.test(manifest.name) || manifest.id === 'panplay-studio'));
 });
 
 test('theme manager keeps optional designs removable and storage-free', async () => {
-  const manager = await read('../src/js/theme-manager.js');
+  const manager = await read('../pwf/src/js/theme-manager.js');
   const catalog = await read('../examples/shell/themes.js');
   const showcase = await read('../examples/shell/components.html');
-  const aero = await read('../src/themes/panplay-aero.css');
-  const win9x = await read('../src/themes/panplay-win9x.css');
+  const aero = await read('../pwf/src/themes/aero.css');
+  const chunky = await read('../pwf/src/themes/chunky-90s.css');
   assert.match(manager, /export function createThemeManager/);
   assert.match(manager, /export function getThemeModeState/);
   assert.match(manager, /data-pwf-theme-style/);
   assert.match(manager, /pwf:theme-change/);
-  assert.match(showcase, /data-showcase-theme="panplay-aero"/);
-  assert.match(showcase, /data-showcase-theme="panplay-win9x"/);
-  assert.match(aero, /\[data-pwf-theme="panplay-aero"\] \.pwf-button/);
-  assert.match(win9x, /border: 2px outset/);
+  assert.match(showcase, /data-showcase-theme="aero"/);
+  assert.match(showcase, /data-showcase-theme="chunky-90s"/);
+  assert.match(showcase, /data-showcase-theme="black-edition"/);
+  assert.match(showcase, /data-showcase-theme="australian-toddler"/);
+  assert.match(aero, /\[data-pwf-theme="aero"\] \.pwf-button/);
+  assert.match(chunky, /border: 2px outset/);
+  assert.match(chunky, /linear-gradient\(45deg, transparent 50%, var\(--pwf-color-text\) 50%\) right 12px/, 'select arrow points down');
+  assert.match(chunky, /\[data-pwf-groupbox\]::before/);
+  const metro = await read('../pwf/src/themes/metro.css');
+  assert.match(metro, /prefers-reduced-motion: no-preference/);
+  assert.match(metro, /data-pwf-motion="reduce"/);
   assert.doesNotMatch(manager, /localStorage|sessionStorage|document\.cookie/);
-  assert.match(catalog, /panplay-studio/);
-  assert.match(catalog, /artwork-ostfriesland/);
-  assert.match(catalog, /stadium/);
-  assert.match(catalog, /panplay-win9x/);
-  assert.match(catalog, /panplay-winxp/);
-  assert.match(catalog, /panplay-cosmo/);
-  assert.match(catalog, /modes: \['dark'\]/);
+  for (const id of ['panplay-studio', 'artwork', 'stadium', 'chunky-90s', 'experience', 'metro', 'black-edition', 'australian-toddler']) {
+    assert.ok(catalog.includes(`id: '${id}'`), id);
+  }
+  assert.doesNotMatch(catalog, /id: 'panplay-(?!studio)/);
 
   const { getThemeModeState } = await import(new URL(`../dist/pwf.js?theme=${Date.now()}`, import.meta.url));
   assert.deepEqual({ ...getThemeModeState({ modes: ['dark'] }, 'auto'), supported: [...getThemeModeState({ modes: ['dark'] }, 'auto').supported] }, { requested: 'auto', resolved: 'dark', locked: true, supported: ['dark'] });
   assert.equal(getThemeModeState({ modes: ['light', 'dark'] }, 'auto').resolved, 'auto');
   assert.equal(getThemeModeState({ modes: ['light', 'dark'] }, 'dark').locked, false);
 
-  for (const id of ['default', 'light', 'laut', 'hc-dark', 'glass', 'deepin', 'aqua', 'aero', 'winxp', 'win9x', 'cosmo']) {
-    const themeCss = await read(`../src/themes/panplay-${id}.css`);
-    assert.match(themeCss, /\.pwf-dropdown/);
-    assert.match(themeCss, /\.pwf-player/);
-    assert.match(themeCss, /color-scheme:/);
+  for (const id of ['pangom', 'gaming-daddy', 'booster', 'paper', 'expressive', 'the-player', 'lite', 'loud', 'high-contrast', 'glass', 'deepin', 'aqua', 'aero', 'experience', 'chunky-90s', 'metro', 'black-edition', 'australian-toddler', 'stadium', 'pride', 'winter']) {
+    const themeCss = await read(`../pwf/src/themes/${id}.css`);
+    assert.match(themeCss, /light-dark\(/, id);
+    assert.doesNotMatch(themeCss, /«|»|html@|(^|\n)\s*@ /, id);
+    for (const token of ['text', 'surface-solid', 'on-accent', 'on-danger', 'on-warning', 'on-success', 'focus']) {
+      assert.ok(themeCss.includes(`--pwf-color-${token}:`), `${id} ${token}`);
+    }
+    if (!['stadium', 'pride', 'winter'].includes(id)) {
+      assert.match(themeCss, /\.pwf-dropdown/, id);
+      assert.match(themeCss, /\.pwf-player/, id);
+    }
   }
 });
 
+test('the motion library offers every effect it lists', async () => {
+  const css = await read('../dist/addons/motion-library/motion-library.css');
+  const { MOTION_GROUPS, playMotion } = await import('../dist/addons/motion-library/motion-library.js');
+  const effects = MOTION_GROUPS.flatMap((group) => group.effects);
+  assert.equal(effects.length, 97);
+  for (const { name } of effects) {
+    assert.ok(css.includes(`.pwf-motion.pwf-fx--${name} {`), name);
+    assert.ok(css.includes(`@keyframes pwf-fx-${name} {`), name);
+  }
+  await assert.rejects(playMotion({}, 'nope'), RangeError);
+  assert.doesNotMatch((await read('../dist/pwf.css')), /pwf-fx--/);
+});
+
+test('waiting for a motion effect always ends', async () => {
+  const { playMotion } = await import('../dist/addons/motion-library/motion-library.js');
+  const element = (animations) => ({ offsetWidth: 0, classList: Object.assign([], { add() {}, remove() {} }), getAnimations: () => animations });
+  await playMotion(element([]), 'tada');
+  await playMotion(element([{ animationName: 'pwf-fx-tada', finished: Promise.reject(new Error('canceled')) }]), 'tada');
+  let finish;
+  let settled = false;
+  const waiting = playMotion(element([{ animationName: 'pwf-fx-tada', finished: new Promise((resolve) => { finish = resolve; }) }]), 'tada').then(() => { settled = true; });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(settled, false, 'waits while the effect runs');
+  finish();
+  await waiting;
+});
+
+test('the core depends on neither the web layer nor the executables', async () => {
+  const files = await readdir(new URL('../pwf/', import.meta.url), { recursive: true, withFileTypes: true });
+  for (const entry of files.filter((item) => item.isFile())) {
+    assert.doesNotMatch(entry.name, /\.php$/, entry.name);
+    if (!/\.(js|css|json)$/.test(entry.name)) continue;
+    const source = await readFile(new URL(entry.name, `file:///${entry.parentPath.replaceAll('\\', '/').replace(/^\//, '')}/`), 'utf8');
+    assert.doesNotMatch(source, /(from|import|require|url\()[^;\n]*pwf-[wx]\//, entry.name);
+  }
+  const layer = JSON.parse(await read('../pwf-w/manifest.json'));
+  assert.match(layer.version, /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/);
+  assert.equal(await read('../dist/integrations/php/shell.php'), await read('../pwf-w/php/shell.php'));
+});
+
 test('add-ons are separate, capability-gated packages', async () => {
-  const manifest = JSON.parse(await read('../addons/media-player/manifest.json'));
-  const media = await read('../addons/media-player/media-player.js');
+  const manifest = JSON.parse(await read('../pwf/addons/media-player/manifest.json'));
+  const media = await read('../pwf/addons/media-player/media-player.js');
   const core = await read('../dist/pwf.js');
   assert.equal(manifest.removable, true);
   assert.deepEqual(manifest.capabilities, ['media-playback']);
@@ -211,7 +286,7 @@ test('add-ons are separate, capability-gated packages', async () => {
 
 test('standard shell reference preserves Monitor-derived geometry', async () => {
   const home = await read('../examples/shell/index.html');
-  const shell = await read('../src/shell/app-shell.css');
+  const shell = await read('../pwf/src/shell/app-shell.css');
   assert.match(home, /data-pwf-theme="standard"/);
   assert.match(home, /pwf-app__framework-divider/);
   assert.match(home, /pwf-app__content/);
@@ -221,7 +296,7 @@ test('standard shell reference preserves Monitor-derived geometry', async () => 
 });
 
 test('catalog and license inventory expose required contract fields', async () => {
-  const catalog = JSON.parse(await read('../catalog/components.json'));
+  const catalog = JSON.parse(await read('../pwf/catalog/components.json'));
   const inventory = JSON.parse(await read('../licenses/inventory.json'));
   const packageInfo = JSON.parse(await read('../package.json'));
   assert.equal(catalog.schemaVersion, 1);

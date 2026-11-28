@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schemas/addon.schema.json",
+  "schemaVersion": 1,
+  "id": "motion-library",
+  "name": "PWF Motion Library",
+  "description": "97 opt-in animation effects: attention, back, bounce, fade, flip, light speed, rotate, special, zoom, and slide.",
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "entry": "motion-library.js",
+  "styles": [
+    "motion-library.css"
+  ],
+  "routes": [],
+  "settings": [],
+  "dependencies": [],
+  "capabilities": [],
+  "removable": true
+}

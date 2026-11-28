@@ -1,0 +1,131 @@
+/*
+ * Tint palette: the 30 showcase colors for other surfaces. Put
+ * data-pwf-tint="teal" on a button, badge, card, title bar, dialog, navbar, or
+ * the application header. The doubled attribute and :root raise specificity so
+ * decorative themes do not repaint tinted elements.
+ */
+.pwf-showcase--teal,
+[data-pwf-tint="teal"] { --pwf-tint-glow: #1d5d4f; --pwf-tint-edge: #123a33; --pwf-tint-base: #07110f; }
+.pwf-showcase--amber,
+[data-pwf-tint="amber"] { --pwf-tint-glow: #5a4408; --pwf-tint-edge: #2c2305; --pwf-tint-base: #130f04; }
+.pwf-showcase--violet,
+[data-pwf-tint="violet"] { --pwf-tint-glow: #4a1a5e; --pwf-tint-edge: #2a0f3a; --pwf-tint-base: #0f0714; }
+.pwf-showcase--blue,
+[data-pwf-tint="blue"] { --pwf-tint-glow: #16456f; --pwf-tint-edge: #0d2338; --pwf-tint-base: #070d14; }
+.pwf-showcase--rose,
+[data-pwf-tint="rose"] { --pwf-tint-glow: #6f1d3a; --pwf-tint-edge: #3a0d1f; --pwf-tint-base: #140509; }
+.pwf-showcase--slate,
+[data-pwf-tint="slate"] { --pwf-tint-glow: #3a4450; --pwf-tint-edge: #202830; --pwf-tint-base: #0b0e12; }
+.pwf-showcase--emerald,
+[data-pwf-tint="emerald"] { --pwf-tint-glow: #06603f; --pwf-tint-edge: #033a28; --pwf-tint-base: #02130d; }
+.pwf-showcase--forest,
+[data-pwf-tint="forest"] { --pwf-tint-glow: #2c5420; --pwf-tint-edge: #183311; --pwf-tint-base: #091207; }
+.pwf-showcase--lime,
+[data-pwf-tint="lime"] { --pwf-tint-glow: #47590a; --pwf-tint-edge: #2a3606; --pwf-tint-base: #0e1203; }
+.pwf-showcase--olive,
+[data-pwf-tint="olive"] { --pwf-tint-glow: #55521f; --pwf-tint-edge: #32300f; --pwf-tint-base: #121106; }
+.pwf-showcase--gold,
+[data-pwf-tint="gold"] { --pwf-tint-glow: #6b5200; --pwf-tint-edge: #3d2f00; --pwf-tint-base: #151000; }
+.pwf-showcase--orange,
+[data-pwf-tint="orange"] { --pwf-tint-glow: #7d3a06; --pwf-tint-edge: #481f02; --pwf-tint-base: #180a01; }
+.pwf-showcase--rust,
+[data-pwf-tint="rust"] { --pwf-tint-glow: #702c16; --pwf-tint-edge: #40170a; --pwf-tint-base: #160704; }
+.pwf-showcase--red,
+[data-pwf-tint="red"] { --pwf-tint-glow: #7c1518; --pwf-tint-edge: #47090b; --pwf-tint-base: #170203; }
+.pwf-showcase--crimson,
+[data-pwf-tint="crimson"] { --pwf-tint-glow: #7a0a30; --pwf-tint-edge: #47041b; --pwf-tint-base: #18010a; }
+.pwf-showcase--wine,
+[data-pwf-tint="wine"] { --pwf-tint-glow: #561227; --pwf-tint-edge: #340a18; --pwf-tint-base: #120308; }
+.pwf-showcase--magenta,
+[data-pwf-tint="magenta"] { --pwf-tint-glow: #74105c; --pwf-tint-edge: #420834; --pwf-tint-base: #160211; }
+.pwf-showcase--plum,
+[data-pwf-tint="plum"] { --pwf-tint-glow: #56234f; --pwf-tint-edge: #33142f; --pwf-tint-base: #12070f; }
+.pwf-showcase--indigo,
+[data-pwf-tint="indigo"] { --pwf-tint-glow: #2e2778; --pwf-tint-edge: #191546; --pwf-tint-base: #090818; }
+.pwf-showcase--navy,
+[data-pwf-tint="navy"] { --pwf-tint-glow: #12295c; --pwf-tint-edge: #0a1736; --pwf-tint-base: #030813; }
+.pwf-showcase--ocean,
+[data-pwf-tint="ocean"] { --pwf-tint-glow: #07507a; --pwf-tint-edge: #042e48; --pwf-tint-base: #01101a; }
+.pwf-showcase--cyan,
+[data-pwf-tint="cyan"] { --pwf-tint-glow: #035d6b; --pwf-tint-edge: #02363f; --pwf-tint-base: #011316; }
+.pwf-showcase--copper,
+[data-pwf-tint="copper"] { --pwf-tint-glow: #6e3f1e; --pwf-tint-edge: #3f230f; --pwf-tint-base: #160c05; }
+.pwf-showcase--coffee,
+[data-pwf-tint="coffee"] { --pwf-tint-glow: #4a3427; --pwf-tint-edge: #2b1e16; --pwf-tint-base: #100b08; }
+.pwf-showcase--graphite,
+[data-pwf-tint="graphite"] { --pwf-tint-glow: #454545; --pwf-tint-edge: #262626; --pwf-tint-base: #0f0f0f; }
+.pwf-showcase--black,
+[data-pwf-tint="black"] { --pwf-tint-glow: #1f1f1f; --pwf-tint-edge: #0c0c0c; --pwf-tint-base: #000000; }
+.pwf-showcase--silver,
+[data-pwf-tint="silver"] { --pwf-tint-glow: #ffffff; --pwf-tint-edge: #c4ccd6; --pwf-tint-base: #dde2e9; }
+.pwf-showcase--snow,
+[data-pwf-tint="snow"] { --pwf-tint-glow: #ffffff; --pwf-tint-edge: #dcebfa; --pwf-tint-base: #f6faff; }
+.pwf-showcase--sand,
+[data-pwf-tint="sand"] { --pwf-tint-glow: #fff6e2; --pwf-tint-edge: #ecd6ad; --pwf-tint-base: #f6e8cb; }
+
+.pwf-showcase--pride,
+[data-pwf-tint="pride"] {
+  --pwf-tint-glow: #7c26a0;
+  --pwf-tint-edge: #1e56d6;
+  --pwf-tint-base: #170c1d;
+  --pwf-tint-background:
+    radial-gradient(circle at 0 0, rgba(214, 40, 52, 0.62), transparent 48%),
+    radial-gradient(circle at 34% -8%, rgba(214, 104, 10, 0.5), transparent 46%),
+    radial-gradient(circle at 72% -10%, rgba(150, 128, 0, 0.5), transparent 46%),
+    radial-gradient(circle at 104% 34%, rgba(10, 126, 62, 0.55), transparent 48%),
+    radial-gradient(circle at 74% 112%, rgba(30, 86, 214, 0.62), transparent 52%),
+    radial-gradient(circle at 6% 108%, rgba(124, 38, 160, 0.66), transparent 54%),
+    #170c1d;
+  --pwf-tint-surface: linear-gradient(100deg, #8d1d33, #8a4308 26%, #1d5f33 52%, #1d478f 76%, #5b2277);
+}
+
+:root :is(
+  .pwf-button[data-pwf-tint],
+  .pwf-badge[data-pwf-tint],
+  .pwf-card__header[data-pwf-tint],
+  .pwf-card[data-pwf-tint] > .pwf-card__header,
+  .pwf-dialog__header[data-pwf-tint],
+  .pwf-dialog[data-pwf-tint] .pwf-dialog__header,
+  .pwf-overlay[data-pwf-tint] > .pwf-overlay__header,
+  .pwf-navbar[data-pwf-tint],
+  .pwf-app__header[data-pwf-tint],
+  .pwf-app__subbar[data-pwf-tint]
+):is([data-pwf-tint], :not(#pwf-tint)) {
+  --pwf-color-text: var(--pwf-tint-text, #ffffff);
+  --pwf-color-text-muted: var(--pwf-tint-text, #ffffff);
+  background: var(--pwf-tint-surface, linear-gradient(135deg,
+    color-mix(in srgb, var(--pwf-tint-glow) 92%, #ffffff), var(--pwf-tint-edge)));
+  color: var(--pwf-tint-text, #ffffff);
+  text-shadow: none;
+}
+
+/* Text inside a tinted bar follows the bar, not the theme. */
+:root :is(
+  .pwf-button[data-pwf-tint],
+  .pwf-badge[data-pwf-tint],
+  .pwf-card__header[data-pwf-tint],
+  .pwf-card[data-pwf-tint] > .pwf-card__header,
+  .pwf-dialog__header[data-pwf-tint],
+  .pwf-dialog[data-pwf-tint] .pwf-dialog__header,
+  .pwf-overlay[data-pwf-tint] > .pwf-overlay__header,
+  .pwf-navbar[data-pwf-tint],
+  .pwf-app__header[data-pwf-tint],
+  .pwf-app__subbar[data-pwf-tint]
+):is([data-pwf-tint], :not(#pwf-tint)) :is(h1, h2, h3, h4, strong, a, span, label, .pwf-icon, .pwf-eyebrow, .pwf-dialog__control, .pwf-overlay__close) {
+  color: var(--pwf-tint-text, #ffffff);
+}
+
+:root .pwf-button[data-pwf-tint]:is([data-pwf-tint], :not(#pwf-tint)) {
+  border: 1px solid color-mix(in srgb, var(--pwf-tint-glow) 55%, #ffffff);
+}
+:root .pwf-button[data-pwf-tint]:is([data-pwf-tint], :not(#pwf-tint)):hover { filter: brightness(1.18); }
+
+/* Light tints use dark text. */
+[data-pwf-tint="silver"],
+[data-pwf-tint="snow"],
+[data-pwf-tint="sand"] {
+  --pwf-tint-text: #141c27;
+  --pwf-tint-surface: linear-gradient(135deg, var(--pwf-tint-glow), var(--pwf-tint-edge));
+}
+
+[data-pwf-contrast="more"] [data-pwf-tint] { text-decoration-thickness: 0.15em; outline: 1px solid currentColor; outline-offset: -1px; }

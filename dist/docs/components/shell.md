@@ -16,8 +16,15 @@ showcase is `examples/shell/components.html`, its Markdown handbook is
 
 `.pwf-app` forms a five-row page: application header, secondary bar, main
 content, framework divider, and footer. Use it on the body or another element
-that owns the complete viewport. The header is sticky, while the divider and
-footer remain in normal document flow.
+that owns the complete viewport. The header and the secondary bar are sticky,
+while the divider and footer remain in normal document flow.
+
+The secondary bar sits directly below the header. Its offset follows
+`--pwf-shell-header-height` (3.5rem) plus the 2px header border. It grows and
+wraps when breadcrumbs and context links do not fit one line; below 64rem the
+context links scroll horizontally instead. Header, secondary bar, and main must
+be siblings: an unclosed `<header>` swallows the page and stops both from
+sticking. An ancestor with `overflow: hidden` or `auto` also breaks stickiness.
 
 ```html
 <body class="pwf-app" data-pwf-accent="blue" data-pwf-layout-mode="normal">
@@ -80,9 +87,132 @@ the app launcher. They must not replace addressable navigation destinations.
 
 The mobile page selector uses native `details` and a fixed dropdown. Its flexible
 current-page label truncates before the brand, search, or launcher can be pushed
-out of the header. A framed plus/minus disclosure replaces the former text
-chevron, so open and closed state remain deliberate at small sizes without
-depending on a font glyph.
+out of the header. A chevron points down while the menu is closed and up, on a
+tinted circle, while it is open, so it reads as a dropdown. CSS draws it on the
+empty `.pwf-app__mobile-disclosure` element without a font glyph or icon file;
+do not put markup inside that element.
+
+The footer's first column is a natural place for the
+[display controls](foundation.md#display-controls).
+
+### Tab groups
+
+A tab may open a dropdown of related pages. Use a native
+`details.pwf-app__tab-group` whose `summary` carries `.pwf-app__tab`, with
+ordinary links in `.pwf-app__tab-menu`. When the current page is inside the
+group, set `data-pwf-current="true"` on the summary and `aria-current="page"`
+on the link. The mobile selector lists the child pages directly. Themes that
+clip the header with `overflow: hidden` also clip this dropdown.
+
+```html
+<details class="pwf-app__tab-group" data-pwf-menu>
+  <summary class="pwf-app__tab" data-pwf-current="true">Docs</summary>
+  <div class="pwf-app__tab-menu">
+    <a href="/docs/guide/" aria-current="page">Guide</a>
+    <a href="/docs/api/">API</a>
+  </div>
+</details>
+```
+
+`initShellMenus()` closes `details[data-pwf-menu]` dropdowns on outside clicks
+and Escape and keeps one open at a time. Without JavaScript they stay open until
+their summary is used again.
+
+### Contextual tab
+
+A detail page may add one extra, active tab next to the section it belongs to,
+for example the product being viewed. It is part of that server response, not
+client state: it disappears when the user navigates elsewhere. Pair it with
+breadcrumbs and with context links that belong to the item, such as an edit link
+shown only to users who may edit. Hiding a link is not access control.
+
+### Wordmark brand
+
+`.pwf-app__brand--wordmark` replaces the fixed-size brandmark with an optional
+`.pwf-app__brand-logo` and a `.pwf-app__brand-name`. Add `.pwf-display` to use
+the theme's decorative font. Below 40rem the name hides when a logo exists, so
+the link needs an `aria-label`.
+
+## PHP renderer
+
+`integrations/php/shell.php` (in builds: `dist/integrations/php/shell.php`)
+renders the whole frame for PHP 8.0 or newer: header, tabs, tab groups,
+contextual tab, mobile selector, actions, secondary bar, content container,
+divider, footer, display controls, settings dialog, and startup script. Updating
+the PWF copy therefore updates the markup together with the CSS. The complete
+rendered result is kept as [`examples/shell/template.html`](../../examples/shell/template.html);
+applications in other languages can use it as their reference. A runnable
+example is `examples/php/demo.php`.
+
+```php
+require __DIR__ . '/assets/pwf/integrations/php/shell.php';
+
+$shell = new \Pangom\Pwf\Shell([
+    'lang' => 'de',
+    'title' => 'Produkt',
+    'appName' => 'Meine App',
+    'assets' => 'assets/pwf/',
+    'storageKey' => 'my-app.preferences',
+    'tabs' => ['start' => ['label' => 'Übersicht', 'href' => './', 'icon' => '<path d="M4 4h16v16H4z"/>']],
+    'active' => 'start',
+    'dynamicTab' => ['label' => 'Produkt X', 'href' => 'product.php?id=x'],
+    'breadcrumbs' => [['label' => 'Produkt X']],
+    'context' => [['label' => 'Bearbeiten', 'href' => 'edit.php?id=x']],
+]);
+$shell->open();
+echo '<h1>Produkt X</h1>';
+$shell->close();
+```
+
+`Shell::render($config, $contentHtml)` returns the same page as a string.
+
+| Key | Meaning | Default |
+| --- | --- | --- |
+| `lang` | page language; built-in interface texts exist for `de` and `en` | `en` |
+| `strings` | overrides for single interface texts | none |
+| `title`, `appName` | document title parts | empty, `Application` |
+| `assets` | URL of the PWF build directory, relative to the page | `assets/pwf/` |
+| `themeVariant` | initial theme variant | none |
+| `theme`, `colorScheme`, `accent`, `layout` | initial presentation | `standard`, `auto`, `blue`, `normal` |
+| `stylesheets`, `headHtml` | application styles and extra head markup | none |
+| `brand` | `label`, `href`, optional `logo` | app name, `./`, none |
+| `tabs`, `active` | key to `label`, `href`, `icon`, optional `children`; `active` is a tab or child key | empty |
+| `dynamicTab` | `label`, `href`, optional `icon` and `after` (tab key); becomes the active tab | none |
+| `actions` | header buttons: `label`, `icon`, and `dialog` (ID) or `href` with optional `current` | empty |
+| `breadcrumbRoot` | first breadcrumb as `label` and `href` | the brand |
+| `breadcrumbs` | entries after the root; an entry without `href` is plain text | empty |
+| `context` | secondary links: `label`, `href`, optional `current` | empty |
+| `footerLinks`, `footerMetaHtml`, `divider` | footer content | empty, empty, app name |
+| `dialogsHtml` | application dialogs placed after the footer | empty |
+| `preferences` | footer display controls, settings action and dialog | `true` |
+| `storageKey` | persist preferences in `localStorage` under this key | none: not stored |
+| `bootstrap`, `scripts`, `nonce` | inline `initShell` startup, extra module scripts, CSP nonce | `true`, empty, none |
+
+All labels and URLs are escaped, and link schemes other than `http`, `https`,
+`mailto`, and `tel` become `#`. `icon` (SVG child elements), `headHtml`,
+`footerMetaHtml`, and `dialogsHtml` are inserted as trusted markup: never put
+user input into them. The renderer reads no sessions or cookies; permissions
+decide in the application which actions and links are passed in.
+
+The default startup is an inline module script. Under a Content Security Policy
+without inline scripts, pass `nonce`, or set `bootstrap` to `false` and add your
+own module to `scripts` that calls `initShell()`. `initShell()` already includes
+dialog, tab, and scroll-rail enhancement, so do not also call `initPwf()`.
+Without JavaScript, navigation, dropdowns, and content keep working; display
+controls stay hidden and dialog triggers do nothing.
+
+### Checking the frame
+
+A forgotten `</header>` once made an application header 2222 px tall and broke
+the sticky bars. Check rendered pages, especially hand-written shells:
+
+```sh
+node scripts/check-shell.mjs page.html http://localhost/my-app/
+```
+
+It reports unclosed or stray tags and verifies that header, secondary bar, main,
+and footer exist once, in this order, as direct children of `body`. It is not a
+full HTML validator.
 
 ## Overlays
 

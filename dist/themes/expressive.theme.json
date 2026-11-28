@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "expressive",
+  "name": "Expressive",
+  "description": "Tonal surfaces, large rounded shapes, springy motion and buttons that change shape.",
+  "category": "style",
+  "tags": [
+    "style",
+    "tonal"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF theme following the visual conventions of Material 3 Expressive; contains no Google code, fonts, icons, or assets.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "expressive.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "variants": [
+    {
+      "id": "violet",
+      "name": "Violett"
+    },
+    {
+      "id": "ocean",
+      "name": "Ozean"
+    },
+    {
+      "id": "leaf",
+      "name": "Blatt"
+    },
+    {
+      "id": "sunset",
+      "name": "Abendrot"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "stadium",
+  "name": "Stadium",
+  "description": "A football pitch with mowing stripes, chalk lines, floodlights and a scoreboard header. For match seasons, not for everyday use.",
+  "category": "seasonal",
+  "tags": [
+    "sport",
+    "seasonal",
+    "green"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF design drawn with CSS gradients; accent idea adapted from the ONA Monitor football special tokens without its photographs or schedule.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "stadium.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

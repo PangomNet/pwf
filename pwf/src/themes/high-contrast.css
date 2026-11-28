@@ -1,0 +1,52 @@
+/*
+ * High Contrast: pure black or white with explicit structural borders.
+ * Light and dark variants follow data-pwf-color-scheme through light-dark().
+ */
+[data-pwf-theme="high-contrast"] {
+  --pwf-color-accent: light-dark(#004d40, #19dbe5);
+  --pwf-color-accent-hover: light-dark(#00352c, #7af6fc);
+  --pwf-color-on-accent: light-dark(#ffffff, #000000);
+  --pwf-color-canvas: light-dark(#ffffff, #000000);
+  --pwf-color-canvas-accent: light-dark(#ffffff, #000000);
+  --pwf-color-surface: light-dark(#ffffff, #000000);
+  --pwf-color-surface-solid: light-dark(#ffffff, #000000);
+  --pwf-color-surface-muted: light-dark(#f2f2f2, #0d0d0d);
+  --pwf-color-text: light-dark(#000000, #ffffff);
+  --pwf-color-text-muted: light-dark(#000000, #ffffff);
+  --pwf-color-border: light-dark(#000000, #ffffff);
+  --pwf-color-focus: light-dark(#5b00c2, #ffff00);
+  --pwf-color-danger: light-dark(#9b0000, #ff8080);
+  --pwf-color-on-danger: light-dark(#ffffff, #000000);
+  --pwf-color-warning: light-dark(#5c3d00, #ffff00);
+  --pwf-color-on-warning: light-dark(#ffffff, #000000);
+  --pwf-color-success: light-dark(#005a2b, #1ed9b4);
+  --pwf-color-on-success: light-dark(#ffffff, #000000);
+  --pwf-color-info: light-dark(#003d99, #7af6fc);
+  --pwf-color-backdrop: light-dark(rgba(20,26,34,.5), rgba(0,0,0,.72));
+  --pwf-shell-header: light-dark(#fff, #000);
+  --pwf-shell-stage: light-dark(#fff, #000);
+  --pwf-shell-footer: light-dark(#fff, #000);
+  --pwf-shell-divider: light-dark(#000, #fff);
+  --pwf-shadow-sm: none;
+  --pwf-shadow-md: none;
+}
+[data-pwf-theme="high-contrast"] .pwf-app__framework-divider span { opacity: 1; color: light-dark(#fff, #000); }
+[data-pwf-theme="high-contrast"] :is(.pwf-card, .pwf-panel, .pwf-navbar, .pwf-dialog, .pwf-overlay, .pwf-input, .pwf-select, .pwf-textarea, .pwf-player) { border-width: 2px; }
+[data-pwf-theme="high-contrast"] :is(.pwf-button, .pwf-tabs__tab, .pwf-app__action) { border: 2px solid currentColor; }
+[data-pwf-theme="high-contrast"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)) { border-color: var(--pwf-color-text); }
+[data-pwf-theme="high-contrast"] .pwf-button--secondary { color: var(--pwf-color-text); }
+[data-pwf-theme="high-contrast"] :focus-visible { outline: 3px solid var(--pwf-color-focus); outline-offset: 3px; }
+[data-pwf-theme="high-contrast"] .pwf-app__tab { color: var(--pwf-color-text); }
+[data-pwf-theme="high-contrast"] .pwf-app__tab:is([aria-current="page"], [data-pwf-current="true"]) { border: 2px solid var(--pwf-color-text); border-bottom-color: var(--pwf-color-canvas); color: var(--pwf-color-accent); }
+[data-pwf-theme="high-contrast"] :is(.pwf-dropdown__menu, .pwf-accordion__item, .pwf-list-group__item, .pwf-table, .pwf-table th, .pwf-tabs__tab, .pwf-player__meta, .pwf-player__queue button) { border-color: var(--pwf-color-text); background: var(--pwf-color-canvas); color: var(--pwf-color-text); }
+[data-pwf-theme="high-contrast"] :is(.pwf-dropdown__menu a, .pwf-dropdown__menu button):hover,
+[data-pwf-theme="high-contrast"] .pwf-accordion__item[open] summary,
+[data-pwf-theme="high-contrast"] .pwf-tabs__tab[aria-selected="true"] { background: var(--pwf-color-accent); color: var(--pwf-color-on-accent); }
+[data-pwf-theme="high-contrast"] :is(.pwf-input, .pwf-select, .pwf-textarea, .pwf-file) { border: 3px solid var(--pwf-color-text); background: var(--pwf-color-canvas); color: var(--pwf-color-text); }
+[data-pwf-theme="high-contrast"] :is(.pwf-dialog, .pwf-overlay, .pwf-sheet) { border: 3px solid var(--pwf-color-text); background: var(--pwf-color-canvas); color: var(--pwf-color-text); box-shadow: none; }
+[data-pwf-theme="high-contrast"] .pwf-player { border: 3px solid var(--pwf-color-text); background: var(--pwf-color-canvas); }
+[data-pwf-theme="high-contrast"] .pwf-player__controls { border-top: 3px solid var(--pwf-color-text); background: var(--pwf-color-canvas); color: var(--pwf-color-text); }
+[data-pwf-theme="high-contrast"] .pwf-brandmark { border: 2px solid var(--pwf-color-text); }
+[data-pwf-theme="high-contrast"] .pwf-brandmark > span:nth-child(1) { background: light-dark(#fff, #000); color: light-dark(#000, #fff); }
+[data-pwf-theme="high-contrast"] .pwf-brandmark > span:nth-child(2) { background: light-dark(#000, #fff); color: light-dark(#fff, #000); }
+[data-pwf-theme="high-contrast"] .pwf-brandmark > span:nth-child(3) { background: var(--pwf-color-accent); color: var(--pwf-color-on-accent); }
