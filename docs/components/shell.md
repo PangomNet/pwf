@@ -172,6 +172,7 @@ $shell->close();
 | `strings` | overrides for single interface texts | none |
 | `title`, `appName` | document title parts | empty, `Application` |
 | `assets` | URL of the PWF build directory, relative to the page | `assets/pwf/` |
+| `themeVariant` | initial theme variant | none |
 | `theme`, `colorScheme`, `accent`, `layout` | initial presentation | `standard`, `auto`, `blue`, `normal` |
 | `stylesheets`, `headHtml` | application styles and extra head markup | none |
 | `brand` | `label`, `href`, optional `logo` | app name, `./`, none |

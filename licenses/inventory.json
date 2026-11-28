@@ -1,5 +1,5 @@
 {
-  "$schema": "../schemas/license-inventory.schema.json",
+  "$schema": "../pwf/schemas/license-inventory.schema.json",
   "schemaVersion": 1,
   "projectLicense": "MIT",
   "components": [
@@ -18,6 +18,30 @@
       "license": "MIT",
       "distribution": "source-and-build",
       "notice": "LICENSE; no demonstration media or third-party codecs are distributed"
+    },
+    {
+      "name": "PWF Motion Library add-on",
+      "kind": "first-party",
+      "version": "0.1.0-alpha.7",
+      "license": "MIT",
+      "distribution": "source-and-build",
+      "notice": "LICENSE; keyframes written for PWF, no third-party animation code"
+    },
+    {
+      "name": "PWF Space Stage add-on",
+      "kind": "first-party",
+      "version": "0.1.0-alpha.7",
+      "license": "MIT",
+      "distribution": "source-and-build",
+      "notice": "LICENSE; sky, grain, and planet textures are generated in code; no fonts, images, or sounds are distributed"
+    },
+    {
+      "name": "PWF WordPress feed adapter",
+      "kind": "first-party",
+      "version": "0.1.0-alpha.7",
+      "license": "MIT",
+      "distribution": "source-and-build",
+      "notice": "LICENSE; requires a consumer-supplied PHP 8.0 or newer runtime; contains no WordPress code"
     },
     {
       "name": "PWF PHP shell adapter",

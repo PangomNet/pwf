@@ -4,9 +4,9 @@
   "id": "deepin",
   "name": "Deepin",
   "description": "Compact rounded panes with cyan depth.",
-  "category": "player",
+  "category": "style",
   "tags": [
-    "player",
+    "media-player-heritage",
     "cyan"
   ],
   "removable": true,

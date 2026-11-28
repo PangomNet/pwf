@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applyPreferences, createPreferenceController, normalizePreferences } from '../src/js/preferences.js';
+import { applyPreferences, createPreferenceController, normalizePreferences } from '../pwf/src/js/preferences.js';
 
 function fakeRoot() {
   const properties = new Map();

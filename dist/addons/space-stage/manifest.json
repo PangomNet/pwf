@@ -1,0 +1,17 @@
+{
+  "$schema": "../../schemas/addon.schema.json",
+  "schemaVersion": 1,
+  "id": "space-stage",
+  "name": "PWF Space Stage",
+  "description": "Full-page presentation outside the app frame: animated sky, day and night globe, orbit menu, hash-routed panels, classic view, link feed, and console-style error pages.",
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "entry": "space-stage.js",
+  "styles": ["space-stage.css"],
+  "routes": [],
+  "settings": [],
+  "dependencies": [],
+  "capabilities": [],
+  "removable": true
+}

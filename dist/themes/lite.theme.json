@@ -4,9 +4,9 @@
   "id": "lite",
   "name": "Lite",
   "description": "Wine-red accent; the light variant keeps dark chrome around a light page.",
-  "category": "player",
+  "category": "media",
   "tags": [
-    "player",
+    "media-player-heritage",
     "wine-red"
   ],
   "removable": true,

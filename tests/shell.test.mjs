@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { checkShellMarkup } from '../scripts/check-shell.mjs';
-import { initShellMenus } from '../src/js/shell.js';
+import { initShellMenus } from '../pwf/src/js/shell.js';
 
 const read = async (path) => (await readFile(new URL(path, import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
 
@@ -65,7 +65,7 @@ test('every PHP view has a sound frame and one current page', { skip }, () => {
 });
 
 test('the PHP renderer escapes text and neutralizes script URLs', { skip }, () => {
-  const html = runPhp(['-r', `require 'integrations/php/shell.php';
+  const html = runPhp(['-r', `require 'pwf-w/php/shell.php';
     $evil = '"><script>alert(1)</script>';
     echo \\Pangom\\Pwf\\Shell::render([
       'title' => $evil, 'appName' => $evil, 'storageKey' => '</script><b>', 'assets' => 'assets/pwf',
@@ -81,7 +81,7 @@ test('the PHP renderer escapes text and neutralizes script URLs', { skip }, () =
 });
 
 test('the breadcrumb root may differ from the brand', { skip }, () => {
-  const html = runPhp(['-r', "require 'integrations/php/shell.php';"
+  const html = runPhp(['-r', "require 'pwf-w/php/shell.php';"
     + "echo \\Pangom\\Pwf\\Shell::render(['brand' => ['label' => 'Short', 'href' => './'],"
     + "'breadcrumbRoot' => ['label' => 'Long product name', 'href' => 'home'],"
     + "'breadcrumbs' => [['label' => 'Page']]], '');"]);

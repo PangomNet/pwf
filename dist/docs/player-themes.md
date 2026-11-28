@@ -1,8 +1,9 @@
 # Player themes
 
 Eleven PWF themes began as the fixed designs of the oOPlay/PanPlay media player.
-They are now ordinary PWF themes with their own names, and each has a light and a
-dark variant. One variant keeps the original composition; the other is a PWF
+They are now ordinary PWF themes with their own names, sorted into the regular
+theme groups rather than a category of their own, and each has a light and a dark
+variant. One variant keeps the original composition; the other is a PWF
 addition in the same visual language.
 
 | Theme | ID | Former ID | Original variant | Distinctive markers |

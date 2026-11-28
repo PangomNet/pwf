@@ -3,6 +3,29 @@
 The roadmap is ordered by dependency and migration risk. Each phase should remain
 usable on its own; completion does not require removing working ONA code.
 
+## Toward 1.0
+
+First a beta, then the stable release.
+
+Before `1.0.0-beta.1`:
+
+- fix the feature set;
+- raise the `pwfVersion` ranges of themes and add-ons, which currently exclude
+  versions from 0.2.0 on;
+- decide for each catalog entry whether it is stable or stays experimental;
+- set the minimum browser versions.
+
+Before `1.0.0`:
+
+- test in Firefox, Safari, and on real phones;
+- move at least one real application to the new version;
+- pass the [acceptance checks](docs/design-principles.md#acceptance-checks),
+  including keyboard and screen reader use;
+- publish a PWF website built with PWF.
+
+Ideas around the website: a blog running a WordPress theme made with PWF, as a
+first test of such a theme.
+
 ## Phase 0 — Foundation slice (complete)
 
 - Repository contracts, architecture, license inventory, and contributor rules.
@@ -33,7 +56,8 @@ and build/test output is reproducible.
 - Functional launcher pin/unpin controls with opt-in storage injection.
 - Broad page-pattern library: navbars, Heroes, stats, toolbars, avatars, steps,
   timelines, galleries, loading/empty states, and side sheets.
-- Twenty-one removable theme packs and an on-demand theme manager, including
+- Space Stage add-on and a rebuild of the pangom.net design as its example
+- Twenty-six removable theme packs and an on-demand theme manager, including
   Monitor-derived Artwork/Stadium tokens, PanPlay Studio, and detailed PWF
   reconstructions of all eleven fixed themes found in the local PanPlay/oOPlay
   candidate.
@@ -53,6 +77,13 @@ and build/test output is reproducible.
 
 Exit: ONA can opt into the shell behind an integration switch and fall back to
 its current implementation.
+
+### Design-language ideas (not scheduled)
+
+- `booster`, `paper`, and `expressive` follow established design languages as
+  PWF themes over PWF components, without vendoring those libraries. Their
+  component coverage can still grow, for example floating action buttons,
+  navigation rails, and snackbars.
 
 ## Phase 2 — Platform services
 

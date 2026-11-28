@@ -4,9 +4,9 @@
   "id": "glass",
   "name": "Glass",
   "description": "Floating translucent bars, pill controls and a coral accent.",
-  "category": "player",
+  "category": "style",
   "tags": [
-    "player",
+    "media-player-heritage",
     "glass"
   ],
   "removable": true,

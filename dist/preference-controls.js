@@ -45,7 +45,15 @@ function requestedValue(control, preferences) {
 export function initPreferenceControls(root = document, { controller } = {}) {
   if (!controller) throw new TypeError('initPreferenceControls requires a preference controller.');
   const controls = () => root.querySelectorAll('[data-pwf-pref]');
-  const sync = (preferences = controller.read()) => controls().forEach((control) => render(control, preferences));
+  const preview = (key, value) => {
+    root.querySelectorAll(`[data-pwf-pref-output="${key}"]`).forEach((output) => {
+      output.textContent = key === 'scale' ? `${Math.round(Number(value) * 100)} %` : String(value);
+    });
+  };
+  const sync = (preferences = controller.read()) => {
+    controls().forEach((control) => render(control, preferences));
+    preview('scale', preferences.scale);
+  };
 
   const commit = (control) => {
     const key = control.dataset.pwfPref;
@@ -62,14 +70,15 @@ export function initPreferenceControls(root = document, { controller } = {}) {
     const control = find(event);
     if (control?.tagName === 'BUTTON') commit(control);
   };
-  // Ranges apply while dragging; selects, checkboxes, and radios on change.
+  // A range applies on release ("change"). Applying while dragging would rescale
+  // the page under the pointer; "input" only updates a value preview.
   const onInput = (event) => {
     const control = find(event);
-    if (control?.type === 'range') commit(control);
+    if (control?.type === 'range') preview(control.dataset.pwfPref, control.value);
   };
   const onChange = (event) => {
     const control = find(event);
-    if (control && control.tagName !== 'BUTTON' && control.type !== 'range') commit(control);
+    if (control && control.tagName !== 'BUTTON') commit(control);
   };
 
   const listeners = [['click', onClick], ['input', onInput], ['change', onChange]];

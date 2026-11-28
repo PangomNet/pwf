@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "booster",
+  "name": "Booster",
+  "description": "The familiar utility-toolkit look in three generations: modern, flat, and glossy classic.",
+  "category": "style",
+  "tags": [
+    "style",
+    "toolkit"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF theme following the visual conventions of the Bootstrap toolkit; contains no Bootstrap code, fonts, or assets.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "booster.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "variants": [
+    {
+      "id": "modern",
+      "name": "Modern"
+    },
+    {
+      "id": "flat",
+      "name": "Flach"
+    },
+    {
+      "id": "classic",
+      "name": "Klassisch"
+    }
+  ]
+}

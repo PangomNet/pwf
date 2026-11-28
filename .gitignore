@@ -3,3 +3,6 @@ node_modules/
 *.log
 # Private notes about consuming projects; never published.
 local/
+
+# Real assets and texts for the Pangom example (fonts, imagery, copy). Local only.
+examples/pangom-site/site-assets/

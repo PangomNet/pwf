@@ -1,0 +1,8 @@
+/* Application styles of the example: only what is specific to this site. */
+[data-pwf-feed-source="ona"] { --pwf-feed-source-color: light-dark(#1f6d2b, #39b54a); }
+[data-pwf-feed-source="play"] { --pwf-feed-source-color: light-dark(#b3101c, #ff4a50); }
+
+.pwf-stage-menu .pwf-field { gap: .25rem; }
+
+/* A deployment may replace the lettered wordmark with its own display face. */
+.pwf-console-page__mark { color: var(--pwf-color-text); }

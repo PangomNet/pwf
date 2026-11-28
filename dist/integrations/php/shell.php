@@ -62,7 +62,7 @@ final class Shell
     {
         $this->config = $config + [
             'lang' => 'en', 'title' => '', 'appName' => 'Application', 'assets' => 'assets/pwf/',
-            'theme' => 'standard', 'colorScheme' => 'auto', 'accent' => 'blue', 'layout' => 'normal',
+            'theme' => 'standard', 'themeVariant' => null, 'colorScheme' => 'auto', 'accent' => 'blue', 'layout' => 'normal',
             'stylesheets' => [], 'headHtml' => '', 'brand' => [], 'tabs' => [], 'active' => null,
             'dynamicTab' => null, 'actions' => [], 'breadcrumbRoot' => null, 'breadcrumbs' => [], 'context' => [],
             'footerLinks' => [], 'footerMetaHtml' => '', 'divider' => null, 'dialogsHtml' => '',
@@ -135,8 +135,9 @@ final class Shell
         }
         $title = (string)$this->config['title'];
         $title = $title === '' ? (string)$this->config['appName'] : $title . ' · ' . $this->config['appName'];
+        $variant = $this->config['themeVariant'] === null ? '' : ' data-pwf-theme-variant="' . $this->e($this->config['themeVariant']) . '"';
         $html = '<!doctype html>' . "\n"
-            . '<html lang="' . $this->e($this->config['lang']) . '" data-pwf-theme="' . $theme . '" data-pwf-color-scheme="' . $this->e($this->config['colorScheme'])
+            . '<html lang="' . $this->e($this->config['lang']) . '" data-pwf-theme="' . $theme . '"' . $variant . ' data-pwf-color-scheme="' . $this->e($this->config['colorScheme'])
             . '" data-pwf-contrast="standard" data-pwf-motion="auto">' . "\n<head>\n"
             . '<meta charset="utf-8">' . "\n"
             . '<meta name="viewport" content="width=device-width, initial-scale=1">' . "\n"
@@ -314,7 +315,7 @@ final class Shell
         return '<div class="pwf-prefs" role="group" aria-label="' . $this->t('display') . '" data-pwf-pref-container hidden>' . "\n"
             . '<span class="pwf-segmented" role="group" aria-label="' . $this->t('scheme') . "\">\n" . $schemes . "</span>\n"
             . '<label class="pwf-prefs__scale" title="' . $this->t('scale') . '">' . $this->icon(self::ICON_SCALE)
-            . '<input class="pwf-range" data-pwf-pref="scale" type="range" min="0.75" max="1.5" step="0.05" value="1" aria-label="' . $this->t('scale') . "\"></label>\n"
+            . '<input class="pwf-range" data-pwf-pref="scale" type="range" min="0.75" max="1.5" step="0.05" value="1" aria-label="' . $this->t('scale') . '"><output data-pwf-pref-output="scale">100 %</output></label>' . "\n"
             . $button('data-pwf-pref="contrast" data-pwf-pref-value="more" data-pwf-pref-off="standard" aria-pressed="false"', $this->t('contrast'), self::ICON_CONTRAST)
             . "</div>\n";
     }
@@ -329,7 +330,7 @@ final class Shell
             . "<div class=\"pwf-overlay__body pwf-quick-settings\">\n"
             . '<label class="pwf-quick-setting">' . $heading('scheme', 'schemeHint') . '<select class="pwf-select" data-pwf-pref="colorScheme">'
             . '<option value="auto">' . $this->t('schemeAuto') . '</option><option value="light">' . $this->t('schemeLight') . '</option><option value="dark">' . $this->t('schemeDark') . "</option></select></label>\n"
-            . '<label class="pwf-quick-setting">' . $heading('scale', 'scaleHint') . "<input class=\"pwf-range\" data-pwf-pref=\"scale\" type=\"range\" min=\"0.75\" max=\"1.5\" step=\"0.05\" value=\"1\"></label>\n"
+            . '<label class="pwf-quick-setting">' . $heading('scale', 'scaleHint') . '<output data-pwf-pref-output="scale">100 %</output>' . "<input class=\"pwf-range\" data-pwf-pref=\"scale\" type=\"range\" min=\"0.75\" max=\"1.5\" step=\"0.05\" value=\"1\"></label>\n"
             . '<label class="pwf-choice"><input type="checkbox" data-pwf-pref="contrast"><span>' . $this->t('contrastLabel') . "</span></label>\n"
             . "</div>\n</dialog>\n";
     }

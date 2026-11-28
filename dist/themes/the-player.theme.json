@@ -4,9 +4,9 @@
   "id": "the-player",
   "name": "The Player",
   "description": "Translucent charcoal player chrome with teal controls.",
-  "category": "player",
+  "category": "media",
   "tags": [
-    "player",
+    "media-player-heritage",
     "teal"
   ],
   "removable": true,

@@ -249,7 +249,7 @@
     {
       "id": "showcase-card",
       "status": "experimental",
-      "css": ["pwf-showcase", "pwf-showcase--teal", "pwf-showcase--amber", "pwf-showcase--violet", "pwf-showcase--blue", "pwf-showcase--rose", "pwf-showcase--slate", "pwf-showcase__header", "pwf-showcase__logo", "pwf-showcase__eyebrow", "pwf-showcase__title", "pwf-showcase__text", "pwf-showcase__tags", "pwf-showcase__tags-label", "pwf-showcase__tag"],
+      "css": ["pwf-showcase", "pwf-showcase--teal", "pwf-showcase--amber", "pwf-showcase--violet", "pwf-showcase--blue", "pwf-showcase--rose", "pwf-showcase--slate", "pwf-showcase--emerald", "pwf-showcase--forest", "pwf-showcase--lime", "pwf-showcase--olive", "pwf-showcase--gold", "pwf-showcase--orange", "pwf-showcase--rust", "pwf-showcase--red", "pwf-showcase--crimson", "pwf-showcase--wine", "pwf-showcase--magenta", "pwf-showcase--plum", "pwf-showcase--indigo", "pwf-showcase--navy", "pwf-showcase--ocean", "pwf-showcase--cyan", "pwf-showcase--copper", "pwf-showcase--coffee", "pwf-showcase--graphite", "pwf-showcase--black", "pwf-showcase--silver", "pwf-showcase--snow", "pwf-showcase--sand", "pwf-showcase--pride", "pwf-showcase__header", "pwf-showcase__logo", "pwf-showcase__eyebrow", "pwf-showcase__title", "pwf-showcase__text", "pwf-showcase__tags", "pwf-showcase__tags-label", "pwf-showcase__tag", "pwf-showcase__actions"],
       "javascript": null,
       "semantics": "Use a link when the whole tile is one destination and an article when it contains several links.",
       "documentation": "docs/components/foundation.md#showcase-card"
@@ -271,6 +271,76 @@
       "semantics": "Header, secondary bar, main, and footer are siblings; every destination is a link and the current page uses aria-current.",
       "documentation": "docs/components/shell.md#application-shell",
       "enhancement": "initShell starts dialogs, tabs, scroll rails, header menus, and display controls; integrations/php/shell.php renders the markup and scripts/check-shell.mjs verifies it."
+    },
+    {
+      "id": "motion",
+      "status": "experimental",
+      "css": ["pwf-motion", "pwf-motion-stagger", "pwf-motion--fade-in", "pwf-motion--rise-in", "pwf-motion--slide-in-start", "pwf-motion--slide-in-end", "pwf-motion--zoom-in", "pwf-motion--flip-in", "pwf-motion--pop-in", "pwf-motion--pulse", "pwf-motion--shake"],
+      "javascript": null,
+      "semantics": "Decorative only; reduced motion removes durations and delays.",
+      "documentation": "docs/components/foundation.md#motion"
+    },
+    {
+      "id": "tint-palette",
+      "status": "experimental",
+      "css": ["pwf-button", "pwf-card__header", "pwf-dialog__header"],
+      "javascript": null,
+      "semantics": "data-pwf-tint is decorative; color alone must not carry meaning.",
+      "documentation": "docs/components/foundation.md#tint-palette"
+    },
+    {
+      "id": "motion-library",
+      "status": "experimental",
+      "css": ["pwf-motion"],
+      "javascript": "playMotion",
+      "semantics": "Decorative effects; reduced motion removes the movement.",
+      "documentation": "docs/addons.md#motion-library",
+      "enhancement": "addons/motion-library provides pwf-fx-- classes; playMotion replays one effect."
+    },
+    {
+      "id": "space-scene",
+      "status": "experimental",
+      "css": ["pwf-scene", "pwf-stage__sky", "pwf-stage--grain", "pwf-horizon", "pwf-stage__globe"],
+      "javascript": "initSpaceScene",
+      "semantics": "Decorative; the host is hidden from assistive technology.",
+      "documentation": "docs/space-stage.md#scene",
+      "enhancement": "addons/space-stage. Reduced motion shows a still sky."
+    },
+    {
+      "id": "stage",
+      "status": "experimental",
+      "css": ["pwf-stage", "pwf-stage__hero", "pwf-stage__panel", "pwf-stage__back", "pwf-stage__anchor", "pwf-orbit", "pwf-orbit__item", "pwf-burger", "pwf-stage-menu"],
+      "javascript": "initStage",
+      "semantics": "Sections with headings; the orbit menu is a navigation list of fragment links.",
+      "documentation": "docs/space-stage.md#stage",
+      "enhancement": "Hash routing, Escape and number keys, focus moves to the panel heading. Without JavaScript all sections follow each other."
+    },
+    {
+      "id": "classic-view",
+      "status": "experimental",
+      "css": ["pwf-classic", "pwf-classic__hero", "pwf-classic__grid", "pwf-classic__card", "pwf-classic__footer"],
+      "javascript": null,
+      "semantics": "Ordinary landmarks and headings.",
+      "documentation": "docs/space-stage.md#classic-view",
+      "enhancement": "A plain website layout for the same content."
+    },
+    {
+      "id": "link-feed",
+      "status": "experimental",
+      "css": ["pwf-feed", "pwf-feed__item", "pwf-feed__source", "pwf-feed__title", "pwf-feed__date"],
+      "javascript": "loadFeed",
+      "semantics": "A list of links with time elements; text is inserted as text.",
+      "documentation": "docs/space-stage.md#link-feed",
+      "enhancement": "The server-rendered content stays until entries arrive."
+    },
+    {
+      "id": "console-page",
+      "status": "experimental",
+      "css": ["pwf-console-page", "pwf-console", "pwf-console__rail", "pwf-console__panel", "pwf-console__button", "pwf-halt"],
+      "javascript": "initEscalation",
+      "semantics": "A message with a heading and real links; the panel announces changes politely.",
+      "documentation": "docs/space-stage.md#console-pages",
+      "enhancement": "The server-rendered message and link work without JavaScript."
     }
   ]
 }

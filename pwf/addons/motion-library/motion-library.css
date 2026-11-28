@@ -1,0 +1,232 @@
+/*
+ * PWF Motion Library add-on: 97 effects. Use with the core base class:
+ * <div class="pwf-motion pwf-fx--tada">. Exit effects keep their final frame.
+ * Written for PWF; the effect families and names follow the widely used
+ * vocabulary of CSS animation libraries. No third-party code is included.
+ */
+
+/* attention */
+.pwf-motion.pwf-fx--bounce { animation-name: pwf-fx-bounce; transform-origin: center bottom; }
+@keyframes pwf-fx-bounce { 0%, 20%, 53%, 100% { transform: translate3d(0, 0, 0); } 40%, 43% { transform: translate3d(0, -1.8rem, 0) scaleY(1.08); } 70% { transform: translate3d(0, -.9rem, 0) scaleY(1.04); } 90% { transform: translate3d(0, -.25rem, 0); } }
+.pwf-motion.pwf-fx--flash { animation-name: pwf-fx-flash; }
+@keyframes pwf-fx-flash { 0%, 50%, 100% { opacity: 1; } 25%, 75% { opacity: .15; } }
+.pwf-motion.pwf-fx--pulse { animation-name: pwf-fx-pulse; }
+@keyframes pwf-fx-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.pwf-motion.pwf-fx--rubber-band { animation-name: pwf-fx-rubber-band; }
+@keyframes pwf-fx-rubber-band { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(1.25, .75); } 40% { transform: scale(.75, 1.25); } 50% { transform: scale(1.15, .85); } 65% { transform: scale(.95, 1.05); } 75% { transform: scale(1.05, .95); } }
+.pwf-motion.pwf-fx--shake-x { animation-name: pwf-fx-shake-x; }
+@keyframes pwf-fx-shake-x { 0%, 100% { transform: translate3d(0, 0, 0); } 10%, 30%, 50%, 70%, 90% { transform: translate3d(-.6rem, 0, 0); } 20%, 40%, 60%, 80% { transform: translate3d(.6rem, 0, 0); } }
+.pwf-motion.pwf-fx--shake-y { animation-name: pwf-fx-shake-y; }
+@keyframes pwf-fx-shake-y { 0%, 100% { transform: translate3d(0, 0, 0); } 10%, 30%, 50%, 70%, 90% { transform: translate3d(0, -.6rem, 0); } 20%, 40%, 60%, 80% { transform: translate3d(0, .6rem, 0); } }
+.pwf-motion.pwf-fx--head-shake { animation-name: pwf-fx-head-shake; }
+@keyframes pwf-fx-head-shake { 0%, 50%, 100% { transform: translateX(0); } 6% { transform: translateX(-.4rem) rotateY(-9deg); } 18% { transform: translateX(.32rem) rotateY(7deg); } 31% { transform: translateX(-.2rem) rotateY(-5deg); } 43% { transform: translateX(.12rem) rotateY(3deg); } }
+.pwf-motion.pwf-fx--swing { animation-name: pwf-fx-swing; transform-origin: top center; }
+@keyframes pwf-fx-swing { 20% { transform: rotate(14deg); } 40% { transform: rotate(-10deg); } 60% { transform: rotate(6deg); } 80% { transform: rotate(-4deg); } 100% { transform: rotate(0); } }
+.pwf-motion.pwf-fx--tada { animation-name: pwf-fx-tada; }
+@keyframes pwf-fx-tada { 0%, 100% { transform: scale(1) rotate(0); } 10%, 20% { transform: scale(.9) rotate(-3deg); } 30%, 50%, 70%, 90% { transform: scale(1.1) rotate(3deg); } 40%, 60%, 80% { transform: scale(1.1) rotate(-3deg); } }
+.pwf-motion.pwf-fx--wobble { animation-name: pwf-fx-wobble; }
+@keyframes pwf-fx-wobble { 0%, 100% { transform: translateX(0) rotate(0); } 15% { transform: translateX(-18%) rotate(-5deg); } 30% { transform: translateX(14%) rotate(3deg); } 45% { transform: translateX(-10%) rotate(-3deg); } 60% { transform: translateX(6%) rotate(2deg); } 75% { transform: translateX(-3%) rotate(-1deg); } }
+.pwf-motion.pwf-fx--jello { animation-name: pwf-fx-jello; }
+@keyframes pwf-fx-jello { 0%, 11%, 100% { transform: skew(0, 0); } 22% { transform: skew(-12deg, -12deg); } 33% { transform: skew(6deg, 6deg); } 44% { transform: skew(-3deg, -3deg); } 55% { transform: skew(1.5deg, 1.5deg); } 66% { transform: skew(-.8deg, -.8deg); } 77% { transform: skew(.4deg, .4deg); } }
+.pwf-motion.pwf-fx--heart-beat { animation-name: pwf-fx-heart-beat; animation-duration: var(--pwf-motion-duration, 1.3s); }
+@keyframes pwf-fx-heart-beat { 0%, 28%, 70%, 100% { transform: scale(1); } 14%, 42% { transform: scale(1.18); } }
+
+/* back-in */
+.pwf-motion.pwf-fx--back-in-down { animation-name: pwf-fx-back-in-down; }
+@keyframes pwf-fx-back-in-down { 0% { opacity: .7; transform: translate3d(0, -70vmin, 0) scale(.7); } 80% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 1; transform: scale(1); } }
+.pwf-motion.pwf-fx--back-in-left { animation-name: pwf-fx-back-in-left; }
+@keyframes pwf-fx-back-in-left { 0% { opacity: .7; transform: translate3d(-70vmin, 0, 0) scale(.7); } 80% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 1; transform: scale(1); } }
+.pwf-motion.pwf-fx--back-in-right { animation-name: pwf-fx-back-in-right; }
+@keyframes pwf-fx-back-in-right { 0% { opacity: .7; transform: translate3d(70vmin, 0, 0) scale(.7); } 80% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 1; transform: scale(1); } }
+.pwf-motion.pwf-fx--back-in-up { animation-name: pwf-fx-back-in-up; }
+@keyframes pwf-fx-back-in-up { 0% { opacity: .7; transform: translate3d(0, 70vmin, 0) scale(.7); } 80% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 1; transform: scale(1); } }
+
+/* back-out */
+.pwf-motion.pwf-fx--back-out-down { animation-name: pwf-fx-back-out-down; animation-fill-mode: both; }
+@keyframes pwf-fx-back-out-down { 0% { opacity: 1; transform: scale(1); } 20% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 0; transform: translate3d(0, 70vmin, 0) scale(.7); } }
+.pwf-motion.pwf-fx--back-out-left { animation-name: pwf-fx-back-out-left; animation-fill-mode: both; }
+@keyframes pwf-fx-back-out-left { 0% { opacity: 1; transform: scale(1); } 20% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 0; transform: translate3d(70vmin, 0, 0) scale(.7); } }
+.pwf-motion.pwf-fx--back-out-right { animation-name: pwf-fx-back-out-right; animation-fill-mode: both; }
+@keyframes pwf-fx-back-out-right { 0% { opacity: 1; transform: scale(1); } 20% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 0; transform: translate3d(-70vmin, 0, 0) scale(.7); } }
+.pwf-motion.pwf-fx--back-out-up { animation-name: pwf-fx-back-out-up; animation-fill-mode: both; }
+@keyframes pwf-fx-back-out-up { 0% { opacity: 1; transform: scale(1); } 20% { opacity: .7; transform: translate3d(0, 0, 0) scale(.7); } 100% { opacity: 0; transform: translate3d(0, -70vmin, 0) scale(.7); } }
+
+/* bounce-in */
+.pwf-motion.pwf-fx--bounce-in { animation-name: pwf-fx-bounce-in; }
+@keyframes pwf-fx-bounce-in { 0% { opacity: 0; transform: scale(.3); } 20% { transform: scale(1.1); } 40% { transform: scale(.9); } 60% { opacity: 1; transform: scale(1.04); } 80% { transform: scale(.97); } 100% { transform: scale(1); } }
+.pwf-motion.pwf-fx--bounce-in-down { animation-name: pwf-fx-bounce-in-down; }
+@keyframes pwf-fx-bounce-in-down { 0% { opacity: 0; transform: translate3d(0, -60vmin, 0); } 60% { opacity: 1; transform: translate3d(0, 1.6rem, 0); } 75% { transform: translate3d(0, -.7rem, 0); } 90% { transform: translate3d(0, .3rem, 0); } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--bounce-in-left { animation-name: pwf-fx-bounce-in-left; }
+@keyframes pwf-fx-bounce-in-left { 0% { opacity: 0; transform: translate3d(-60vmin, 0, 0); } 60% { opacity: 1; transform: translate3d(1.6rem, 0, 0); } 75% { transform: translate3d(-.7rem, 0, 0); } 90% { transform: translate3d(.3rem, 0, 0); } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--bounce-in-right { animation-name: pwf-fx-bounce-in-right; }
+@keyframes pwf-fx-bounce-in-right { 0% { opacity: 0; transform: translate3d(60vmin, 0, 0); } 60% { opacity: 1; transform: translate3d(-1.6rem, 0, 0); } 75% { transform: translate3d(.7rem, 0, 0); } 90% { transform: translate3d(-.3rem, 0, 0); } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--bounce-in-up { animation-name: pwf-fx-bounce-in-up; }
+@keyframes pwf-fx-bounce-in-up { 0% { opacity: 0; transform: translate3d(0, 60vmin, 0); } 60% { opacity: 1; transform: translate3d(0, -1.6rem, 0); } 75% { transform: translate3d(0, .7rem, 0); } 90% { transform: translate3d(0, -.3rem, 0); } 100% { transform: translate3d(0, 0, 0); } }
+
+/* bounce-out */
+.pwf-motion.pwf-fx--bounce-out { animation-name: pwf-fx-bounce-out; animation-fill-mode: both; }
+@keyframes pwf-fx-bounce-out { 20% { transform: scale(.9); } 50%, 55% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(.3); } }
+.pwf-motion.pwf-fx--bounce-out-down { animation-name: pwf-fx-bounce-out-down; animation-fill-mode: both; }
+@keyframes pwf-fx-bounce-out-down { 20% { transform: translate3d(0, .7rem, 0); } 40%, 45% { opacity: 1; transform: translate3d(0, -1.4rem, 0); } 100% { opacity: 0; transform: translate3d(0, 60vmin, 0); } }
+.pwf-motion.pwf-fx--bounce-out-left { animation-name: pwf-fx-bounce-out-left; animation-fill-mode: both; }
+@keyframes pwf-fx-bounce-out-left { 20% { transform: translate3d(.7rem, 0, 0); } 40%, 45% { opacity: 1; transform: translate3d(-1.4rem, 0, 0); } 100% { opacity: 0; transform: translate3d(60vmin, 0, 0); } }
+.pwf-motion.pwf-fx--bounce-out-right { animation-name: pwf-fx-bounce-out-right; animation-fill-mode: both; }
+@keyframes pwf-fx-bounce-out-right { 20% { transform: translate3d(-.7rem, 0, 0); } 40%, 45% { opacity: 1; transform: translate3d(1.4rem, 0, 0); } 100% { opacity: 0; transform: translate3d(-60vmin, 0, 0); } }
+.pwf-motion.pwf-fx--bounce-out-up { animation-name: pwf-fx-bounce-out-up; animation-fill-mode: both; }
+@keyframes pwf-fx-bounce-out-up { 20% { transform: translate3d(0, -.7rem, 0); } 40%, 45% { opacity: 1; transform: translate3d(0, 1.4rem, 0); } 100% { opacity: 0; transform: translate3d(0, -60vmin, 0); } }
+
+/* fade-in */
+.pwf-motion.pwf-fx--fade-in { animation-name: pwf-fx-fade-in; }
+@keyframes pwf-fx-fade-in { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-down { animation-name: pwf-fx-fade-in-down; }
+@keyframes pwf-fx-fade-in-down { 0% { opacity: 0; transform: translate3d(0, -100%, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-down-big { animation-name: pwf-fx-fade-in-down-big; }
+@keyframes pwf-fx-fade-in-down-big { 0% { opacity: 0; transform: translate3d(0, -90vmin, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-left { animation-name: pwf-fx-fade-in-left; }
+@keyframes pwf-fx-fade-in-left { 0% { opacity: 0; transform: translate3d(-100%, 0, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-left-big { animation-name: pwf-fx-fade-in-left-big; }
+@keyframes pwf-fx-fade-in-left-big { 0% { opacity: 0; transform: translate3d(-90vmin, 0, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-right { animation-name: pwf-fx-fade-in-right; }
+@keyframes pwf-fx-fade-in-right { 0% { opacity: 0; transform: translate3d(100%, 0, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-right-big { animation-name: pwf-fx-fade-in-right-big; }
+@keyframes pwf-fx-fade-in-right-big { 0% { opacity: 0; transform: translate3d(90vmin, 0, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-up { animation-name: pwf-fx-fade-in-up; }
+@keyframes pwf-fx-fade-in-up { 0% { opacity: 0; transform: translate3d(0, 100%, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-up-big { animation-name: pwf-fx-fade-in-up-big; }
+@keyframes pwf-fx-fade-in-up-big { 0% { opacity: 0; transform: translate3d(0, 90vmin, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-top-left { animation-name: pwf-fx-fade-in-top-left; }
+@keyframes pwf-fx-fade-in-top-left { 0% { opacity: 0; transform: translate3d(-100%, -100%, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-top-right { animation-name: pwf-fx-fade-in-top-right; }
+@keyframes pwf-fx-fade-in-top-right { 0% { opacity: 0; transform: translate3d(100%, -100%, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-bottom-left { animation-name: pwf-fx-fade-in-bottom-left; }
+@keyframes pwf-fx-fade-in-bottom-left { 0% { opacity: 0; transform: translate3d(-100%, 100%, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-in-bottom-right { animation-name: pwf-fx-fade-in-bottom-right; }
+@keyframes pwf-fx-fade-in-bottom-right { 0% { opacity: 0; transform: translate3d(100%, 100%, 0); } 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+
+/* fade-out */
+.pwf-motion.pwf-fx--fade-out { animation-name: pwf-fx-fade-out; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--fade-out-down { animation-name: pwf-fx-fade-out-down; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-down { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(0, 100%, 0); } }
+.pwf-motion.pwf-fx--fade-out-down-big { animation-name: pwf-fx-fade-out-down-big; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-down-big { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(0, 90vmin, 0); } }
+.pwf-motion.pwf-fx--fade-out-left { animation-name: pwf-fx-fade-out-left; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-left { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(100%, 0, 0); } }
+.pwf-motion.pwf-fx--fade-out-left-big { animation-name: pwf-fx-fade-out-left-big; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-left-big { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(90vmin, 0, 0); } }
+.pwf-motion.pwf-fx--fade-out-right { animation-name: pwf-fx-fade-out-right; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-right { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(-100%, 0, 0); } }
+.pwf-motion.pwf-fx--fade-out-right-big { animation-name: pwf-fx-fade-out-right-big; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-right-big { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(-90vmin, 0, 0); } }
+.pwf-motion.pwf-fx--fade-out-up { animation-name: pwf-fx-fade-out-up; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-up { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(0, -100%, 0); } }
+.pwf-motion.pwf-fx--fade-out-up-big { animation-name: pwf-fx-fade-out-up-big; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-up-big { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(0, -90vmin, 0); } }
+.pwf-motion.pwf-fx--fade-out-top-left { animation-name: pwf-fx-fade-out-top-left; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-top-left { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(-100%, -100%, 0); } }
+.pwf-motion.pwf-fx--fade-out-top-right { animation-name: pwf-fx-fade-out-top-right; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-top-right { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(100%, -100%, 0); } }
+.pwf-motion.pwf-fx--fade-out-bottom-left { animation-name: pwf-fx-fade-out-bottom-left; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-bottom-left { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(-100%, 100%, 0); } }
+.pwf-motion.pwf-fx--fade-out-bottom-right { animation-name: pwf-fx-fade-out-bottom-right; animation-fill-mode: both; }
+@keyframes pwf-fx-fade-out-bottom-right { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(100%, 100%, 0); } }
+
+/* flip */
+.pwf-motion.pwf-fx--flip { animation-name: pwf-fx-flip; backface-visibility: visible; }
+@keyframes pwf-fx-flip { 0% { transform: perspective(40rem) rotateY(-360deg); } 40% { transform: perspective(40rem) translateZ(9rem) rotateY(-190deg); } 50% { transform: perspective(40rem) translateZ(9rem) rotateY(-170deg) scale(1); } 80% { transform: perspective(40rem) scale(.95); } 100% { transform: perspective(40rem) scale(1); } }
+.pwf-motion.pwf-fx--flip-in-x { animation-name: pwf-fx-flip-in-x; backface-visibility: visible; }
+@keyframes pwf-fx-flip-in-x { 0% { opacity: 0; transform: perspective(40rem) rotateX(90deg); } 40% { transform: perspective(40rem) rotateX(-20deg); } 60% { opacity: 1; transform: perspective(40rem) rotateX(10deg); } 80% { transform: perspective(40rem) rotateX(-5deg); } 100% { transform: perspective(40rem) rotateX(0); } }
+.pwf-motion.pwf-fx--flip-out-x { animation-name: pwf-fx-flip-out-x; animation-fill-mode: both; animation-duration: var(--pwf-motion-duration, .75s); backface-visibility: visible; }
+@keyframes pwf-fx-flip-out-x { 0% { transform: perspective(40rem) rotateX(0); } 30% { opacity: 1; transform: perspective(40rem) rotateX(-20deg); } 100% { opacity: 0; transform: perspective(40rem) rotateX(90deg); } }
+.pwf-motion.pwf-fx--flip-in-y { animation-name: pwf-fx-flip-in-y; backface-visibility: visible; }
+@keyframes pwf-fx-flip-in-y { 0% { opacity: 0; transform: perspective(40rem) rotateY(90deg); } 40% { transform: perspective(40rem) rotateY(-20deg); } 60% { opacity: 1; transform: perspective(40rem) rotateY(10deg); } 80% { transform: perspective(40rem) rotateY(-5deg); } 100% { transform: perspective(40rem) rotateY(0); } }
+.pwf-motion.pwf-fx--flip-out-y { animation-name: pwf-fx-flip-out-y; animation-fill-mode: both; animation-duration: var(--pwf-motion-duration, .75s); backface-visibility: visible; }
+@keyframes pwf-fx-flip-out-y { 0% { transform: perspective(40rem) rotateY(0); } 30% { opacity: 1; transform: perspective(40rem) rotateY(-20deg); } 100% { opacity: 0; transform: perspective(40rem) rotateY(90deg); } }
+
+/* light-speed */
+.pwf-motion.pwf-fx--light-speed-in-right { animation-name: pwf-fx-light-speed-in-right; }
+@keyframes pwf-fx-light-speed-in-right { 0% { opacity: 0; transform: translate3d(100%, 0, 0) skewX(-30deg); } 60% { opacity: 1; transform: skewX(20deg); } 80% { transform: skewX(-5deg); } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--light-speed-out-right { animation-name: pwf-fx-light-speed-out-right; animation-fill-mode: both; }
+@keyframes pwf-fx-light-speed-out-right { 0% { opacity: 1; } 100% { opacity: 0; transform: translate3d(100%, 0, 0) skewX(30deg); } }
+.pwf-motion.pwf-fx--light-speed-in-left { animation-name: pwf-fx-light-speed-in-left; }
+@keyframes pwf-fx-light-speed-in-left { 0% { opacity: 0; transform: translate3d(-100%, 0, 0) skewX(30deg); } 60% { opacity: 1; transform: skewX(-20deg); } 80% { transform: skewX(5deg); } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--light-speed-out-left { animation-name: pwf-fx-light-speed-out-left; animation-fill-mode: both; }
+@keyframes pwf-fx-light-speed-out-left { 0% { opacity: 1; } 100% { opacity: 0; transform: translate3d(-100%, 0, 0) skewX(-30deg); } }
+
+/* rotate-in */
+.pwf-motion.pwf-fx--rotate-in { animation-name: pwf-fx-rotate-in; }
+@keyframes pwf-fx-rotate-in { 0% { opacity: 0; transform: rotate(-200deg); } 100% { opacity: 1; transform: rotate(0); } }
+.pwf-motion.pwf-fx--rotate-in-down-left { animation-name: pwf-fx-rotate-in-down-left; transform-origin: left bottom; }
+@keyframes pwf-fx-rotate-in-down-left { 0% { opacity: 0; transform: rotate(-45deg); } 100% { opacity: 1; transform: rotate(0); } }
+.pwf-motion.pwf-fx--rotate-in-down-right { animation-name: pwf-fx-rotate-in-down-right; transform-origin: right bottom; }
+@keyframes pwf-fx-rotate-in-down-right { 0% { opacity: 0; transform: rotate(45deg); } 100% { opacity: 1; transform: rotate(0); } }
+.pwf-motion.pwf-fx--rotate-in-up-left { animation-name: pwf-fx-rotate-in-up-left; transform-origin: left bottom; }
+@keyframes pwf-fx-rotate-in-up-left { 0% { opacity: 0; transform: rotate(45deg); } 100% { opacity: 1; transform: rotate(0); } }
+.pwf-motion.pwf-fx--rotate-in-up-right { animation-name: pwf-fx-rotate-in-up-right; transform-origin: right bottom; }
+@keyframes pwf-fx-rotate-in-up-right { 0% { opacity: 0; transform: rotate(-90deg); } 100% { opacity: 1; transform: rotate(0); } }
+
+/* rotate-out */
+.pwf-motion.pwf-fx--rotate-out { animation-name: pwf-fx-rotate-out; animation-fill-mode: both; }
+@keyframes pwf-fx-rotate-out { 0% { opacity: 1; } 100% { opacity: 0; transform: rotate(200deg); } }
+.pwf-motion.pwf-fx--rotate-out-down-left { animation-name: pwf-fx-rotate-out-down-left; animation-fill-mode: both; transform-origin: left bottom; }
+@keyframes pwf-fx-rotate-out-down-left { 0% { opacity: 1; } 100% { opacity: 0; transform: rotate(45deg); } }
+.pwf-motion.pwf-fx--rotate-out-down-right { animation-name: pwf-fx-rotate-out-down-right; animation-fill-mode: both; transform-origin: right bottom; }
+@keyframes pwf-fx-rotate-out-down-right { 0% { opacity: 1; } 100% { opacity: 0; transform: rotate(-45deg); } }
+.pwf-motion.pwf-fx--rotate-out-up-left { animation-name: pwf-fx-rotate-out-up-left; animation-fill-mode: both; transform-origin: left bottom; }
+@keyframes pwf-fx-rotate-out-up-left { 0% { opacity: 1; } 100% { opacity: 0; transform: rotate(-45deg); } }
+.pwf-motion.pwf-fx--rotate-out-up-right { animation-name: pwf-fx-rotate-out-up-right; animation-fill-mode: both; transform-origin: right bottom; }
+@keyframes pwf-fx-rotate-out-up-right { 0% { opacity: 1; } 100% { opacity: 0; transform: rotate(90deg); } }
+
+/* special */
+.pwf-motion.pwf-fx--hinge { animation-name: pwf-fx-hinge; animation-fill-mode: both; animation-duration: var(--pwf-motion-duration, 2s); transform-origin: top left; }
+@keyframes pwf-fx-hinge { 0% { transform: rotate(0); animation-timing-function: ease-in-out; } 20%, 60% { transform: rotate(80deg); animation-timing-function: ease-in-out; } 40%, 80% { opacity: 1; transform: rotate(60deg); animation-timing-function: ease-in-out; } 100% { opacity: 0; transform: translate3d(0, 44rem, 0) rotate(60deg); } }
+.pwf-motion.pwf-fx--jack-in-the-box { animation-name: pwf-fx-jack-in-the-box; transform-origin: center bottom; }
+@keyframes pwf-fx-jack-in-the-box { 0% { opacity: 0; transform: scale(.1) rotate(30deg); } 50% { transform: rotate(-10deg); } 70% { transform: rotate(3deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+.pwf-motion.pwf-fx--roll-in { animation-name: pwf-fx-roll-in; }
+@keyframes pwf-fx-roll-in { 0% { opacity: 0; transform: translate3d(-100%, 0, 0) rotate(-130deg); } 100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); } }
+.pwf-motion.pwf-fx--roll-out { animation-name: pwf-fx-roll-out; animation-fill-mode: both; }
+@keyframes pwf-fx-roll-out { 0% { opacity: 1; } 100% { opacity: 0; transform: translate3d(100%, 0, 0) rotate(130deg); } }
+
+/* zoom-in */
+.pwf-motion.pwf-fx--zoom-in { animation-name: pwf-fx-zoom-in; }
+@keyframes pwf-fx-zoom-in { 0% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; } }
+.pwf-motion.pwf-fx--zoom-in-down { animation-name: pwf-fx-zoom-in-down; }
+@keyframes pwf-fx-zoom-in-down { 0% { opacity: 0; transform: scale(.12) translate3d(0, -600vmin, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 60% { opacity: 1; transform: scale(.48) translate3d(0, 4rem, 0); animation-timing-function: cubic-bezier(.18, .89, .32, 1); } 100% { transform: scale(1) translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--zoom-in-left { animation-name: pwf-fx-zoom-in-left; }
+@keyframes pwf-fx-zoom-in-left { 0% { opacity: 0; transform: scale(.12) translate3d(-600vmin, 0, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 60% { opacity: 1; transform: scale(.48) translate3d(4rem, 0, 0); animation-timing-function: cubic-bezier(.18, .89, .32, 1); } 100% { transform: scale(1) translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--zoom-in-right { animation-name: pwf-fx-zoom-in-right; }
+@keyframes pwf-fx-zoom-in-right { 0% { opacity: 0; transform: scale(.12) translate3d(600vmin, 0, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 60% { opacity: 1; transform: scale(.48) translate3d(-4rem, 0, 0); animation-timing-function: cubic-bezier(.18, .89, .32, 1); } 100% { transform: scale(1) translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--zoom-in-up { animation-name: pwf-fx-zoom-in-up; }
+@keyframes pwf-fx-zoom-in-up { 0% { opacity: 0; transform: scale(.12) translate3d(0, 600vmin, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 60% { opacity: 1; transform: scale(.48) translate3d(0, -4rem, 0); animation-timing-function: cubic-bezier(.18, .89, .32, 1); } 100% { transform: scale(1) translate3d(0, 0, 0); } }
+
+/* zoom-out */
+.pwf-motion.pwf-fx--zoom-out { animation-name: pwf-fx-zoom-out; animation-fill-mode: both; }
+@keyframes pwf-fx-zoom-out { 0% { opacity: 1; } 50% { opacity: 0; transform: scale(.3); } 100% { opacity: 0; } }
+.pwf-motion.pwf-fx--zoom-out-down { animation-name: pwf-fx-zoom-out-down; animation-fill-mode: both; }
+@keyframes pwf-fx-zoom-out-down { 40% { opacity: 1; transform: scale(.48) translate3d(0, -4rem, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 100% { opacity: 0; transform: scale(.12) translate3d(0, 600vmin, 0); } }
+.pwf-motion.pwf-fx--zoom-out-left { animation-name: pwf-fx-zoom-out-left; animation-fill-mode: both; }
+@keyframes pwf-fx-zoom-out-left { 40% { opacity: 1; transform: scale(.48) translate3d(-4rem, 0, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 100% { opacity: 0; transform: scale(.12) translate3d(600vmin, 0, 0); } }
+.pwf-motion.pwf-fx--zoom-out-right { animation-name: pwf-fx-zoom-out-right; animation-fill-mode: both; }
+@keyframes pwf-fx-zoom-out-right { 40% { opacity: 1; transform: scale(.48) translate3d(4rem, 0, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 100% { opacity: 0; transform: scale(.12) translate3d(-600vmin, 0, 0); } }
+.pwf-motion.pwf-fx--zoom-out-up { animation-name: pwf-fx-zoom-out-up; animation-fill-mode: both; }
+@keyframes pwf-fx-zoom-out-up { 40% { opacity: 1; transform: scale(.48) translate3d(0, 4rem, 0); animation-timing-function: cubic-bezier(.55, .06, .68, .19); } 100% { opacity: 0; transform: scale(.12) translate3d(0, -600vmin, 0); } }
+
+/* slide-in */
+.pwf-motion.pwf-fx--slide-in-down { animation-name: pwf-fx-slide-in-down; }
+@keyframes pwf-fx-slide-in-down { 0% { visibility: hidden; transform: translate3d(0, -100%, 0); } 1% { visibility: visible; } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--slide-in-left { animation-name: pwf-fx-slide-in-left; }
+@keyframes pwf-fx-slide-in-left { 0% { visibility: hidden; transform: translate3d(-100%, 0, 0); } 1% { visibility: visible; } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--slide-in-right { animation-name: pwf-fx-slide-in-right; }
+@keyframes pwf-fx-slide-in-right { 0% { visibility: hidden; transform: translate3d(100%, 0, 0); } 1% { visibility: visible; } 100% { transform: translate3d(0, 0, 0); } }
+.pwf-motion.pwf-fx--slide-in-up { animation-name: pwf-fx-slide-in-up; }
+@keyframes pwf-fx-slide-in-up { 0% { visibility: hidden; transform: translate3d(0, 100%, 0); } 1% { visibility: visible; } 100% { transform: translate3d(0, 0, 0); } }
+
+/* slide-out */
+.pwf-motion.pwf-fx--slide-out-down { animation-name: pwf-fx-slide-out-down; animation-fill-mode: both; }
+@keyframes pwf-fx-slide-out-down { 0% { transform: translate3d(0, 0, 0); } 99% { visibility: visible; } 100% { visibility: hidden; transform: translate3d(0, 100%, 0); } }
+.pwf-motion.pwf-fx--slide-out-left { animation-name: pwf-fx-slide-out-left; animation-fill-mode: both; }
+@keyframes pwf-fx-slide-out-left { 0% { transform: translate3d(0, 0, 0); } 99% { visibility: visible; } 100% { visibility: hidden; transform: translate3d(100%, 0, 0); } }
+.pwf-motion.pwf-fx--slide-out-right { animation-name: pwf-fx-slide-out-right; animation-fill-mode: both; }
+@keyframes pwf-fx-slide-out-right { 0% { transform: translate3d(0, 0, 0); } 99% { visibility: visible; } 100% { visibility: hidden; transform: translate3d(-100%, 0, 0); } }
+.pwf-motion.pwf-fx--slide-out-up { animation-name: pwf-fx-slide-out-up; animation-fill-mode: both; }
+@keyframes pwf-fx-slide-out-up { 0% { transform: translate3d(0, 0, 0); } 99% { visibility: visible; } 100% { visibility: hidden; transform: translate3d(0, -100%, 0); } }

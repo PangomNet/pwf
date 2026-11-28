@@ -15,10 +15,53 @@ and provenance.
 
 | Group | Themes | Purpose |
 | --- | --- | --- |
-| core and brand | `standard`, `quiet`, `pangom`, `panplay-studio`, `artwork` | everyday designs |
-| player | `the-player`, `lite`, `loud`, `high-contrast`, `glass`, `deepin`, `aqua`, `aero`, `experience`, `chunky-90s`, `metro` | rebuilt from the media player's designs; see [Player themes](player-themes.md) |
+| core | `standard`, `quiet`, `high-contrast` | everyday basics |
+| brand | `pangom`, `pangom-light` | house look; `pangom` is the pangom.net design with four accent variants, `pangom-light` the earlier violet glass design |
+| media | `panplay-studio`, `the-player`, `lite`, `loud`, `gaming-daddy` | media and player interfaces |
+| style | `glass`, `deepin`, `metro`, `booster`, `paper`, `expressive` | distinct modern styles |
+| retro | `aqua`, `aero`, `experience`, `chunky-90s` | nostalgic desktop eras |
+| artwork | `artwork` | glass over application artwork |
 | expressive | `black-edition`, `australian-toddler` | deliberately loud or playful |
 | seasonal | `stadium`, `pride`, `winter` | unmistakably seasonal; offer them for their season, not as an everyday default |
+
+### Theme variants
+
+Users choose three independent things, in this order: **theme**, **variant**, and
+**color scheme** (light, dark, or automatic). A variant never replaces the color
+scheme: every variant must work in light and in dark. Variants are further looks
+of one theme, such as color seeds or style generations. The manifest lists them as `variants` (`id`,
+`name`); the first is the default. A variant is selected with
+`data-pwf-theme-variant` on the root element, and its rules live in the same
+stylesheet under `[data-pwf-theme="x"][data-pwf-theme-variant="y"]`. Each color a variant changes is
+written as `light-dark(light, dark)`. `createThemeManager().apply(id,
+{ variant })` sets the attribute, and `getThemeVariant(manifest, requested)`
+resolves unknown or stored values to a valid one.
+
+| Theme | Variants (first is the default) |
+| --- | --- |
+| `booster` | `modern`, `flat`, `classic` |
+| `paper` | `indigo`, `teal`, `deep-orange`, `pink` |
+| `expressive` | `violet`, `ocean`, `leaf`, `sunset` |
+| `experience` | `blue`, `olive`, `silver` |
+| `chunky-90s` | `standard`, `spruce`, `rose`, `brick` |
+| `metro` | `cobalt`, `teal`, `violet`, `orange` |
+
+### Theme features
+
+A theme may offer an optional presentation feature that other themes ignore. Its
+manifest lists it in `features`.
+
+| Feature | Theme | Markup | Effect |
+| --- | --- | --- | --- |
+| `groupbox` | `chunky-90s` | `data-pwf-groupbox="Title"` on a card, panel, or other box | classic group box with the title set into the frame |
+
+Because other themes do not show the title, it must not be the only place for
+essential information. When the group needs a name in every theme, add
+`role="group"` and an `aria-label` with the same text, or use a visible heading.
+
+`metro` is deliberately animated: tiles turn in, pages slide, windows swivel,
+menus unfold, and the loader orbits. All of it is off under reduced motion.
+Other themes can reuse the core [motion utilities](components/foundation.md#motion).
 
 PWF never activates a seasonal theme by date. Applications decide when to offer
 one and should return users to their previous theme afterwards. Winter's falling
@@ -29,7 +72,7 @@ flat, pastel art style drawn entirely with CSS gradients; it contains no
 characters, logos, artwork, or names from any television series or other
 third-party work, and contributions must keep it that way.
 
-1. Copy one CSS file and its `.theme.json` manifest from `src/themes`.
+1. Copy one CSS file and its `.theme.json` manifest from `pwf/src/themes`.
 2. Choose a lowercase, hyphenated ID and use it in both files.
 3. Declare the supported `modes`. For both variants, write each color once as
    `light-dark(light, dark)`: PWF sets `color-scheme` for the automatic, light,
@@ -37,8 +80,9 @@ third-party work, and contributions must keep it that way.
    and do not set `color-scheme` on the theme root. An element may set
    `color-scheme: dark` to stay dark inside a light variant, as `lite` does for
    its chrome. `light-dark()` requires Chrome or Edge 123, Firefox 120, or Safari
-   17.5. A theme with a single appearance lists exactly one mode.
-4. Validate the manifest against `schemas/theme.schema.json`.
+   17.5. **Light and dark are mandatory**: every theme lists both modes. Users choose a
+   theme, then a variant, then light, dark, or automatic.
+4. Validate the manifest against `pwf/schemas/theme.schema.json`.
 5. Load the theme CSS after `pwf.css` and set `data-pwf-theme` on `<html>`.
 
 Applications that offer optional downloads can instead register manifests with
@@ -73,3 +117,18 @@ vocabulary. Their manifests record the provenance.
 The old `custom` handler is not a fixed design; applications reproduce it by
 registering their own manifest and token stylesheet through
 `createThemeManager()`.
+
+## Pangom
+
+`pangom` is the design of pangom.net: warm paper white in light mode, deep space
+in dark mode, a display face for headlines, mono kickers, and buttons shaped like
+small planets. In an application the header and footer stay a strip of space in
+both modes, divided from the content by the four planet colors. Its variants
+(`red`, `blue`, `green`, `lime`) change the accent.
+
+Complete pages outside the app frame use the same theme with the
+[Space Stage add-on](space-stage.md). The theme names the fonts Inter, IBM Plex
+Mono, and a display face (`Rondalo`, replaceable through `--pwf-font-display`)
+but ships none of them; without them system fonts are used.
+
+`pangom-light` is the earlier violet glass design.

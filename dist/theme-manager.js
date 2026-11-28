@@ -17,7 +17,7 @@ export function createThemeManager({
     return manifest.id;
   }
 
-  function apply(id) {
+  function apply(id, { variant } = {}) {
     const theme = themes.get(id);
     if (!theme) throw new Error(`Unknown PWF theme: ${id}`);
     targetDocument.querySelectorAll('link[data-pwf-theme-style]').forEach((link) => {
@@ -33,7 +33,10 @@ export function createThemeManager({
       targetDocument.head.append(link);
     });
     root.dataset.pwfTheme = id;
-    root.dispatchEvent(new CustomEvent('pwf:theme-change', { detail: { id, manifest: theme } }));
+    const resolved = getThemeVariant(theme, variant);
+    if (resolved) root.dataset.pwfThemeVariant = resolved;
+    else delete root.dataset.pwfThemeVariant;
+    root.dispatchEvent(new CustomEvent('pwf:theme-change', { detail: { id, variant: resolved, manifest: theme } }));
     return theme;
   }
 
@@ -48,7 +51,7 @@ export function createThemeManager({
 
 /**
  * Resolve an application's requested color scheme against a theme manifest.
- * Single-mode themes are intentionally locked to their historical appearance.
+ * Light and dark are mandatory for PWF themes; a foreign single-mode manifest is locked to its mode.
  * @param {{modes?: string[]}} manifest
  * @param {'auto'|'light'|'dark'} [requested='auto']
  */
@@ -59,4 +62,17 @@ export function getThemeModeState(manifest, requested = 'auto') {
   const locked = supported.length === 1;
   const resolved = locked ? supported[0] : (normalized === 'auto' || supported.includes(normalized) ? normalized : supported[0]);
   return Object.freeze({ requested: normalized, resolved, locked, supported: Object.freeze(supported) });
+}
+
+/**
+ * Resolve a requested theme variant. Variants are optional looks of one theme,
+ * independent of light and dark; the first entry is the default.
+ * @param {{variants?: {id: string}[]}} manifest
+ * @param {string} [requested]
+ * @returns {string|null} the variant ID, or null for themes without variants
+ */
+export function getThemeVariant(manifest, requested) {
+  const variants = manifest?.variants || [];
+  if (!variants.length) return null;
+  return (variants.find((variant) => variant.id === requested) || variants[0]).id;
 }

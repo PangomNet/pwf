@@ -120,15 +120,64 @@ check text contrast over images and gradients.
 <button class="pwf-button pwf-button--glass" type="button">Cancel</button>
 ```
 
+## Motion
+
+Add `.pwf-motion` and one effect to animate an element when it appears:
+`pwf-motion--fade-in`, `--rise-in`, `--slide-in-start`, `--slide-in-end`,
+`--zoom-in`, `--flip-in`, `--pop-in`, `--pulse` (three beats), or `--shake`.
+Tune with `--pwf-motion-duration`, `--pwf-motion-delay`, and
+`--pwf-motion-easing`. `.pwf-motion-stagger` on a parent delays its children one
+after another by `--pwf-motion-step`.
+
+```html
+<div class="pwf-card-grid pwf-motion-stagger">
+  <article class="pwf-card pwf-motion pwf-motion--rise-in">…</article>
+  <article class="pwf-card pwf-motion pwf-motion--rise-in">…</article>
+</div>
+```
+
+Motion is decoration: never make it the only signal for a change, and do not
+loop it. Reduced motion, from the operating system or the PWF preference, removes
+durations and delays. Content is complete without the classes and without
+JavaScript.
+
+## Tint palette
+
+The 30 [showcase colors](#showcase-card) also color other surfaces. Put
+`data-pwf-tint="<color>"` on a `pwf-button`, `pwf-badge`, `pwf-card` (its header)
+or `pwf-card__header`, `pwf-dialog` (its title bar), `pwf-overlay`,
+`pwf-navbar`, `pwf-app__header`, or `pwf-app__subbar`. Text on the tinted
+surface switches to white, or to dark on `silver`, `snow`, and `sand`. A tint
+wins over decorative theme rules. It is decoration: do not use a color alone to
+carry meaning such as success or danger.
+
+```html
+<button class="pwf-button" type="submit" data-pwf-tint="teal">Save</button>
+<article class="pwf-card" data-pwf-tint="wine">
+  <header class="pwf-card__header">Title bar</header>
+  <div class="pwf-card__body">…</div>
+</article>
+```
+
+A custom tint sets `--pwf-tint-glow` and `--pwf-tint-edge` on the element (and
+`--pwf-tint-text` for light colors); check its contrast.
+
 ## Showcase card
 
-`.pwf-showcase` is a branded tile with a full-bleed gradient. Colors are
-`--teal`, `--amber`, `--violet`, `--blue` (default), `--rose`, and
-`--slate`; applications decide what a color stands for. A custom color sets
-`--pwf-showcase-glow`, `--pwf-showcase-edge`, and `--pwf-showcase-base`. The
-card stays dark in light and dark schemes and redefines text and status tokens
-for its content. With increased contrast the gradient is removed. Place several
-cards in `.pwf-card-grid` and do not also add `.pwf-card`.
+`.pwf-showcase` is a branded tile with a full-bleed gradient in 30 colors.
+Applications decide what a color stands for.
+
+- dark: `--teal`, `--amber`, `--violet`, `--blue`, `--rose`, `--slate`, `--emerald`, `--forest`, `--lime`, `--olive`, `--gold`, `--orange`, `--rust`, `--red`, `--crimson`, `--wine`, `--magenta`, `--plum`, `--indigo`, `--navy`, `--ocean`, `--cyan`, `--copper`, `--coffee`, `--graphite`, `--black` (`--blue` is the default)
+- light: `--silver`, `--snow`, `--sand`
+- special: `--pride`, soft spectrum glows rather than flag stripes
+
+A custom color sets `--pwf-showcase-glow`, `--pwf-showcase-edge`, and
+`--pwf-showcase-base`; `--pwf-showcase-background` replaces the whole gradient.
+A card looks the same in light and dark schemes and redefines text, status,
+surface, and accent tokens for its content, so glass buttons placed in
+`.pwf-showcase__actions` match it. A custom light tile must set dark text tokens
+itself. With increased contrast the gradient is removed. Place several cards in
+`.pwf-card-grid` and do not also add `.pwf-card`.
 
 Use an `<a>` when the whole tile is one destination. A tile that contains
 several links, such as linked tags, must be an `<article>` or `<div>`, because
@@ -163,7 +212,7 @@ and a settings dialog or page stay in step. The preference name is
 | --- | --- |
 | button with `data-pwf-pref-value` | sets that value and reports it through `aria-pressed`; with `data-pwf-pref-off` a second press sets the off value |
 | select, radio | uses the control value |
-| range | applies the value while dragging |
+| range | applies the value when released; while dragging, only elements with `data-pwf-pref-output="scale"` show the new percentage |
 | checkbox | checked sets `data-pwf-pref-value` (default: contrast `more`, motion `reduce`), unchecked sets `data-pwf-pref-off` (default: contrast `standard`, motion `auto`) |
 
 ```html

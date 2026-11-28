@@ -31,7 +31,7 @@
   --pwf-radius-lg: 1.5rem;
 }
 html[data-pwf-theme="winter"] body { background: radial-gradient(circle at 11% 13%, rgba(255,255,255,.95) 0 1.9px, transparent 2.9px) 0 0 / 7rem 7rem, radial-gradient(circle at 53% 71%, rgba(255,255,255,.95) 0 1.3px, transparent 2.3px) 0 0 / 9rem 9rem, radial-gradient(circle at 29% 47%, rgba(255,255,255,.95) 0 2.6px, transparent 3.6px) 0 0 / 13rem 13rem, radial-gradient(circle at 83% 19%, rgba(255,255,255,.95) 0 1px, transparent 2px) 0 0 / 5.5rem 5.5rem, linear-gradient(180deg, light-dark(#6ea9d8, #040b18), light-dark(#bddcf2, #0d2342) 65%, light-dark(#eaf5fd, #1c3a60)); background-attachment: fixed; }
-@media (prefers-reduced-motion: no-preference) { html@:not([data-pwf-motion="reduce"]) :is(body, .pwf-app__stage) { animation: pwf-winter-snow 40s linear infinite; } }
+@media (prefers-reduced-motion: no-preference) { html[data-pwf-theme="winter"]:not([data-pwf-motion="reduce"]) :is(body, .pwf-app__stage) { animation: pwf-winter-snow 40s linear infinite; } }
 @keyframes pwf-winter-snow { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 7rem 35rem, -9rem 45rem, 13rem 65rem, -5.5rem 22rem, 0 0; } }
 [data-pwf-theme="winter"] .pwf-app { background: transparent; }
 [data-pwf-theme="winter"] .pwf-app__stage { background: radial-gradient(circle at 11% 13%, rgba(255,255,255,.95) 0 1.9px, transparent 2.9px) 0 0 / 7rem 7rem, radial-gradient(circle at 53% 71%, rgba(255,255,255,.95) 0 1.3px, transparent 2.3px) 0 0 / 9rem 9rem, radial-gradient(circle at 29% 47%, rgba(255,255,255,.95) 0 2.6px, transparent 3.6px) 0 0 / 13rem 13rem, radial-gradient(circle at 83% 19%, rgba(255,255,255,.95) 0 1px, transparent 2px) 0 0 / 5.5rem 5.5rem, var(--pwf-shell-stage); }

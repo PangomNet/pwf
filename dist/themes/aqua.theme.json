@@ -4,9 +4,9 @@
   "id": "aqua",
   "name": "Aqua",
   "description": "Striped surfaces, metallic bars and glossy blue pills.",
-  "category": "player",
+  "category": "retro",
   "tags": [
-    "player",
+    "media-player-heritage",
     "retro"
   ],
   "removable": true,

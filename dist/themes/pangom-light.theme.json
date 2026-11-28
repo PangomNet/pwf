@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "pangom-light",
+  "name": "Pangom Light",
+  "description": "A vivid, glassy theme inspired by the PanPlay visual language.",
+  "category": "brand",
+  "tags": [
+    "pangom",
+    "expressive",
+    "violet"
+  ],
+  "removable": true,
+  "provenance": "First-party Pangom design language.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "pangom-light.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

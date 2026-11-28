@@ -1,7 +1,7 @@
 /*! Pangom Web Framework v0.1.0-alpha.7 | MIT */
 /* Build manifest. scripts/build.mjs resolves these imports in order. */
 
-/* src/core/tokens.css */
+/* pwf/src/core/tokens.css */
 :root {
   color-scheme: light dark;
   --pwf-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -118,7 +118,7 @@
 }
 
 
-/* src/core/base.css */
+/* pwf/src/core/base.css */
 *,
 *::before,
 *::after {
@@ -201,7 +201,7 @@ a {
 }
 
 
-/* src/core/layout.css */
+/* pwf/src/core/layout.css */
 .pwf-layout {
   width: min(100%, var(--pwf-layout-normal));
   margin-inline: auto;
@@ -243,7 +243,7 @@ a {
 }
 
 
-/* src/core/preferences.css */
+/* pwf/src/core/preferences.css */
 /* :root raises specificity so that theme tokens cannot undo this choice. */
 :root[data-pwf-contrast="more"],
 [data-pwf-contrast="more"] {
@@ -282,7 +282,7 @@ a {
 }
 
 
-/* src/components/panel.css */
+/* pwf/src/components/panel.css */
 .pwf-panel {
   border: 1px solid var(--pwf-color-border);
   border-radius: var(--pwf-radius-lg);
@@ -306,7 +306,7 @@ a {
 }
 
 
-/* src/components/button.css */
+/* pwf/src/components/button.css */
 .pwf-button {
   display: inline-flex;
   min-height: 2.75rem;
@@ -399,7 +399,7 @@ a {
 }
 
 
-/* src/components/forms.css */
+/* pwf/src/components/forms.css */
 .pwf-field {
   display: grid;
   gap: var(--pwf-space-2);
@@ -486,7 +486,7 @@ progress {
 @media (max-width: 42rem) { .pwf-form-grid > * { grid-column: 1 / -1; } }
 
 
-/* src/components/preference-controls.css */
+/* pwf/src/components/preference-controls.css */
 /* Compact display controls: color scheme, scale, contrast. */
 .pwf-prefs {
   display: flex;
@@ -527,6 +527,8 @@ progress {
 .pwf-prefs__scale { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; }
 .pwf-prefs__scale .pwf-icon { width: 1.1rem; height: 1.1rem; }
 .pwf-prefs__scale input { width: 7rem; min-height: 2rem; }
+/* A fixed width keeps the toolbar still while the number changes. */
+.pwf-prefs__scale output { min-width: 3.4em; font-size: 0.75rem; font-variant-numeric: tabular-nums; text-align: end; }
 
 @media (max-width: 40rem) {
   .pwf-prefs { justify-self: center; justify-content: center; }
@@ -534,7 +536,7 @@ progress {
 }
 
 
-/* src/components/dialog.css */
+/* pwf/src/components/dialog.css */
 .pwf-dialog {
   width: min(36rem, calc(100% - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -687,7 +689,7 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 }
 
 
-/* src/components/tabs.css */
+/* pwf/src/components/tabs.css */
 .pwf-tabs__list {
   display: flex;
   gap: var(--pwf-space-1);
@@ -716,7 +718,7 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 }
 
 
-/* src/components/table.css */
+/* pwf/src/components/table.css */
 .pwf-table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -748,7 +750,7 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 }
 
 
-/* src/components/loader.css */
+/* pwf/src/components/loader.css */
 .pwf-loader {
   display: inline-grid;
   place-items: center;
@@ -765,7 +767,7 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 }
 
 
-/* src/components/toast.css */
+/* pwf/src/components/toast.css */
 .pwf-toast-region {
   position: fixed;
   z-index: 9000;
@@ -805,7 +807,65 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 }
 
 
-/* src/components/scroll-rail.css */
+/* pwf/src/components/motion.css */
+/*
+ * Opt-in motion utilities. Add .pwf-motion plus one effect. Entrances use
+ * fill-mode backwards, so no transform stays behind to affect sticky or fixed
+ * descendants. Reduced motion removes durations and delays.
+ */
+.pwf-motion {
+  animation-duration: var(--pwf-motion-duration, 0.5s);
+  animation-delay: var(--pwf-motion-delay, 0s);
+  animation-timing-function: var(--pwf-motion-easing, cubic-bezier(0.16, 1, 0.3, 1));
+  animation-fill-mode: backwards;
+}
+
+.pwf-motion--fade-in { animation-name: pwf-fade-in; }
+.pwf-motion--rise-in { animation-name: pwf-rise-in; }
+.pwf-motion--slide-in-start { animation-name: pwf-slide-in-start; }
+.pwf-motion--slide-in-end { animation-name: pwf-slide-in-end; }
+.pwf-motion--zoom-in { animation-name: pwf-zoom-in; }
+.pwf-motion--flip-in { animation-name: pwf-flip-in; }
+.pwf-motion--pop-in { animation-name: pwf-pop-in; }
+/* Attention effects stop on their own; endless movement would need a pause control. */
+.pwf-motion--pulse { animation-name: pwf-pulse; animation-iteration-count: 3; }
+.pwf-motion--shake { animation-name: pwf-shake; }
+
+.pwf-motion-stagger > * { animation-delay: calc(var(--pwf-motion-delay, 0s) + var(--pwf-motion-order, 0) * var(--pwf-motion-step, 0.06s)); }
+.pwf-motion-stagger > :nth-child(2) { --pwf-motion-order: 1; }
+.pwf-motion-stagger > :nth-child(3) { --pwf-motion-order: 2; }
+.pwf-motion-stagger > :nth-child(4) { --pwf-motion-order: 3; }
+.pwf-motion-stagger > :nth-child(5) { --pwf-motion-order: 4; }
+.pwf-motion-stagger > :nth-child(6) { --pwf-motion-order: 5; }
+.pwf-motion-stagger > :nth-child(7) { --pwf-motion-order: 6; }
+.pwf-motion-stagger > :nth-child(8) { --pwf-motion-order: 7; }
+.pwf-motion-stagger > :nth-child(n + 9) { --pwf-motion-order: 8; }
+
+@keyframes pwf-fade-in { from { opacity: 0; } }
+@keyframes pwf-rise-in { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes pwf-slide-in-start { from { opacity: 0; translate: -2.5rem 0; } }
+@keyframes pwf-slide-in-end { from { opacity: 0; translate: 2.5rem 0; } }
+@keyframes pwf-zoom-in { from { opacity: 0; scale: 0.82; } }
+@keyframes pwf-flip-in { from { opacity: 0; transform: perspective(60rem) rotateY(-70deg); } }
+@keyframes pwf-pop-in { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.06; } 100% { scale: 1; } }
+@keyframes pwf-pulse { 50% { scale: 1.06; } }
+@keyframes pwf-shake {
+  10%, 90% { translate: -0.1rem 0; }
+  20%, 80% { translate: 0.2rem 0; }
+  30%, 50%, 70% { translate: -0.4rem 0; }
+  40%, 60% { translate: 0.4rem 0; }
+}
+
+[data-pwf-motion="reduce"] .pwf-motion,
+[data-pwf-motion="reduce"] .pwf-motion-stagger > * { animation-delay: 0s !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pwf-motion,
+  .pwf-motion-stagger > * { animation-delay: 0s !important; }
+}
+
+
+/* pwf/src/components/scroll-rail.css */
 .pwf-scroll-rail { min-width: 0; }
 
 .pwf-scroll-rail__viewport {
@@ -849,7 +909,7 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 .pwf-scroll-rail__thumb:focus-visible { outline: 2px solid var(--pwf-color-focus); outline-offset: 2px; }
 
 
-/* src/components/status.css */
+/* pwf/src/components/status.css */
 .pwf-alert {
   --pwf-alert-color: var(--pwf-color-info);
   display: grid;
@@ -921,7 +981,7 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 .pwf-button--danger:hover { filter: brightness(1.08); }
 
 
-/* src/components/card.css */
+/* pwf/src/components/card.css */
 .pwf-card {
   min-width: 0;
   overflow: hidden;
@@ -949,21 +1009,25 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 .pwf-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--pwf-space-4); }
 
 
-/* src/components/showcase.css */
+/* pwf/src/components/showcase.css */
 /*
- * Showcase card: a branded tile with a full-bleed gradient. It stays dark in
- * every color scheme, so it redefines the text and status tokens it contains.
+ * Showcase card: a branded tile with a full-bleed gradient in 30 colors. It
+ * ignores the page color scheme, so it redefines the tokens its content uses,
+ * including the surface tokens behind glass buttons.
  */
 .pwf-showcase {
-  --pwf-showcase-glow: #16456f;
-  --pwf-showcase-edge: #0d2338;
-  --pwf-showcase-base: #070d14;
-  --pwf-color-text: #edf8f5;
-  --pwf-color-text-muted: #c3d3d0;
+  --pwf-color-text: #f2faf8;
+  --pwf-color-text-muted: #c9d8d5;
   --pwf-color-success: #63e6be;
   --pwf-color-warning: #ffd43b;
   --pwf-color-danger: #ff8787;
-  --pwf-color-info: #74c0fc;
+  --pwf-color-info: #8ccdfb;
+  --pwf-color-surface: rgba(255, 255, 255, 0.14);
+  --pwf-color-surface-solid: #14181d;
+  --pwf-color-border: rgba(255, 255, 255, 0.34);
+  --pwf-color-accent: #ffffff;
+  --pwf-color-accent-hover: #e3ecf2;
+  --pwf-color-on-accent: #10151a;
   position: relative;
   min-width: 0;
   display: block;
@@ -971,10 +1035,11 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--pwf-radius-lg);
   padding: var(--pwf-space-5);
-  background:
-    radial-gradient(circle at 15% 0, var(--pwf-showcase-glow) 0, transparent 60%),
-    radial-gradient(circle at 92% 100%, var(--pwf-showcase-edge) 0, transparent 55%),
-    var(--pwf-showcase-base);
+  /* Colors come from the shared tint palette (tint.css); --pwf-showcase-* overrides them. */
+  background: var(--pwf-showcase-background, var(--pwf-tint-background,
+    radial-gradient(circle at 15% 0, var(--pwf-showcase-glow, var(--pwf-tint-glow, #16456f)) 0, transparent 60%),
+    radial-gradient(circle at 92% 100%, var(--pwf-showcase-edge, var(--pwf-tint-edge, #0d2338)) 0, transparent 55%),
+    var(--pwf-showcase-base, var(--pwf-tint-base, #070d14))));
   color: var(--pwf-color-text);
   color-scheme: dark;
   text-decoration: none;
@@ -984,12 +1049,26 @@ html:has(.pwf-dialog--framed[open]) { overflow: hidden; overscroll-behavior: non
 a.pwf-showcase { transition: translate var(--pwf-duration-normal), box-shadow var(--pwf-duration-normal); }
 a.pwf-showcase:hover { translate: 0 -0.15rem; box-shadow: var(--pwf-shadow-md); }
 
-.pwf-showcase--teal { --pwf-showcase-glow: #1d5d4f; --pwf-showcase-edge: #123a33; --pwf-showcase-base: #07110f; }
-.pwf-showcase--amber { --pwf-showcase-glow: #5a4408; --pwf-showcase-edge: #2c2305; --pwf-showcase-base: #130f04; }
-.pwf-showcase--violet { --pwf-showcase-glow: #4a1a5e; --pwf-showcase-edge: #2a0f3a; --pwf-showcase-base: #0f0714; }
-.pwf-showcase--blue { --pwf-showcase-glow: #16456f; --pwf-showcase-edge: #0d2338; --pwf-showcase-base: #070d14; }
-.pwf-showcase--rose { --pwf-showcase-glow: #6f1d3a; --pwf-showcase-edge: #3a0d1f; --pwf-showcase-base: #140509; }
-.pwf-showcase--slate { --pwf-showcase-glow: #3a4450; --pwf-showcase-edge: #202830; --pwf-showcase-base: #0b0e12; }
+
+/* Light tiles keep dark text in every color scheme. */
+.pwf-showcase:is(.pwf-showcase--silver, .pwf-showcase--snow, .pwf-showcase--sand) {
+  --pwf-color-text: #141c27;
+  --pwf-color-text-muted: #3c4757;
+  --pwf-color-success: #14603a;
+  --pwf-color-warning: #7a4700;
+  --pwf-color-danger: #a31b13;
+  --pwf-color-info: #07507d;
+  --pwf-color-surface: rgba(255, 255, 255, 0.66);
+  --pwf-color-surface-solid: #ffffff;
+  --pwf-color-border: rgba(20, 32, 48, 0.28);
+  --pwf-color-accent: #172231;
+  --pwf-color-accent-hover: #2a3a50;
+  --pwf-color-on-accent: #ffffff;
+  border-color: rgba(20, 32, 48, 0.14);
+  color-scheme: light;
+}
+
+.pwf-showcase--pride { --pwf-color-text-muted: #f2e4f5; }
 
 .pwf-showcase__header { display: flex; align-items: center; gap: 0.85rem; margin-block-end: 0.9rem; }
 .pwf-showcase__header > :last-child:not(:nth-child(2)) { margin-inline-start: auto; }
@@ -1001,11 +1080,11 @@ a.pwf-showcase:hover { translate: 0 -0.15rem; box-shadow: var(--pwf-shadow-md); 
   place-items: center;
   border-radius: 0.6rem;
   padding: 0.3rem;
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--pwf-color-text) 10%, transparent);
   object-fit: contain;
 }
 .pwf-showcase__eyebrow { display: block; margin-block-end: 0.15rem; color: var(--pwf-color-text-muted); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.pwf-showcase__title { display: block; margin: 0; font-size: 1.1rem; font-weight: 800; }
+.pwf-showcase__title { display: block; margin: 0; color: var(--pwf-color-text); font-size: 1.1rem; font-weight: 800; }
 .pwf-showcase__text { margin: 0 0 0.8rem; color: var(--pwf-color-text-muted); font-size: 0.88rem; overflow-wrap: anywhere; }
 .pwf-showcase__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-block-start: 0.6rem; }
 .pwf-showcase__tags-label { width: 100%; color: var(--pwf-color-text-muted); font-size: 0.75rem; }
@@ -1014,18 +1093,19 @@ a.pwf-showcase:hover { translate: 0 -0.15rem; box-shadow: var(--pwf-shadow-md); 
   display: inline-flex;
   border-radius: var(--pwf-radius-pill);
   padding: 0.25rem 0.7rem;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--pwf-color-text) 12%, transparent);
   color: inherit;
   font-size: 0.78rem;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
-a.pwf-showcase__tag:hover { background: rgba(255, 255, 255, 0.22); }
+a.pwf-showcase__tag:hover { background: color-mix(in srgb, var(--pwf-color-text) 22%, transparent); }
+.pwf-showcase__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1rem; }
 
 [data-pwf-contrast="more"] .pwf-showcase {
   --pwf-color-text-muted: var(--pwf-color-text);
   border-color: currentColor;
-  background: var(--pwf-showcase-base);
+  background: var(--pwf-showcase-base, var(--pwf-tint-base, #070d14));
 }
 
 @media (prefers-contrast: more) {
@@ -1033,12 +1113,146 @@ a.pwf-showcase__tag:hover { background: rgba(255, 255, 255, 0.22); }
   :root[data-pwf-contrast="auto"] .pwf-showcase {
     --pwf-color-text-muted: var(--pwf-color-text);
     border-color: currentColor;
-    background: var(--pwf-showcase-base);
+    background: var(--pwf-showcase-base, var(--pwf-tint-base, #070d14));
   }
 }
 
 
-/* src/components/disclosure.css */
+/* pwf/src/components/tint.css */
+/*
+ * Tint palette: the 30 showcase colors for other surfaces. Put
+ * data-pwf-tint="teal" on a button, badge, card, title bar, dialog, navbar, or
+ * the application header. The doubled attribute and :root raise specificity so
+ * decorative themes do not repaint tinted elements.
+ */
+.pwf-showcase--teal,
+[data-pwf-tint="teal"] { --pwf-tint-glow: #1d5d4f; --pwf-tint-edge: #123a33; --pwf-tint-base: #07110f; }
+.pwf-showcase--amber,
+[data-pwf-tint="amber"] { --pwf-tint-glow: #5a4408; --pwf-tint-edge: #2c2305; --pwf-tint-base: #130f04; }
+.pwf-showcase--violet,
+[data-pwf-tint="violet"] { --pwf-tint-glow: #4a1a5e; --pwf-tint-edge: #2a0f3a; --pwf-tint-base: #0f0714; }
+.pwf-showcase--blue,
+[data-pwf-tint="blue"] { --pwf-tint-glow: #16456f; --pwf-tint-edge: #0d2338; --pwf-tint-base: #070d14; }
+.pwf-showcase--rose,
+[data-pwf-tint="rose"] { --pwf-tint-glow: #6f1d3a; --pwf-tint-edge: #3a0d1f; --pwf-tint-base: #140509; }
+.pwf-showcase--slate,
+[data-pwf-tint="slate"] { --pwf-tint-glow: #3a4450; --pwf-tint-edge: #202830; --pwf-tint-base: #0b0e12; }
+.pwf-showcase--emerald,
+[data-pwf-tint="emerald"] { --pwf-tint-glow: #06603f; --pwf-tint-edge: #033a28; --pwf-tint-base: #02130d; }
+.pwf-showcase--forest,
+[data-pwf-tint="forest"] { --pwf-tint-glow: #2c5420; --pwf-tint-edge: #183311; --pwf-tint-base: #091207; }
+.pwf-showcase--lime,
+[data-pwf-tint="lime"] { --pwf-tint-glow: #47590a; --pwf-tint-edge: #2a3606; --pwf-tint-base: #0e1203; }
+.pwf-showcase--olive,
+[data-pwf-tint="olive"] { --pwf-tint-glow: #55521f; --pwf-tint-edge: #32300f; --pwf-tint-base: #121106; }
+.pwf-showcase--gold,
+[data-pwf-tint="gold"] { --pwf-tint-glow: #6b5200; --pwf-tint-edge: #3d2f00; --pwf-tint-base: #151000; }
+.pwf-showcase--orange,
+[data-pwf-tint="orange"] { --pwf-tint-glow: #7d3a06; --pwf-tint-edge: #481f02; --pwf-tint-base: #180a01; }
+.pwf-showcase--rust,
+[data-pwf-tint="rust"] { --pwf-tint-glow: #702c16; --pwf-tint-edge: #40170a; --pwf-tint-base: #160704; }
+.pwf-showcase--red,
+[data-pwf-tint="red"] { --pwf-tint-glow: #7c1518; --pwf-tint-edge: #47090b; --pwf-tint-base: #170203; }
+.pwf-showcase--crimson,
+[data-pwf-tint="crimson"] { --pwf-tint-glow: #7a0a30; --pwf-tint-edge: #47041b; --pwf-tint-base: #18010a; }
+.pwf-showcase--wine,
+[data-pwf-tint="wine"] { --pwf-tint-glow: #561227; --pwf-tint-edge: #340a18; --pwf-tint-base: #120308; }
+.pwf-showcase--magenta,
+[data-pwf-tint="magenta"] { --pwf-tint-glow: #74105c; --pwf-tint-edge: #420834; --pwf-tint-base: #160211; }
+.pwf-showcase--plum,
+[data-pwf-tint="plum"] { --pwf-tint-glow: #56234f; --pwf-tint-edge: #33142f; --pwf-tint-base: #12070f; }
+.pwf-showcase--indigo,
+[data-pwf-tint="indigo"] { --pwf-tint-glow: #2e2778; --pwf-tint-edge: #191546; --pwf-tint-base: #090818; }
+.pwf-showcase--navy,
+[data-pwf-tint="navy"] { --pwf-tint-glow: #12295c; --pwf-tint-edge: #0a1736; --pwf-tint-base: #030813; }
+.pwf-showcase--ocean,
+[data-pwf-tint="ocean"] { --pwf-tint-glow: #07507a; --pwf-tint-edge: #042e48; --pwf-tint-base: #01101a; }
+.pwf-showcase--cyan,
+[data-pwf-tint="cyan"] { --pwf-tint-glow: #035d6b; --pwf-tint-edge: #02363f; --pwf-tint-base: #011316; }
+.pwf-showcase--copper,
+[data-pwf-tint="copper"] { --pwf-tint-glow: #6e3f1e; --pwf-tint-edge: #3f230f; --pwf-tint-base: #160c05; }
+.pwf-showcase--coffee,
+[data-pwf-tint="coffee"] { --pwf-tint-glow: #4a3427; --pwf-tint-edge: #2b1e16; --pwf-tint-base: #100b08; }
+.pwf-showcase--graphite,
+[data-pwf-tint="graphite"] { --pwf-tint-glow: #454545; --pwf-tint-edge: #262626; --pwf-tint-base: #0f0f0f; }
+.pwf-showcase--black,
+[data-pwf-tint="black"] { --pwf-tint-glow: #1f1f1f; --pwf-tint-edge: #0c0c0c; --pwf-tint-base: #000000; }
+.pwf-showcase--silver,
+[data-pwf-tint="silver"] { --pwf-tint-glow: #ffffff; --pwf-tint-edge: #c4ccd6; --pwf-tint-base: #dde2e9; }
+.pwf-showcase--snow,
+[data-pwf-tint="snow"] { --pwf-tint-glow: #ffffff; --pwf-tint-edge: #dcebfa; --pwf-tint-base: #f6faff; }
+.pwf-showcase--sand,
+[data-pwf-tint="sand"] { --pwf-tint-glow: #fff6e2; --pwf-tint-edge: #ecd6ad; --pwf-tint-base: #f6e8cb; }
+
+.pwf-showcase--pride,
+[data-pwf-tint="pride"] {
+  --pwf-tint-glow: #7c26a0;
+  --pwf-tint-edge: #1e56d6;
+  --pwf-tint-base: #170c1d;
+  --pwf-tint-background:
+    radial-gradient(circle at 0 0, rgba(214, 40, 52, 0.62), transparent 48%),
+    radial-gradient(circle at 34% -8%, rgba(214, 104, 10, 0.5), transparent 46%),
+    radial-gradient(circle at 72% -10%, rgba(150, 128, 0, 0.5), transparent 46%),
+    radial-gradient(circle at 104% 34%, rgba(10, 126, 62, 0.55), transparent 48%),
+    radial-gradient(circle at 74% 112%, rgba(30, 86, 214, 0.62), transparent 52%),
+    radial-gradient(circle at 6% 108%, rgba(124, 38, 160, 0.66), transparent 54%),
+    #170c1d;
+  --pwf-tint-surface: linear-gradient(100deg, #8d1d33, #8a4308 26%, #1d5f33 52%, #1d478f 76%, #5b2277);
+}
+
+:root :is(
+  .pwf-button[data-pwf-tint],
+  .pwf-badge[data-pwf-tint],
+  .pwf-card__header[data-pwf-tint],
+  .pwf-card[data-pwf-tint] > .pwf-card__header,
+  .pwf-dialog__header[data-pwf-tint],
+  .pwf-dialog[data-pwf-tint] .pwf-dialog__header,
+  .pwf-overlay[data-pwf-tint] > .pwf-overlay__header,
+  .pwf-navbar[data-pwf-tint],
+  .pwf-app__header[data-pwf-tint],
+  .pwf-app__subbar[data-pwf-tint]
+):is([data-pwf-tint], :not(#pwf-tint)) {
+  --pwf-color-text: var(--pwf-tint-text, #ffffff);
+  --pwf-color-text-muted: var(--pwf-tint-text, #ffffff);
+  background: var(--pwf-tint-surface, linear-gradient(135deg,
+    color-mix(in srgb, var(--pwf-tint-glow) 92%, #ffffff), var(--pwf-tint-edge)));
+  color: var(--pwf-tint-text, #ffffff);
+  text-shadow: none;
+}
+
+/* Text inside a tinted bar follows the bar, not the theme. */
+:root :is(
+  .pwf-button[data-pwf-tint],
+  .pwf-badge[data-pwf-tint],
+  .pwf-card__header[data-pwf-tint],
+  .pwf-card[data-pwf-tint] > .pwf-card__header,
+  .pwf-dialog__header[data-pwf-tint],
+  .pwf-dialog[data-pwf-tint] .pwf-dialog__header,
+  .pwf-overlay[data-pwf-tint] > .pwf-overlay__header,
+  .pwf-navbar[data-pwf-tint],
+  .pwf-app__header[data-pwf-tint],
+  .pwf-app__subbar[data-pwf-tint]
+):is([data-pwf-tint], :not(#pwf-tint)) :is(h1, h2, h3, h4, strong, a, span, label, .pwf-icon, .pwf-eyebrow, .pwf-dialog__control, .pwf-overlay__close) {
+  color: var(--pwf-tint-text, #ffffff);
+}
+
+:root .pwf-button[data-pwf-tint]:is([data-pwf-tint], :not(#pwf-tint)) {
+  border: 1px solid color-mix(in srgb, var(--pwf-tint-glow) 55%, #ffffff);
+}
+:root .pwf-button[data-pwf-tint]:is([data-pwf-tint], :not(#pwf-tint)):hover { filter: brightness(1.18); }
+
+/* Light tints use dark text. */
+[data-pwf-tint="silver"],
+[data-pwf-tint="snow"],
+[data-pwf-tint="sand"] {
+  --pwf-tint-text: #141c27;
+  --pwf-tint-surface: linear-gradient(135deg, var(--pwf-tint-glow), var(--pwf-tint-edge));
+}
+
+[data-pwf-contrast="more"] [data-pwf-tint] { text-decoration-thickness: 0.15em; outline: 1px solid currentColor; outline-offset: -1px; }
+
+
+/* pwf/src/components/disclosure.css */
 .pwf-accordion { display: grid; gap: var(--pwf-space-2); }
 
 .pwf-accordion__item {
@@ -1108,7 +1322,7 @@ a.pwf-showcase__tag:hover { background: rgba(255, 255, 255, 0.22); }
 .pwf-dropdown__divider { height: 1px; margin: 0.25rem; background: var(--pwf-color-border); }
 
 
-/* src/components/navigation.css */
+/* pwf/src/components/navigation.css */
 .pwf-list-group { display: grid; overflow: hidden; border: 1px solid var(--pwf-color-border); border-radius: var(--pwf-radius-md); background: var(--pwf-color-surface-solid); }
 .pwf-list-group__item { display: flex; align-items: center; justify-content: space-between; gap: var(--pwf-space-4); border: 0; border-bottom: 1px solid var(--pwf-color-border); padding: 0.8rem 1rem; background: transparent; color: var(--pwf-color-text); text-align: start; text-decoration: none; }
 .pwf-list-group__item:last-child { border-bottom: 0; }
@@ -1128,7 +1342,7 @@ a.pwf-showcase__tag:hover { background: rgba(255, 255, 255, 0.22); }
 .pwf-button-group > .pwf-button:last-child { border-start-end-radius: var(--pwf-radius-md); border-end-end-radius: var(--pwf-radius-md); }
 
 
-/* src/components/patterns.css */
+/* pwf/src/components/patterns.css */
 .pwf-navbar {
   display: flex;
   align-items: center;
@@ -1274,7 +1488,7 @@ a.pwf-showcase__tag:hover { background: rgba(255, 255, 255, 0.22); }
 }
 
 
-/* src/shell/app-shell.css */
+/* pwf/src/shell/app-shell.css */
 .pwf-app {
   --pwf-route-accent: var(--pwf-color-accent);
   --pwf-shell-header-height: 3.5rem;
@@ -1772,7 +1986,7 @@ a.pwf-showcase__tag:hover { background: rgba(255, 255, 255, 0.22); }
 }
 
 
-/* src/shell/content.css */
+/* pwf/src/shell/content.css */
 .pwf-eyebrow {
   margin: 0;
   color: var(--pwf-color-text-muted);
@@ -2059,7 +2273,7 @@ a.pwf-showcase__tag:hover { background: rgba(255, 255, 255, 0.22); }
 }
 
 
-/* src/shell/overlays.css */
+/* pwf/src/shell/overlays.css */
 .pwf-overlay {
   width: min(32rem, calc(100vw - 2rem));
   max-width: calc(100vw - 2rem);
@@ -2246,7 +2460,7 @@ html:has(.pwf-overlay[open]) { overflow: hidden; overscroll-behavior: none; }
 }
 
 
-/* src/content/markdown.css */
+/* pwf/src/content/markdown.css */
 .pwf-document-layout {
   display: grid;
   grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
@@ -2316,3 +2530,6 @@ html:has(.pwf-overlay[open]) { overflow: hidden; overscroll-behavior: none; }
   .pwf-markdown { padding: 1.25rem; }
   .pwf-markdown table { display: block; overflow-x: auto; }
 }
+
+/* Long paths and identifiers must not widen narrow screens. */
+.pwf-markdown :not(pre) > code { overflow-wrap: anywhere; }

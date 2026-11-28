@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "gaming-daddy",
+  "name": "Gaming Daddy",
+  "description": "Floating violet pills on a near-black stage, heavy capitals and gradient heading bars.",
+  "category": "media",
+  "tags": [
+    "media",
+    "violet",
+    "glass"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF theme drawn with CSS; no third-party code, fonts, logos, or images.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "gaming-daddy.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hasUnsavedChanges, initDialogs, openDialog } from '../src/js/dialog.js';
+import { hasUnsavedChanges, initDialogs, openDialog } from '../pwf/src/js/dialog.js';
 
 function fakeDialog({ controls = [], attributes = {} } = {}) {
   return {

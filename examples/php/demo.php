@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/../../integrations/php/shell.php';
+require __DIR__ . '/../../pwf-w/php/shell.php';
 
 use Pangom\Pwf\Shell;
 

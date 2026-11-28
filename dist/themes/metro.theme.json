@@ -4,9 +4,9 @@
   "id": "metro",
   "name": "Metro",
   "description": "Square flat tiles in saturated colors with large light type.",
-  "category": "player",
+  "category": "style",
   "tags": [
-    "player",
+    "media-player-heritage",
     "flat"
   ],
   "removable": true,
@@ -21,5 +21,23 @@
   "modes": [
     "light",
     "dark"
+  ],
+  "variants": [
+    {
+      "id": "cobalt",
+      "name": "Kobalt"
+    },
+    {
+      "id": "teal",
+      "name": "Teal"
+    },
+    {
+      "id": "violet",
+      "name": "Violett"
+    },
+    {
+      "id": "orange",
+      "name": "Orange"
+    }
   ]
 }

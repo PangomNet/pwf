@@ -7,6 +7,8 @@ site doubles as a reference implementation and a continuous integration target.
 ## Learn
 
 - The repository [README](../README.md) gives the shortest setup path.
+- [Design principles](design-principles.md) states the guiding question, the
+  principles, and the acceptance checks.
 - [Framework behavior](framework-behavior.md) explains the runtime model,
   progressive enhancement, preferences, state, themes, and failure behavior.
 - The [PWF Showcase](../examples/shell/index.html) is the canonical executable
@@ -46,11 +48,13 @@ site doubles as a reference implementation and a continuous integration target.
 
 ## Contribute
 
+- [How AI is used in PWF](ai-assistance.md) is open about AI-written parts and
+  what was and was not checked.
 - [Documentation system](documentation-system.md) defines what every module page
   must contain and how documentation stays synchronized with code.
 - [Roadmap](../ROADMAP.md) shows which shell, platform, content, and integration
   documentation is still planned.
-- `catalog/components.json` is the machine-readable index used by tests and the
+- `pwf/catalog/components.json` is the machine-readable index used by tests and the
   future documentation site.
 
 ## PWF-powered documentation showcase

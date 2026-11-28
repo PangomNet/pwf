@@ -8,7 +8,7 @@ export { initMarkdownViewers, loadMarkdownViewer, renderMarkdown } from './markd
 export { initScrollRails } from './scroll-rail.js';
 export { initLaunchers } from './launcher.js';
 export { createAddonRegistry } from './addons.js';
-export { createThemeManager, getThemeModeState } from './theme-manager.js';
+export { createThemeManager, getThemeModeState, getThemeVariant } from './theme-manager.js';
 export { initDismissibles } from './dismissible.js';
 
 /** Framework version injected from package.json by the build. */

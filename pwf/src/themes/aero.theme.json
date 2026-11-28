@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "aero",
+  "name": "Aero",
+  "description": "Layered blue glass with split gloss gradients.",
+  "category": "retro",
+  "tags": [
+    "media-player-heritage",
+    "retro",
+    "glass"
+  ],
+  "removable": true,
+  "provenance": "Rebuilt in PWF from a design of the oOPlay/PanPlay player (engine/style/theme/aero).",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "aero.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

@@ -4,9 +4,9 @@
   "id": "loud",
   "name": "Loud",
   "description": "Dense condensed type on slate surfaces.",
-  "category": "player",
+  "category": "media",
   "tags": [
-    "player",
+    "media-player-heritage",
     "audio"
   ],
   "removable": true,

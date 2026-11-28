@@ -4,9 +4,9 @@
   "id": "chunky-90s",
   "name": "Chunky 90s",
   "description": "System grey, navy selection and outset or inset borders.",
-  "category": "player",
+  "category": "retro",
   "tags": [
-    "player",
+    "media-player-heritage",
     "retro"
   ],
   "removable": true,
@@ -21,5 +21,26 @@
   "modes": [
     "light",
     "dark"
+  ],
+  "features": [
+    "groupbox"
+  ],
+  "variants": [
+    {
+      "id": "standard",
+      "name": "Standard"
+    },
+    {
+      "id": "spruce",
+      "name": "Fichte"
+    },
+    {
+      "id": "rose",
+      "name": "Rose"
+    },
+    {
+      "id": "brick",
+      "name": "Ziegel"
+    }
   ]
 }

@@ -44,8 +44,9 @@ control, and the foundation never writes cookies. Without an adapter, or when
 the adapter throws, the controller keeps values in memory until the page is left.
 
 Automatic modes follow operating-system media queries only when the active
-theme manifest lists both `light` and `dark` in `modes`. A single-mode theme is
-a fixed composition: `getThemeModeState()` resolves every request to that one
+theme manifest lists both `light` and `dark` in `modes`, which the manifest
+schema requires for every theme and variant. For tolerance toward foreign
+manifests with one mode, `getThemeModeState()` resolves every request to that one
 mode, and controls offering an unavailable mode should be disabled. This avoids
 mixing core dark tokens with historical light chrome or vice versa. Explicit
 increased contrast and reduced motion still take precedence over decorative
@@ -57,7 +58,7 @@ A theme overrides tokens and may add fully scoped presentation rules under one
 `data-pwf-theme` selector. It cannot change required markup, initialize
 behavior, or disable accessibility preferences.
 Deleting a theme file leaves the neutral core usable. Theme metadata follows
-`schemas/theme.schema.json`, allowing a future App Center and documentation site
+`pwf/schemas/theme.schema.json`, allowing a future App Center and documentation site
 to list compatibility without executing theme code.
 
 ## Display controls

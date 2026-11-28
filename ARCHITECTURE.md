@@ -16,23 +16,36 @@ temporarily contain different features; their exact baseline and Monitor-only
 revision are recorded explicitly. The complete two-way synchronization model is
 documented in `docs/ona-monitor-relationship.md`.
 
+## Three parts
+
+| Part | Folder | Role |
+| --- | --- | --- |
+| [pwf](pwf/README.md) | `pwf/` | the core: design, components, themes, browser modules, contracts; no backend needed |
+| [pwf-w](pwf-w/README.md) | `pwf-w/` | web and server layer; server languages are optional adapters |
+| [pwf-x](pwf-x/README.md) | `pwf-x/` | desktop and Android executables; not started |
+
+Dependencies point only toward the core: pwf-w and pwf-x may use its public
+contracts, and the core depends on neither. The parts live in one repository as
+folders, not as long-lived branches, and are [released separately](docs/versioning.md#parts-and-releases).
+`dist/` stays the one built web distribution, with an unchanged layout.
+
 ## Layers
 
-1. **Core** (`src/core`) contains namespaced tokens, document defaults,
+1. **Core** (`pwf/src/core`) contains namespaced tokens, document defaults,
    preference selectors, accessibility behavior, and layout primitives. It has
    no product-specific state and no persistence requirement.
-2. **Components** (`src/components`) contain CSS and focused ES modules. Each
+2. **Components** (`pwf/src/components`) contain CSS and focused ES modules. Each
    component is usable with semantic server-rendered HTML. JavaScript enhances
    behavior but does not own navigation or content delivery.
-3. **Themes** (`src/themes`) contain only token overrides and optional decorative
+3. **Themes** (`pwf/src/themes`) contain only token overrides and optional decorative
    rules. Every theme is a separate file, so deleting it cannot break the core.
-   Metadata follows `schemas/theme.schema.json`.
-4. **Add-ons and shell feature modules** (`addons/*` and future `packages/*`) compose core components:
+   Metadata follows `pwf/schemas/theme.schema.json`.
+4. **Add-ons and shell feature modules** (`pwf/addons/*` and future `packages/*`) compose core components:
    launcher, settings, search, PWA, consent, feeds, viewers, media, and extension
    management. These modules communicate through documented adapters rather
    than application globals.
-5. **Integrations** (future `integrations/*`) adapt PWF to hosts such as ONA and
-   WordPress. The WordPress theme and companion plugin are separate GPL-compatible
+5. **Integrations** adapt PWF to hosts. Server-side adapters live in `pwf-w/`
+   (today the PHP shell and a WordPress feed; ONA is planned). The WordPress theme and companion plugin are separate GPL-compatible
    deliverables, not long-lived branches.
 6. **Documentation and showcase** (`docs` and a future `site`) explain the same
    public contracts to readers and machines. The public documentation, wiki-like
@@ -51,7 +64,7 @@ documented in `docs/ona-monitor-relationship.md`.
 - Tailwind is a build-time integration. The preset maps PWF tokens into utility
   names; the browser runtime does not require Tailwind.
 - Feature packages declare dependencies and capabilities through
-  `schemas/addon.schema.json`. A full distribution may contain all packages, while an
+  `pwf/schemas/addon.schema.json`. A full distribution may contain all packages, while an
   application loads only selected entry points.
 
 ## Stable contracts

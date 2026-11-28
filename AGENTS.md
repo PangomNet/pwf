@@ -1,5 +1,10 @@
 # Working on PWF
 
+- Three parts: `pwf/` (core), `pwf-w/` (web and server layer), `pwf-x/`
+  (executables). The core never depends on the other two, and server code stays
+  out of it. `dist/` is generated; edit the sources.
+- Check changes against `docs/design-principles.md`.
+- Keep `docs/ai-assistance.md` truthful about how PWF is built and tested.
 - Keep framework code independent of ONA globals, routes, cookies, branding, and
   regional data. ONA integration belongs in a named adapter.
 - Preserve semantic HTML and complete-page navigation. JavaScript may enhance a
@@ -8,7 +13,7 @@
   attributes with `data-pwf-`.
 - Keep modules small, side-effect free on import, documented with JSDoc, and
   usable without persistent storage.
-- Add or update schemas and `catalog/components.json` when a public contract
+- Add or update schemas and `pwf/catalog/components.json` when a public contract
   changes.
 - Treat documentation as part of the public contract. Every new public module
   needs a catalog entry, reader-oriented behavior page, semantic HTML example,

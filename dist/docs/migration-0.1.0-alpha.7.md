@@ -32,6 +32,22 @@ This guide is for applications that carry a copy of the PWF `dist` directory fro
 | Increased contrast now wins over theme tokens | Check themes that set borders or muted text. |
 | An explicit light scheme sets `color-scheme: light` | Native controls now stay light when the operating system is dark. |
 
+## Repository layout
+
+The sources moved into `pwf/` (core) and `pwf-w/` (web and server layer). The
+layout of `dist/` is unchanged, so applications that copy the built files need no
+change. Only builds that read source files directly (`src/`, `addons/`,
+`schemas/`, `catalog/`, `integrations/`) must update those paths.
+
+## Renamed Pangom theme
+
+The ID `pangom` now belongs to the pangom.net design. The earlier violet glass
+theme is `pangom-light` ("Pangom Light"; despite the name it supports light and
+dark like every theme). To keep the previous appearance, load
+`themes/pangom-light.css`, set `data-pwf-theme="pangom-light"`, and map stored
+selections from `pangom` to `pangom-light` **once**, so that later choices of
+the new theme are not rewritten.
+
 ## Renamed player themes
 
 The former `panplay-*` packs and the artwork pack have new IDs, file names, and
@@ -70,6 +86,8 @@ ID to the new one **and** select that theme's original color scheme, listed in
 | own logo-and-name brand styles | `.pwf-app__brand--wordmark` |
 | glass buttons | [Glass buttons](components/foundation.md#glass-buttons) |
 | branded gradient tiles | [Showcase card](components/foundation.md#showcase-card) |
+| own colored buttons or title bars | [Tint palette](components/foundation.md#tint-palette) |
+| a bundled third-party animation library | [Motion Library](addons.md#motion-library); class names differ |
 | own full-screen or form dialogs | [Framed dialog](components/foundation.md#framed-dialog) |
 | a decorative heading font class | set `--pwf-font-display` and use `.pwf-display` |
 
