@@ -1,12 +1,14 @@
 {
   "name": "@pangom/pwf",
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0-alpha.7",
   "description": "Modular, accessible web application framework with optional Tailwind CSS integration",
   "type": "module",
   "license": "MIT",
   "files": [
     "dist",
     "addons",
+    "integrations",
+    "scripts/check-shell.mjs",
     "src",
     "docs",
     "examples",
@@ -21,6 +23,7 @@
     "./styles": "./dist/pwf.css",
     "./themes/*": "./dist/themes/*",
     "./addons/*": "./dist/addons/*",
+    "./integrations/*": "./dist/integrations/*",
     "./tailwind-preset": "./tailwind.preset.cjs",
     "./schemas/*": "./dist/schemas/*"
   },

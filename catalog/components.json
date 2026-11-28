@@ -5,7 +5,7 @@
     {
       "id": "button",
       "status": "experimental",
-      "css": ["pwf-button", "pwf-button--secondary", "pwf-button--quiet", "pwf-button--success", "pwf-button--warning", "pwf-button--danger", "pwf-button-group"],
+      "css": ["pwf-button", "pwf-button--secondary", "pwf-button--quiet", "pwf-button--success", "pwf-button--warning", "pwf-button--danger", "pwf-button-group", "pwf-button--glass", "pwf-button--glass-accent"],
       "javascript": null,
       "semantics": "Use button for actions and a for navigation.",
       "documentation": "docs/components/foundation.md#button"
@@ -29,11 +29,11 @@
     {
       "id": "dialog",
       "status": "experimental",
-      "css": ["pwf-dialog", "pwf-dialog__body", "pwf-dialog__footer"],
+      "css": ["pwf-dialog", "pwf-dialog__body", "pwf-dialog__footer", "pwf-dialog--framed", "pwf-dialog--responsive", "pwf-dialog--fullscreen", "pwf-dialog--compact", "pwf-dialog__frame", "pwf-dialog__header", "pwf-dialog__title", "pwf-dialog__controls", "pwf-dialog__control", "pwf-dialog__footer-start"],
       "javascript": "initDialogs",
       "semantics": "Prefer the native dialog element with an accessible name.",
       "documentation": "docs/components/foundation.md#dialog",
-      "enhancement": "data-pwf-dialog-open and data-pwf-dialog-close connect controls without inline script."
+      "enhancement": "data-pwf-dialog-open and data-pwf-dialog-close connect controls without inline script. data-pwf-dialog-backdrop-close closes on a backdrop press and release; data-pwf-confirm-dirty asks before discarding changed controls. data-pwf-dialog-maximize toggles full screen."
     },
     {
       "id": "tabs",
@@ -245,6 +245,32 @@
       "semantics": "Render allowlisted Markdown into an article inside the application shell and retain a direct source link as the failure fallback.",
       "documentation": "docs/components/markdown-viewer.md#markdown-viewer",
       "enhancement": "The safe renderer creates DOM nodes without innerHTML and emits pwf:markdown-ready or pwf:markdown-error."
+    },
+    {
+      "id": "showcase-card",
+      "status": "experimental",
+      "css": ["pwf-showcase", "pwf-showcase--teal", "pwf-showcase--amber", "pwf-showcase--violet", "pwf-showcase--blue", "pwf-showcase--rose", "pwf-showcase--slate", "pwf-showcase__header", "pwf-showcase__logo", "pwf-showcase__eyebrow", "pwf-showcase__title", "pwf-showcase__text", "pwf-showcase__tags", "pwf-showcase__tags-label", "pwf-showcase__tag"],
+      "javascript": null,
+      "semantics": "Use a link when the whole tile is one destination and an article when it contains several links.",
+      "documentation": "docs/components/foundation.md#showcase-card"
+    },
+    {
+      "id": "display-controls",
+      "status": "experimental",
+      "css": ["pwf-prefs", "pwf-prefs__button", "pwf-prefs__scale", "pwf-segmented"],
+      "javascript": "initPreferenceControls",
+      "semantics": "Group pressed buttons with role=group and give icon-only controls accessible names.",
+      "documentation": "docs/components/foundation.md#display-controls",
+      "enhancement": "data-pwf-pref controls share an injected preference controller; hidden containers are revealed only with JavaScript."
+    },
+    {
+      "id": "application-shell",
+      "status": "experimental",
+      "css": ["pwf-app", "pwf-app__header", "pwf-app__brand--wordmark", "pwf-app__brand-logo", "pwf-app__brand-name", "pwf-app__tabs", "pwf-app__tab", "pwf-app__tab-group", "pwf-app__tab-caret", "pwf-app__tab-menu", "pwf-app__mobile-pages", "pwf-app__actions", "pwf-app__subbar", "pwf-breadcrumb", "pwf-context-nav", "pwf-app__main", "pwf-app__footer"],
+      "javascript": "initShell",
+      "semantics": "Header, secondary bar, main, and footer are siblings; every destination is a link and the current page uses aria-current.",
+      "documentation": "docs/components/shell.md#application-shell",
+      "enhancement": "initShell starts dialogs, tabs, scroll rails, header menus, and display controls; integrations/php/shell.php renders the markup and scripts/check-shell.mjs verifies it."
     }
   ]
 }

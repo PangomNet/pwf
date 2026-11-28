@@ -1,7 +1,8 @@
-import { PWF_VERSION, applyPreferences, createThemeManager, getThemeModeState, initLaunchers, initPwf, openDialog } from '../../dist/pwf.js';
+import { PWF_VERSION, createPreferenceController, createThemeManager, getThemeModeState, initLaunchers, initPreferenceControls, initPwf, initShellMenus, openDialog } from '../../dist/pwf.js';
 import { SHOWCASE_THEMES } from './themes.js';
 
 initPwf();
+initShellMenus();
 
 let launcherStorage = null;
 try { launcherStorage = window.localStorage; } catch { /* The launcher also works in memory. */ }
@@ -17,13 +18,19 @@ const themeManager = createThemeManager({ root, document, baseUrl: import.meta.u
 SHOWCASE_THEMES.forEach((theme) => themeManager.register(theme));
 const linkedThemeId = new URLSearchParams(window.location.search).get('theme');
 if (linkedThemeId && themeManager.get(linkedThemeId)) themeManager.apply(linkedThemeId);
-const preferences = {
+// The showcase injects no storage, so preferences last until the page is left.
+const preferenceController = createPreferenceController({ root });
+const initialPreferences = preferenceController.set({
   colorScheme: root.dataset.pwfColorScheme || 'auto',
   contrast: root.dataset.pwfContrast || 'auto',
   motion: root.dataset.pwfMotion || 'auto',
   scale: Number.parseFloat(getComputedStyle(root).getPropertyValue('--pwf-ui-scale')) || 1
-};
-let requestedColorScheme = preferences.colorScheme;
+});
+let requestedColorScheme = initialPreferences.colorScheme;
+const preferenceControls = initPreferenceControls(document, { controller: preferenceController });
+document.addEventListener('pwf:preference-change', (event) => {
+  if (event.detail.key === 'colorScheme') requestedColorScheme = event.detail.preferences.colorScheme;
+});
 
 function syncControls(selector, value, source) {
   document.querySelectorAll(selector).forEach((control) => {
@@ -37,7 +44,7 @@ document.querySelectorAll('[data-shell-theme]').forEach((control) => {
   SHOWCASE_THEMES.forEach((theme) => {
     if (!groups.has(theme.category)) {
       const group = document.createElement('optgroup');
-      group.label = theme.category === 'core' ? 'PWF Core' : theme.category === 'seasonal' ? 'Saisonal' : theme.category === 'media' ? 'Media' : theme.category === 'artwork' ? 'Artwork' : theme.category === 'legacy' ? 'PanPlay Archiv' : 'Marke';
+      group.label = theme.category === 'core' ? 'PWF Core' : theme.category === 'seasonal' ? 'Saisonal' : theme.category === 'media' ? 'Media' : theme.category === 'artwork' ? 'Artwork' : theme.category === 'player' ? 'Player-Designs' : theme.category === 'expressive' ? 'Ausgefallen' : 'Marke';
       groups.set(theme.category, group);
       control.append(group);
     }
@@ -56,15 +63,16 @@ document.querySelectorAll('[data-shell-theme]').forEach((control) => {
 
 function applyThemeMode(theme) {
   const state = getThemeModeState(theme, requestedColorScheme);
-  preferences.colorScheme = state.resolved;
-  applyPreferences(preferences, root);
+  preferenceController.set({ colorScheme: state.resolved });
+  preferenceControls.sync();
   root.dataset.pwfThemeMode = state.locked ? 'fixed' : 'adaptive';
-  document.querySelectorAll('[data-shell-color-scheme]').forEach((control) => {
-    control.value = state.resolved;
+  document.querySelectorAll('[data-pwf-pref="colorScheme"]').forEach((control) => {
     control.disabled = state.locked;
     control.setAttribute('aria-description', state.locked
       ? `Dieses Theme besitzt nur die feste ${state.resolved === 'dark' ? 'dunkle' : 'helle'} Originaldarstellung.`
       : 'Das Theme unterstützt helle, dunkle und automatische Darstellung.');
+    // Footer buttons explain the lock through aria-description alone.
+    if (control.tagName !== 'SELECT') return;
     let hint = control.parentElement?.querySelector('[data-shell-theme-mode-status]');
     if (!hint && control.parentElement) {
       hint = document.createElement('small');
@@ -78,48 +86,7 @@ function applyThemeMode(theme) {
   });
 }
 
-document.querySelectorAll('[data-shell-color-scheme]').forEach((control) => {
-  control.value = preferences.colorScheme;
-  control.addEventListener('change', (event) => {
-    requestedColorScheme = event.target.value;
-    preferences.colorScheme = getThemeModeState(themeManager.get(root.dataset.pwfTheme), requestedColorScheme).resolved;
-    applyPreferences(preferences, root);
-    syncControls('[data-shell-color-scheme]', preferences.colorScheme, event.target);
-  });
-});
-
 applyThemeMode(themeManager.get(root.dataset.pwfTheme || 'standard'));
-
-document.querySelectorAll('[data-shell-scale]').forEach((control) => {
-  control.value = String(preferences.scale);
-  control.addEventListener('input', (event) => {
-    preferences.scale = Number.parseFloat(event.target.value);
-    applyPreferences(preferences, root);
-    syncControls('[data-shell-scale]', event.target.value, event.target);
-  });
-});
-
-document.querySelectorAll('[data-shell-contrast]').forEach((control) => {
-  control.checked = preferences.contrast === 'more';
-  control.addEventListener('change', (event) => {
-    preferences.contrast = event.target.checked ? 'more' : 'standard';
-    applyPreferences(preferences, root);
-    document.querySelectorAll('[data-shell-contrast]').forEach((item) => {
-      if (item !== event.target) item.checked = event.target.checked;
-    });
-  });
-});
-
-document.querySelectorAll('[data-shell-motion]').forEach((control) => {
-  control.checked = preferences.motion === 'reduce';
-  control.addEventListener('change', (event) => {
-    preferences.motion = event.target.checked ? 'reduce' : 'full';
-    applyPreferences(preferences, root);
-    document.querySelectorAll('[data-shell-motion]').forEach((item) => {
-      if (item !== event.target) item.checked = event.target.checked;
-    });
-  });
-});
 
 document.querySelectorAll('[data-shell-layout]').forEach((control) => {
   control.value = app?.dataset.pwfLayoutMode || 'normal';
@@ -164,17 +131,4 @@ document.addEventListener('keydown', (event) => {
     openDialog(searchDialog, trigger);
     searchInput?.focus();
   }
-
-  if (event.key === 'Escape') {
-    document.querySelectorAll('.pwf-app__mobile-pages[open]').forEach((details) => {
-      details.open = false;
-      details.querySelector('summary')?.focus();
-    });
-  }
-});
-
-document.addEventListener('click', (event) => {
-  document.querySelectorAll('.pwf-app__mobile-pages[open]').forEach((details) => {
-    if (!details.contains(event.target)) details.open = false;
-  });
 });

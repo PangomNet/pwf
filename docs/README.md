@@ -33,10 +33,12 @@ site doubles as a reference implementation and a continuous integration target.
 - [PWF Standard design language](design-standard.md) records the exact shell
   geometry, surface hierarchy, route accents, typography boundary, and responsive behavior.
 - [Theme authoring](themes.md) explains removable themes and fixed/adaptive mode contracts.
-- [PanPlay theme parity](panplay-theme-parity.md) records source mappings,
+- [Player themes](player-themes.md) records source mappings,
   distinctive markers, and the component-by-component visual review matrix.
 - [Add-ons and Media](addons.md) documents capability-gated removable packages
   and the first audio/video player foundation.
+- [Migrating to 0.1.0-alpha.7](migration-0.1.0-alpha.7.md) lists what changes for
+  applications that carry a copy of 0.1.0-alpha.6.
 - [Versioning](versioning.md) explains independent framework, application,
   theme, extension, and schema versions.
 - [Architecture](../ARCHITECTURE.md) explains package boundaries and stable

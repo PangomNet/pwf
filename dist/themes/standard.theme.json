@@ -9,7 +9,7 @@
   "removable": true,
   "provenance": "Geometry and surface language extracted from the ONA Monitor without ONA branding or content.",
   "assets": [],
-  "version": "0.1.0-alpha.6",
+  "version": "0.1.0-alpha.7",
   "pwfVersion": ">=0.1.0-alpha.6 <0.2.0",
   "license": "MIT",
   "styles": ["standard.css"],

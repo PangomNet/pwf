@@ -6,6 +6,7 @@
 @import "./components/panel.css";
 @import "./components/button.css";
 @import "./components/forms.css";
+@import "./components/preference-controls.css";
 @import "./components/dialog.css";
 @import "./components/tabs.css";
 @import "./components/table.css";
@@ -14,6 +15,7 @@
 @import "./components/scroll-rail.css";
 @import "./components/status.css";
 @import "./components/card.css";
+@import "./components/showcase.css";
 @import "./components/disclosure.css";
 @import "./components/navigation.css";
 @import "./components/patterns.css";

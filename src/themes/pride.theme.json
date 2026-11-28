@@ -1,6 +1,26 @@
 {
-  "$schema": "../../schemas/theme.schema.json", "schemaVersion": 1, "id": "pride", "name": "Pride",
-  "description": "A complete spectrum theme pack, independent from seasonal activation rules.", "category": "seasonal", "tags": ["pride", "spectrum", "seasonal"], "removable": true,
-  "provenance": "First-party implementation of the placeholder design slot found in the Monitor configuration; no Monitor assets copied.", "assets": [],
-  "version": "0.1.0-alpha.6", "pwfVersion": ">=0.1.0-alpha.6 <0.2.0", "license": "MIT", "styles": ["pride.css"], "modes": ["light", "dark"]
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "pride",
+  "name": "Pride",
+  "description": "Full spectrum bars, a progress chevron and rainbow edges. For Pride season, not for everyday use.",
+  "category": "seasonal",
+  "tags": [
+    "pride",
+    "spectrum",
+    "seasonal"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF design drawn with CSS gradients; no Monitor assets copied.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "pride.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
 }

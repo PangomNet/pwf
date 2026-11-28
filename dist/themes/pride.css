@@ -1,4 +1,63 @@
-[data-pwf-theme="pride"] { --pwf-color-accent:#a21caf; --pwf-color-accent-hover:#86198f; --pwf-color-on-accent:#fff; --pwf-color-canvas:#fff7fb; --pwf-color-canvas-accent:rgba(255,255,255,0.68); --pwf-color-surface:rgba(255,255,255,0.78); --pwf-color-border:rgba(162,28,175,0.22); --pwf-radius-lg:1.75rem; --pwf-shell-header:rgba(255,255,255,0.76); --pwf-shell-stage:#fffafd; --pwf-shell-footer:#fff4fa; --pwf-shell-divider:#fce7f3; }
-html[data-pwf-theme="pride"] body { background-image: linear-gradient(120deg, rgba(239,68,68,.12), rgba(245,158,11,.12), rgba(34,197,94,.12), rgba(59,130,246,.12), rgba(168,85,247,.12)); }
-[data-pwf-theme="pride"][data-pwf-color-scheme="dark"] { --pwf-color-accent:#f0abfc; --pwf-color-accent-hover:#f5d0fe; --pwf-color-on-accent:#4a044e; --pwf-color-canvas:#160b18; --pwf-color-canvas-accent:rgba(59,130,246,0.18); --pwf-color-surface:rgba(29,13,32,0.78); --pwf-color-surface-solid:#190c1c; --pwf-color-surface-muted:#29142d; --pwf-color-text:#fff7ff; --pwf-color-text-muted:#d7aedb; --pwf-color-border:rgba(240,171,252,0.2); --pwf-shell-header:rgba(22,9,25,0.78); --pwf-shell-stage:#0e0710; --pwf-shell-footer:#1a0c1d; --pwf-shell-divider:#251128; }
-@media (prefers-color-scheme: dark) { [data-pwf-theme="pride"]:is(:not([data-pwf-color-scheme]), [data-pwf-color-scheme="auto"]) { --pwf-color-accent:#f0abfc; --pwf-color-accent-hover:#f5d0fe; --pwf-color-on-accent:#4a044e; --pwf-color-canvas:#160b18; --pwf-color-canvas-accent:rgba(59,130,246,0.18); --pwf-color-surface:rgba(29,13,32,0.78); --pwf-color-surface-solid:#190c1c; --pwf-color-surface-muted:#29142d; --pwf-color-text:#fff7ff; --pwf-color-text-muted:#d7aedb; --pwf-color-border:rgba(240,171,252,0.2); --pwf-shell-header:rgba(22,9,25,0.78); --pwf-shell-stage:#0e0710; --pwf-shell-footer:#1a0c1d; --pwf-shell-divider:#251128; } }
+/*
+ * Pride: full spectrum bars, a progress chevron and rainbow edges. Seasonal.
+ * Light and dark variants follow data-pwf-color-scheme through light-dark().
+ */
+[data-pwf-theme="pride"] {
+  --pwf-color-accent: light-dark(#7a0a8c, #f5b8ff);
+  --pwf-color-accent-hover: light-dark(#5f066e, #fbd6ff);
+  --pwf-color-on-accent: light-dark(#ffffff, #2d0333);
+  --pwf-color-canvas: light-dark(#fff8fc, #150a18);
+  --pwf-color-canvas-accent: light-dark(rgba(255,255,255,.68), rgba(59,130,246,.18));
+  --pwf-color-surface: light-dark(rgba(255,255,255,.94), rgba(32,15,36,.94));
+  --pwf-color-surface-solid: light-dark(#ffffff, #1d0e21);
+  --pwf-color-surface-muted: light-dark(#fdeaf7, #2e1634);
+  --pwf-color-text: light-dark(#1f0a24, #fff7ff);
+  --pwf-color-text-muted: light-dark(#52325a, #e0bee4);
+  --pwf-color-border: light-dark(rgba(122,10,140,.28), rgba(245,184,255,.3));
+  --pwf-color-focus: light-dark(#004dff, #ffed00);
+  --pwf-color-danger: light-dark(#b3231b, #ff8f8f);
+  --pwf-color-on-danger: light-dark(#ffffff, #2b0505);
+  --pwf-color-warning: light-dark(#8a5300, #ffd43b);
+  --pwf-color-on-warning: light-dark(#ffffff, #171717);
+  --pwf-color-success: light-dark(#1a6b40, #63e6be);
+  --pwf-color-on-success: light-dark(#ffffff, #06291d);
+  --pwf-color-info: light-dark(#0a5d87, #8ed0f7);
+  --pwf-color-backdrop: light-dark(rgba(20,26,34,.5), rgba(0,0,0,.72));
+  --pwf-shell-header: light-dark(rgba(255,255,255,.94), rgba(22,9,25,.94));
+  --pwf-shell-stage: light-dark(rgba(255,250,253,.94), rgba(14,7,16,.92));
+  --pwf-shell-footer: light-dark(#fff4fa, #1a0c1d);
+  --pwf-shell-divider: #000000;
+  --pwf-radius-lg: 1.75rem;
+  --pwf-radius-md: 1rem;
+}
+html[data-pwf-theme="pride"] body { background: linear-gradient(135deg, light-dark(rgba(255,255,255,.55), rgba(10,4,14,.72)), light-dark(rgba(255,255,255,.55), rgba(10,4,14,.72))), linear-gradient(135deg, #e40303 0 14%, #ff8c00 14% 28%, #ffed00 28% 42%, #008026 42% 57%, #004dff 57% 71%, #750787 71% 85%, #f7a8b8 85% 100%); background-attachment: fixed; }
+[data-pwf-theme="pride"] .pwf-app { background: transparent; }
+[data-pwf-theme="pride"] .pwf-app__header { border-bottom: .45rem solid transparent; border-image: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) 1; }
+[data-pwf-theme="pride"] .pwf-app__tab:is([aria-current="page"], [data-pwf-current="true"]) { border-top: .3rem solid transparent; border-image: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) 1; border-image-width: .3rem 0 0 0; }
+[data-pwf-theme="pride"] .pwf-app__framework-divider { background: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%); border: 0; }
+[data-pwf-theme="pride"] .pwf-app__framework-divider span { opacity: 1; border-radius: 999px; padding: .1rem .8rem; background: #000; color: #fff; }
+[data-pwf-theme="pride"] .pwf-app__footer { border-top: .45rem solid transparent; border-image: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) 1; }
+[data-pwf-theme="pride"] :is(.pwf-page-hero, .pwf-hero) { border: 0; padding-inline-start: 8.4rem; background: linear-gradient(to bottom right, #ffffff 0 50%, transparent 50%) 0 0 / 2.4rem 50% no-repeat, linear-gradient(to top right, #ffffff 0 50%, transparent 50%) 0 100% / 2.4rem 50% no-repeat, linear-gradient(to bottom right, #f7a8b8 0 50%, transparent 50%) 0 0 / 3.6rem 50% no-repeat, linear-gradient(to top right, #f7a8b8 0 50%, transparent 50%) 0 100% / 3.6rem 50% no-repeat, linear-gradient(to bottom right, #55cdfc 0 50%, transparent 50%) 0 0 / 4.8rem 50% no-repeat, linear-gradient(to top right, #55cdfc 0 50%, transparent 50%) 0 100% / 4.8rem 50% no-repeat, linear-gradient(to bottom right, #613915 0 50%, transparent 50%) 0 0 / 6rem 50% no-repeat, linear-gradient(to top right, #613915 0 50%, transparent 50%) 0 100% / 6rem 50% no-repeat, linear-gradient(to bottom right, #000000 0 50%, transparent 50%) 0 0 / 7.2rem 50% no-repeat, linear-gradient(to top right, #000000 0 50%, transparent 50%) 0 100% / 7.2rem 50% no-repeat, linear-gradient(180deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%); }
+[data-pwf-theme="pride"] :is(.pwf-page-hero, .pwf-hero) > :first-child { border-radius: 1rem; padding: 1rem 1.25rem; background: light-dark(rgba(255,255,255,.95), rgba(20,8,24,.93)); }
+@media (max-width: 40rem) { [data-pwf-theme="pride"] :is(.pwf-page-hero, .pwf-hero) { padding-inline-start: 1.25rem; padding-block-start: 1.25rem; background: linear-gradient(180deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%); } }
+[data-pwf-theme="pride"] :is(.pwf-card, .pwf-panel, .pwf-info-card, .pwf-settings-section) { border: .2rem solid transparent; background: linear-gradient(var(--pwf-color-surface-solid), var(--pwf-color-surface-solid)) padding-box, linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) border-box; }
+[data-pwf-theme="pride"] .pwf-card__header { border-bottom: .3rem solid transparent; border-image: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) 1; }
+[data-pwf-theme="pride"] .pwf-nav-card { border: .2rem solid var(--pwf-card-accent, var(--pwf-color-accent)); background: var(--pwf-color-surface-solid); }
+[data-pwf-theme="pride"] .pwf-nav-grid > :nth-child(6n + 1) { --pwf-card-accent: #e40303; }
+[data-pwf-theme="pride"] .pwf-nav-grid > :nth-child(6n + 2) { --pwf-card-accent: #ff8c00; }
+[data-pwf-theme="pride"] .pwf-nav-grid > :nth-child(6n + 3) { --pwf-card-accent: #008026; }
+[data-pwf-theme="pride"] .pwf-nav-grid > :nth-child(6n + 4) { --pwf-card-accent: #004dff; }
+[data-pwf-theme="pride"] .pwf-nav-grid > :nth-child(6n + 5) { --pwf-card-accent: #9b19b0; }
+[data-pwf-theme="pride"] .pwf-nav-grid > :nth-child(6n + 6) { --pwf-card-accent: #d63384; }
+[data-pwf-theme="pride"] .pwf-button { border-radius: 999px; }
+[data-pwf-theme="pride"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)) { border: .2rem solid transparent; background: linear-gradient(#7a0a8c, #7a0a8c) padding-box, linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) border-box; color: #fff; }
+[data-pwf-theme="pride"] .pwf-progress__bar:not([data-pwf-tone]) { background: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%); }
+[data-pwf-theme="pride"] .pwf-range { accent-color: var(--pwf-color-accent); }
+[data-pwf-theme="pride"] .pwf-loader { border-color: #e40303 #ffed00 #008026 #004dff; }
+[data-pwf-theme="pride"] .pwf-table th { border-bottom: .25rem solid transparent; border-image: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) 1; }
+[data-pwf-theme="pride"] :is(.pwf-dialog, .pwf-overlay, .pwf-sheet) { border: .25rem solid transparent; background: linear-gradient(var(--pwf-color-surface-solid), var(--pwf-color-surface-solid)) padding-box, linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) border-box; }
+[data-pwf-theme="pride"] .pwf-player { border-bottom: .4rem solid transparent; border-image: linear-gradient(90deg, #e40303 0 16.66%, #ff8c00 16.66% 33.33%, #ffed00 33.33% 50%, #008026 50% 66.66%, #004dff 66.66% 83.33%, #750787 83.33% 100%) 1; }
+[data-pwf-theme="pride"] .pwf-brandmark { border: 0; }
+[data-pwf-theme="pride"] .pwf-brandmark > span:nth-child(1) { background: #e40303; color: #fff; }
+[data-pwf-theme="pride"] .pwf-brandmark > span:nth-child(2) { background: #008026; color: #fff; }
+[data-pwf-theme="pride"] .pwf-brandmark > span:nth-child(3) { background: #004dff; color: #fff; }

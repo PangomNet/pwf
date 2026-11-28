@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "black-edition",
+  "name": "Black Edition",
+  "description": "A gloriously overdone modded-desktop look with carbon, red gloss, neon edges and terminal type.",
+  "category": "expressive",
+  "tags": [
+    "expressive",
+    "dark-style",
+    "red"
+  ],
+  "removable": true,
+  "provenance": "First-party PWF design; no external assets.",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "black-edition.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

@@ -58,9 +58,9 @@
 .pwf-markdown__fallback { border: 1px dashed var(--pwf-color-border); border-radius: 1rem; padding: 1rem; color: var(--pwf-color-text-muted); }
 
 @media (max-width: 56rem) {
-  .pwf-document-layout { grid-template-columns: 1fr; }
+  .pwf-document-layout { grid-template-columns: minmax(0, 1fr); }
   .pwf-document-nav-wrap { position: static; }
-  .pwf-document-nav { width: max-content; min-width: 100%; grid-auto-flow: column; grid-auto-columns: max-content; }
+  .pwf-document-nav { width: 100%; overflow-x: auto; grid-auto-flow: column; grid-auto-columns: max-content; }
 }
 
 @media (max-width: 40rem) {

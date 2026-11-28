@@ -1,4 +1,65 @@
-[data-pwf-theme="winter"] { --pwf-color-accent:#b4232f; --pwf-color-accent-hover:#8f1822; --pwf-color-on-accent:#fff; --pwf-color-canvas:#fffaf7; --pwf-color-canvas-accent:rgba(22,136,58,0.12); --pwf-color-surface:rgba(255,255,255,0.82); --pwf-color-surface-muted:#fff1ed; --pwf-color-border:rgba(180,35,47,0.2); --pwf-shell-header:rgba(255,255,255,0.82); --pwf-shell-stage:#fffcfa; --pwf-shell-footer:#fff5f0; --pwf-shell-divider:#fee7dc; }
-html[data-pwf-theme="winter"] body { background-image: radial-gradient(circle at 12% 10%, rgba(239,68,68,.14), transparent 32%), radial-gradient(circle at 90% 90%, rgba(34,197,94,.13), transparent 36%); }
-[data-pwf-theme="winter"][data-pwf-color-scheme="dark"] { --pwf-color-accent:#fb7185; --pwf-color-accent-hover:#fda4af; --pwf-color-on-accent:#4c0519; --pwf-color-canvas:#140708; --pwf-color-canvas-accent:rgba(34,197,94,0.12); --pwf-color-surface:rgba(31,8,10,0.78); --pwf-color-surface-solid:#1a090b; --pwf-color-surface-muted:#2c1013; --pwf-color-text:#fff8f7; --pwf-color-text-muted:#d8b1b2; --pwf-color-border:rgba(251,113,133,0.2); --pwf-shell-header:rgba(24,7,9,0.8); --pwf-shell-stage:#0e0405; --pwf-shell-footer:#1b080a; --pwf-shell-divider:#260b0e; }
-@media (prefers-color-scheme: dark) { [data-pwf-theme="winter"]:is(:not([data-pwf-color-scheme]), [data-pwf-color-scheme="auto"]) { --pwf-color-accent:#fb7185; --pwf-color-accent-hover:#fda4af; --pwf-color-on-accent:#4c0519; --pwf-color-canvas:#140708; --pwf-color-canvas-accent:rgba(34,197,94,0.12); --pwf-color-surface:rgba(31,8,10,0.78); --pwf-color-surface-solid:#1a090b; --pwf-color-surface-muted:#2c1013; --pwf-color-text:#fff8f7; --pwf-color-text-muted:#d8b1b2; --pwf-color-border:rgba(251,113,133,0.2); --pwf-shell-header:rgba(24,7,9,0.8); --pwf-shell-stage:#0e0405; --pwf-shell-footer:#1b080a; --pwf-shell-divider:#260b0e; } }
+/*
+ * Winter: falling snow, snow caps, fir green and berry red with a string of lights. Seasonal.
+ * Light and dark variants follow data-pwf-color-scheme through light-dark().
+ */
+[data-pwf-theme="winter"] {
+  --pwf-color-accent: light-dark(#a3121f, #ff8f98);
+  --pwf-color-accent-hover: light-dark(#7f0c17, #ffb4bb);
+  --pwf-color-on-accent: light-dark(#ffffff, #33040a);
+  --pwf-color-canvas: light-dark(#8fbfe3, #071427);
+  --pwf-color-canvas-accent: light-dark(rgba(255,255,255,.55), rgba(120,170,255,.16));
+  --pwf-color-surface: light-dark(rgba(255,255,255,.96), rgba(16,32,52,.95));
+  --pwf-color-surface-solid: light-dark(#ffffff, #10233b);
+  --pwf-color-surface-muted: light-dark(#e6f1fa, #1a3452);
+  --pwf-color-text: light-dark(#10233b, #f3f9ff);
+  --pwf-color-text-muted: light-dark(#3a5068, #bdd2e8);
+  --pwf-color-border: light-dark(rgba(40,96,140,.3), rgba(180,215,245,.3));
+  --pwf-color-focus: light-dark(#146b43, #ffd43b);
+  --pwf-color-danger: light-dark(#b3231b, #ff8f8f);
+  --pwf-color-on-danger: light-dark(#ffffff, #2b0505);
+  --pwf-color-warning: light-dark(#8a5300, #ffd43b);
+  --pwf-color-on-warning: light-dark(#ffffff, #171717);
+  --pwf-color-success: light-dark(#1a6b40, #63e6be);
+  --pwf-color-on-success: light-dark(#ffffff, #06291d);
+  --pwf-color-info: light-dark(#0a5d87, #8ed0f7);
+  --pwf-color-backdrop: light-dark(rgba(20,26,34,.5), rgba(0,0,0,.72));
+  --pwf-shell-header: light-dark(#14532d, #0b2e1b);
+  --pwf-shell-stage: light-dark(rgba(205,229,246,.62), rgba(8,22,40,.55));
+  --pwf-shell-footer: light-dark(#14532d, #0b2e1b);
+  --pwf-shell-divider: light-dark(#ffffff, #dcebf8);
+  --pwf-font-display: Georgia, "Times New Roman", serif;
+  --pwf-radius-lg: 1.5rem;
+}
+html[data-pwf-theme="winter"] body { background: radial-gradient(circle at 11% 13%, rgba(255,255,255,.95) 0 1.9px, transparent 2.9px) 0 0 / 7rem 7rem, radial-gradient(circle at 53% 71%, rgba(255,255,255,.95) 0 1.3px, transparent 2.3px) 0 0 / 9rem 9rem, radial-gradient(circle at 29% 47%, rgba(255,255,255,.95) 0 2.6px, transparent 3.6px) 0 0 / 13rem 13rem, radial-gradient(circle at 83% 19%, rgba(255,255,255,.95) 0 1px, transparent 2px) 0 0 / 5.5rem 5.5rem, linear-gradient(180deg, light-dark(#6ea9d8, #040b18), light-dark(#bddcf2, #0d2342) 65%, light-dark(#eaf5fd, #1c3a60)); background-attachment: fixed; }
+@media (prefers-reduced-motion: no-preference) { html@:not([data-pwf-motion="reduce"]) :is(body, .pwf-app__stage) { animation: pwf-winter-snow 40s linear infinite; } }
+@keyframes pwf-winter-snow { from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0; } to { background-position: 7rem 35rem, -9rem 45rem, 13rem 65rem, -5.5rem 22rem, 0 0; } }
+[data-pwf-theme="winter"] .pwf-app { background: transparent; }
+[data-pwf-theme="winter"] .pwf-app__stage { background: radial-gradient(circle at 11% 13%, rgba(255,255,255,.95) 0 1.9px, transparent 2.9px) 0 0 / 7rem 7rem, radial-gradient(circle at 53% 71%, rgba(255,255,255,.95) 0 1.3px, transparent 2.3px) 0 0 / 9rem 9rem, radial-gradient(circle at 29% 47%, rgba(255,255,255,.95) 0 2.6px, transparent 3.6px) 0 0 / 13rem 13rem, radial-gradient(circle at 83% 19%, rgba(255,255,255,.95) 0 1px, transparent 2px) 0 0 / 5.5rem 5.5rem, var(--pwf-shell-stage); }
+[data-pwf-theme="winter"] .pwf-app__header { color-scheme: dark; border-bottom: .2rem solid #b3141f; background: radial-gradient(circle at 12% 55%, #ff4d4d 0 .22rem, transparent .5rem), radial-gradient(circle at 37% 75%, #ffd43b 0 .22rem, transparent .5rem), radial-gradient(circle at 62% 55%, #38d968 0 .22rem, transparent .5rem), radial-gradient(circle at 87% 75%, #4dabff 0 .22rem, transparent .5rem), light-dark(#14532d, #0b2e1b); color: #fff; }
+[data-pwf-theme="winter"] .pwf-app__subbar { background: radial-gradient(circle at 50% 0, light-dark(#ffffff, #e4f1fc) 0 .62rem, transparent .66rem) 0 0 / 1.25rem .75rem repeat-x, var(--pwf-color-surface-solid); padding-block-start: .45rem; }
+[data-pwf-theme="winter"] .pwf-app__tab { color: #e2f4e8; }
+[data-pwf-theme="winter"] .pwf-app__tab:is([aria-current="page"], [data-pwf-current="true"]) { border-top-color: #fff; border-inline-color: rgba(255,255,255,.35); border-bottom-color: #b3141f; background: #b3141f; color: #fff; }
+[data-pwf-theme="winter"] .pwf-app__mobile-pages summary { background: #b3141f; color: #fff; }
+[data-pwf-theme="winter"] .pwf-app__mobile-menu a { color: var(--pwf-color-text); }
+[data-pwf-theme="winter"] .pwf-app__action { color: #fff; }
+[data-pwf-theme="winter"] .pwf-app__footer { color-scheme: dark; border-top: .55rem solid light-dark(#ffffff, #e4f1fc); background: radial-gradient(circle at 12% 55%, #ff4d4d 0 .22rem, transparent .5rem), radial-gradient(circle at 37% 75%, #ffd43b 0 .22rem, transparent .5rem), radial-gradient(circle at 62% 55%, #38d968 0 .22rem, transparent .5rem), radial-gradient(circle at 87% 75%, #4dabff 0 .22rem, transparent .5rem), light-dark(#14532d, #0b2e1b); }
+[data-pwf-theme="winter"] .pwf-app__framework-divider { background: light-dark(#ffffff, #e4f1fc); color: #10233b; }
+[data-pwf-theme="winter"] .pwf-app__framework-divider span { opacity: 1; color: #10233b; }
+[data-pwf-theme="winter"] :is(h1, h2) { font-family: var(--pwf-font-display); }
+[data-pwf-theme="winter"] :is(.pwf-page-hero, .pwf-hero) { border: 0; padding-block-start: 2.25rem; background: radial-gradient(circle at 50% 0, light-dark(#ffffff, #e4f1fc) 0 .62rem, transparent .66rem) 0 0 / 1.25rem .75rem repeat-x, radial-gradient(circle at 92% 30%, rgba(255,212,59,.35), transparent 7rem), linear-gradient(135deg, #9d111d, #6d0a13); color: #fff; }
+[data-pwf-theme="winter"] :is(.pwf-page-hero, .pwf-hero) :is(h1, h2, h3, p, .pwf-eyebrow) { color: #fff; }
+[data-pwf-theme="winter"] :is(.pwf-card, .pwf-panel, .pwf-nav-card, .pwf-info-card, .pwf-settings-section) { padding-block-start: 1.4rem; background: radial-gradient(circle at 50% 0, light-dark(#cfe7fa, #e4f1fc) 0 .62rem, transparent .66rem) 0 0 / 1.25rem .75rem repeat-x, var(--pwf-color-surface-solid); box-shadow: 0 .9rem 2rem light-dark(rgba(20,70,120,.18), rgba(0,0,0,.45)); }
+[data-pwf-theme="winter"] .pwf-card { padding-block-start: .6rem; }
+[data-pwf-theme="winter"] .pwf-card__header { border-bottom: .2rem dashed #b3141f; background: transparent; }
+[data-pwf-theme="winter"] .pwf-button { border-radius: 999px; }
+[data-pwf-theme="winter"] :is(.pwf-button:not(.pwf-button--secondary, .pwf-button--quiet, .pwf-button--success, .pwf-button--warning, .pwf-button--danger, .pwf-button--glass, .pwf-button--glass-accent)) { border: 2px solid #ffd9a0; background: linear-gradient(#b3141f, #85101a); color: #fff; box-shadow: 0 .35rem .9rem rgba(133,16,26,.35); }
+[data-pwf-theme="winter"] .pwf-button--secondary { border: 2px solid light-dark(#14532d, #7fd6a2); }
+[data-pwf-theme="winter"] .pwf-badge:not(.pwf-badge--success, .pwf-badge--warning, .pwf-badge--danger) { border-color: #0b3a1f; background: #14532d; color: #fff; }
+[data-pwf-theme="winter"] .pwf-table th { background: #14532d; color: #fff; }
+[data-pwf-theme="winter"] .pwf-progress__bar:not([data-pwf-tone]) { background: repeating-linear-gradient(45deg, #b3141f 0 .55rem, #fff .55rem 1.1rem); }
+[data-pwf-theme="winter"] :is(.pwf-dialog, .pwf-overlay, .pwf-sheet) { border: .2rem solid light-dark(#ffffff, #e4f1fc); background: var(--pwf-color-surface-solid); box-shadow: 0 0 0 .2rem #b3141f, var(--pwf-shadow-md); }
+[data-pwf-theme="winter"] .pwf-player { border-bottom: .4rem solid #b3141f; }
+[data-pwf-theme="winter"] .pwf-brandmark { border: .15rem solid #fff; }
+[data-pwf-theme="winter"] .pwf-brandmark > span:nth-child(1) { background: #b3141f; color: #fff; }
+[data-pwf-theme="winter"] .pwf-brandmark > span:nth-child(2) { background: #ffffff; color: #10233b; }
+[data-pwf-theme="winter"] .pwf-brandmark > span:nth-child(3) { background: #14532d; color: #fff; }

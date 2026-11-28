@@ -26,10 +26,17 @@ The repository is in active alpha development. The current slices provide:
   pagination, input groups, switches, and functional persistent launcher pins.
 - reusable navbars, nav variants, Heroes, stats, toolbars, avatars, media
   objects, steps, timelines, galleries, skeletons, empty states, and side sheets;
-- nineteen independently removable theme packs—including all eleven fixed
-  designs found in the local PanPlay/oOPlay candidate—plus an on-demand manager;
+- twenty-one independently removable theme packs—including all eleven fixed
+  designs of the PanPlay/oOPlay player, each in light and dark—plus an on-demand manager;
 - a capability-gated add-on registry and the first separate Media Player package
-  with native audio/video fallback, timeline, queue, and optional Media Session.
+  with native audio/video fallback, timeline, queue, and optional Media Session;
+- a PHP shell renderer with contextual tab and tab groups, a canonical HTML
+  template, and a structural frame check;
+- framed dialogs with title bar and optional full screen, footer display
+  controls, glass buttons, and showcase cards.
+
+Applications updating from alpha.6 should read the
+[migration guide](docs/migration-0.1.0-alpha.7.md).
 
 ## Quick start
 
@@ -45,6 +52,24 @@ live components, the complete settings route, and allowlisted Markdown sources
 inside the same design. `examples/foundation/index.html` remains the deliberately
 small shell-independent integration example. Both use ordinary links and
 semantic HTML; JavaScript only enhances explicitly initialized modules.
+
+### Serving through a local Apache
+
+To open the working copy under an existing web root, such as XAMPP's `htdocs`,
+link the repository instead of copying it. On Windows, a directory junction needs
+no administrator rights (`mklink /D` creates a symbolic link and does):
+
+```bat
+mklink /J C:\xampp\htdocs\pwf C:\path\to\pwf
+```
+
+The showcase is then at `http://localhost/pwf/examples/shell/` and the PHP shell
+demo at `http://localhost/pwf/examples/php/demo.php`. The repository's
+`.htaccess` blocks `.git` and other repository metadata. Remove only the link
+with `rmdir C:\xampp\htdocs\pwf`; do not delete it recursively.
+
+PHP applications can render the whole page frame with the
+[PHP shell renderer](docs/components/shell.md#php-renderer).
 
 For Tailwind projects, add `tailwind.preset.cjs` to the application's presets
 and include `src/tailwind.css` in its Tailwind input. PWF itself does not vendor

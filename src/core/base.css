@@ -48,6 +48,8 @@ a {
   display: none !important;
 }
 
+.pwf-display { font-family: var(--pwf-font-display); }
+
 .pwf-visually-hidden {
   position: absolute !important;
   width: 1px !important;

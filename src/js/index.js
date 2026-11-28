@@ -1,5 +1,7 @@
 export { DEFAULT_PREFERENCES, applyPreferences, createPreferenceController, normalizePreferences } from './preferences.js';
-export { closeDialog, initDialogs, openDialog } from './dialog.js';
+export { closeDialog, hasUnsavedChanges, initDialogs, openDialog } from './dialog.js';
+export { initShell, initShellMenus } from './shell.js';
+export { initPreferenceControls } from './preference-controls.js';
 export { initTabs, selectTab } from './tabs.js';
 export { createToastRegion, showToast } from './toast.js';
 export { initMarkdownViewers, loadMarkdownViewer, renderMarkdown } from './markdown-viewer.js';

@@ -1,0 +1,87 @@
+/*
+ * Chunky 90s: system grey, navy selection, outset and inset borders; the dark variant is a charcoal scheme.
+ * Light and dark variants follow data-pwf-color-scheme through light-dark().
+ */
+[data-pwf-theme="chunky-90s"] {
+  --pwf-color-accent: light-dark(#000080, #8fa8ff);
+  --pwf-color-accent-hover: light-dark(#0000a8, #b6c6ff);
+  --pwf-color-on-accent: light-dark(#ffffff, #05072a);
+  --pwf-color-canvas: light-dark(#008080, #00302f);
+  --pwf-color-canvas-accent: light-dark(#008080, #00302f);
+  --pwf-color-surface: light-dark(#c0c0c0, #3c3c3c);
+  --pwf-color-surface-solid: light-dark(#c0c0c0, #3c3c3c);
+  --pwf-color-surface-muted: light-dark(#d4d0c8, #4a4a4a);
+  --pwf-color-text: light-dark(#000000, #f0f0f0);
+  --pwf-color-text-muted: light-dark(#2b2b2b, #d0d0d0);
+  --pwf-color-border: light-dark(#808080, #8a8a8a);
+  --pwf-color-focus: light-dark(#000080, #ffff66);
+  --pwf-color-danger: light-dark(#800000, #ff9c9c);
+  --pwf-color-on-danger: light-dark(#ffffff, #2b0000);
+  --pwf-color-warning: light-dark(#5e5e00, #e8e85a);
+  --pwf-color-on-warning: light-dark(#ffffff, #171700);
+  --pwf-color-success: light-dark(#005f00, #7ee07e);
+  --pwf-color-on-success: light-dark(#ffffff, #002200);
+  --pwf-color-info: light-dark(#000080, #a9bcff);
+  --pwf-color-backdrop: light-dark(rgba(20,26,34,.5), rgba(0,0,0,.72));
+  --pwf-shell-header: light-dark(#c0c0c0, #3c3c3c);
+  --pwf-shell-stage: light-dark(#c0c0c0, #3c3c3c);
+  --pwf-shell-footer: light-dark(#c0c0c0, #3c3c3c);
+  --pwf-shell-divider: light-dark(#808080, #222222);
+  --pwf-font-sans: "MS Sans Serif", Tahoma, Geneva, sans-serif;
+  --pwf-font-size-base: 13px;
+  --pwf-radius-sm: 0;
+  --pwf-radius-md: 0;
+  --pwf-radius-lg: 0;
+  --pwf-radius-pill: 0;
+  --pwf-shadow-sm: none;
+  --pwf-shadow-md: 4px 4px 0 rgba(0,0,0,.45);
+  --pwf-duration-fast: 0ms;
+  --pwf-duration-normal: 0ms;
+  --chunky-hi: light-dark(#ffffff, #8c8c8c);
+  --chunky-field: light-dark(#ffffff, #1e1e1e);
+  --chunky-title: light-dark(#000080, #101a6e);
+}
+[data-pwf-theme="chunky-90s"] * { text-shadow: none !important; }
+[data-pwf-theme="chunky-90s"] .pwf-app { background: var(--pwf-color-canvas); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-card, .pwf-panel, .pwf-navbar, .pwf-dialog, .pwf-overlay, .pwf-player, .pwf-app__mobile-menu, .pwf-page-hero) { border: 2px outset var(--chunky-hi); box-shadow: 2px 2px 0 #000; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-button, .pwf-input, .pwf-select, .pwf-textarea, .pwf-tabs__tab, .pwf-app__action) { border: 2px outset var(--chunky-hi); border-radius: 0; background: var(--pwf-color-surface); color: var(--pwf-color-text); box-shadow: none; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-input, .pwf-select, .pwf-textarea) { border-style: inset; background: var(--chunky-field); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-button--success) { background: var(--pwf-color-success); color: var(--pwf-color-on-success); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-button--warning) { background: var(--pwf-color-warning); color: var(--pwf-color-on-warning); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-button--danger) { background: var(--pwf-color-danger); color: var(--pwf-color-on-danger); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-button, .pwf-app__action):active { border-style: inset; transform: none; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-button:focus-visible, .pwf-input:focus-visible, .pwf-select:focus-visible) { outline: 1px dotted var(--pwf-color-text); outline-offset: -4px; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-card__header, .pwf-dialog__header, .pwf-overlay__header, .pwf-sheet__header) { min-height: 2.125rem; padding-block: .3rem; background: var(--chunky-title); color: #fff; font-weight: 700; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-dialog__header, .pwf-overlay__header, .pwf-sheet__header) :is(h2, p, .pwf-eyebrow) { color: #fff; }
+[data-pwf-theme="chunky-90s"] .pwf-app__header { border: 2px outset var(--chunky-hi); background: var(--pwf-color-surface); box-shadow: none; }
+[data-pwf-theme="chunky-90s"] .pwf-app__tab { color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-app__tab:is([aria-current="page"], [data-pwf-current="true"]) { background: var(--chunky-title); color: #fff; }
+[data-pwf-theme="chunky-90s"] .pwf-hero__visual-mark { border-radius: 0; background: #000080; box-shadow: 2px 2px 0 #000; rotate: 0deg; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-dropdown__menu, .pwf-accordion__item, .pwf-list-group__item, .pwf-table-scroll, .pwf-tabs__list) { border: 2px inset var(--chunky-hi); border-radius: 0; background: var(--chunky-field); color: var(--pwf-color-text); box-shadow: none; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-dropdown__menu a, .pwf-dropdown__menu button):hover,
+[data-pwf-theme="chunky-90s"] .pwf-dropdown__menu [aria-current="page"],
+[data-pwf-theme="chunky-90s"] .pwf-accordion__item[open] summary { background: var(--chunky-title); color: #fff; }
+[data-pwf-theme="chunky-90s"] .pwf-accordion__body { border-top: 1px solid var(--pwf-color-border); background: var(--pwf-color-surface); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-tabs__tab[aria-selected="true"] { border-style: inset; background: var(--chunky-field); }
+[data-pwf-theme="chunky-90s"] .pwf-table { background: var(--chunky-field); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-table th { border-color: #000; background: var(--chunky-title); color: #fff; }
+[data-pwf-theme="chunky-90s"] .pwf-table td { border-color: var(--pwf-color-border); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-alert, .pwf-progress, .pwf-status-badge) { border: 2px inset var(--chunky-hi); border-radius: 0; background: light-dark(#ffffe1, #34341f); color: var(--pwf-color-text); box-shadow: none; }
+[data-pwf-theme="chunky-90s"] .pwf-badge { border: 2px outset var(--chunky-hi); border-radius: 0; background: var(--pwf-color-surface); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-switch__track { border: 2px inset var(--chunky-hi); border-radius: 0; background: var(--chunky-field); }
+[data-pwf-theme="chunky-90s"] .pwf-switch__track::after { inset-block-start: .12rem; border-radius: 0; background: var(--pwf-color-accent); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-overlay__close, .pwf-close, .pwf-dialog__control) { width: 1.5625rem; height: 1.4375rem; border: 2px outset var(--chunky-hi); border-radius: 0; background: var(--pwf-color-surface); color: var(--pwf-color-text); box-shadow: none; }
+[data-pwf-theme="chunky-90s"] :is(.pwf-overlay__close, .pwf-close, .pwf-dialog__control):active { border-style: inset; }
+[data-pwf-theme="chunky-90s"] .pwf-player__stage { background: var(--pwf-color-surface); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-player__poster-mark { background: #000080; color: #fff; }
+[data-pwf-theme="chunky-90s"] .pwf-player__controls { border: 2px outset var(--chunky-hi); background: var(--pwf-color-surface); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-player__button { border: 2px outset var(--chunky-hi); border-radius: 0; background: var(--pwf-color-surface); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] :is(.pwf-player__meta, .pwf-player__queue button) { border-color: var(--pwf-color-border); background: var(--pwf-color-surface); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] *::-webkit-scrollbar { width: 16px; height: 16px; }
+[data-pwf-theme="chunky-90s"] *::-webkit-scrollbar-thumb,
+[data-pwf-theme="chunky-90s"] *::-webkit-scrollbar-button { border: 2px outset var(--chunky-hi); background: var(--pwf-color-surface); }
+[data-pwf-theme="chunky-90s"] *::-webkit-scrollbar-track { background: repeating-conic-gradient(var(--chunky-hi) 0 25%, var(--pwf-color-surface) 0 50%) 0 / 2px 2px; }
+[data-pwf-theme="chunky-90s"] .pwf-brandmark { border: 2px outset var(--chunky-hi); box-shadow: none; }
+[data-pwf-theme="chunky-90s"] .pwf-brandmark > span:nth-child(1) { background: var(--pwf-color-surface); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-brandmark > span:nth-child(2) { background: var(--chunky-field); color: var(--pwf-color-text); }
+[data-pwf-theme="chunky-90s"] .pwf-brandmark > span:nth-child(3) { background: #000080; color: #fff; }

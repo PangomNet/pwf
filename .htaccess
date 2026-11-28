@@ -1,0 +1,5 @@
+# Only relevant when the repository itself is served by Apache, for example
+# through a directory link below htdocs. Keeps repository metadata private.
+RedirectMatch 404 "/\.(git|github|claude)(/|$)"
+RedirectMatch 404 "/\.git(attributes|ignore)$"
+RedirectMatch 404 "/local(/|$)"

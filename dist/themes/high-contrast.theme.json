@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "high-contrast",
+  "name": "High Contrast",
+  "description": "Pure black or white with explicit structural borders.",
+  "category": "player",
+  "tags": [
+    "player",
+    "contrast"
+  ],
+  "removable": true,
+  "provenance": "Rebuilt in PWF from a design of the oOPlay/PanPlay player (engine/style/theme/hc-dark.php).",
+  "assets": [],
+  "version": "0.1.0-alpha.7",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT",
+  "styles": [
+    "high-contrast.css"
+  ],
+  "modes": [
+    "light",
+    "dark"
+  ]
+}

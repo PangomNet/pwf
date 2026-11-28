@@ -61,9 +61,9 @@
 .pwf-progress__bar[data-pwf-tone="warning"] { --pwf-progress-color: var(--pwf-color-warning); }
 .pwf-progress__bar[data-pwf-tone="danger"] { --pwf-progress-color: var(--pwf-color-danger); }
 
-.pwf-button--success { background: var(--pwf-color-success); color: var(--pwf-color-on-accent); }
-.pwf-button--warning { background: var(--pwf-color-warning); color: #171717; }
-.pwf-button--danger { background: var(--pwf-color-danger); color: #ffffff; }
+.pwf-button--success { background: var(--pwf-color-success); color: var(--pwf-color-on-success); }
+.pwf-button--warning { background: var(--pwf-color-warning); color: var(--pwf-color-on-warning); }
+.pwf-button--danger { background: var(--pwf-color-danger); color: var(--pwf-color-on-danger); }
 .pwf-button--success:hover,
 .pwf-button--warning:hover,
 .pwf-button--danger:hover { filter: brightness(1.08); }

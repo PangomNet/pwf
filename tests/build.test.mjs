@@ -13,6 +13,9 @@ test('foundation build is complete and application-neutral', async () => {
   assert.match(css, /\.pwf-app__header/);
   assert.match(css, /\.pwf-app__framework-divider/);
   assert.match(css, /\.pwf-overlay/);
+  assert.match(css, /\.pwf-dialog--framed/);
+  assert.match(css, /\.pwf-dialog--responsive/);
+  assert.match(css, /--pwf-color-on-danger/);
   assert.match(css, /\.pwf-markdown/);
   assert.match(css, /\.pwf-settings-layout/);
   assert.match(css, /\.pwf-scroll-rail__thumb/);
@@ -44,11 +47,15 @@ test('shell reference keeps navigation usable as complete page links', async () 
   assert.doesNotMatch(home, /<button[^>]+pwf-nav-card/);
   assert.match(settings, /id="appearance"/);
   assert.match(settings, /id="privacy"/);
-  assert.match(settings, /data-shell-color-scheme/);
+  assert.match(settings, /data-pwf-pref="colorScheme"/);
   const documentPage = await read('../examples/shell/document.html');
   const documentRuntime = await read('../examples/shell/document.js');
   const onaRelationship = await read('../docs/ona-monitor-relationship.md');
   const components = await read('../examples/shell/components.html');
+  for (const page of [home, documentPage, components]) {
+    assert.match(page, /class="pwf-prefs" role="group" aria-label="Darstellung" data-pwf-pref-container hidden/);
+    assert.doesNotMatch(page, /role="radiogroup"/);
+  }
   assert.match(documentPage, /data-pwf-markdown-viewer/);
   assert.match(documentPage, /data-pwf-overlay-placement="search"/);
   assert.match(documentPage, /data-pwf-overlay-placement="top-end"/);
@@ -98,7 +105,7 @@ test('search and custom scroll rail implement the usability contract', async () 
   const dialog = await read('../src/js/dialog.js');
   assert.match(overlays, /data-pwf-overlay-placement="search"\]::backdrop[\s\S]+background: transparent/);
   assert.match(dialog, /data-pwf-dialog-select/);
-  assert.match(dialog, /querySelector\('\[autofocus\], \[data-pwf-dialog-focus\]'\)/);
+  assert.match(dialog, /'\[autofocus\], \[data-pwf-dialog-focus\]'/);
   assert.match(rail, /pointerdown/);
   assert.match(rail, /wheel/);
   assert.match(rail, /ArrowLeft/);
@@ -132,53 +139,60 @@ test('themes remain outside the core bundle', async () => {
   assert.match(standard, /--pwf-layout-wide: 1600px/);
   const files = await readdir(new URL('../src/themes/', import.meta.url));
   const manifests = files.filter((file) => file.endsWith('.theme.json'));
-  assert.equal(manifests.length, 19);
+  assert.equal(manifests.length, 21);
+  const parsed = [];
   for (const file of manifests) {
     const manifest = JSON.parse(await read(`../src/themes/${file}`));
+    parsed.push(manifest);
     assert.equal(manifest.removable, true);
     assert.ok(manifest.category && manifest.provenance && Array.isArray(manifest.assets));
     assert.ok(Array.isArray(manifest.modes) && manifest.modes.length >= 1 && manifest.modes.length <= 2);
     await access(new URL(`../src/themes/${manifest.styles[0]}`, import.meta.url));
   }
-  const historical = await Promise.all(manifests.filter((file) => file.startsWith('panplay-') && file !== 'panplay-studio.theme.json').map(async (file) => JSON.parse(await read(`../src/themes/${file}`))));
-  assert.equal(historical.length, 11);
-  assert.ok(historical.every((manifest) => manifest.modes.length === 1));
-  assert.deepEqual(historical.find((manifest) => manifest.id === 'panplay-cosmo').modes, ['dark']);
+  const player = parsed.filter((manifest) => manifest.category === 'player');
+  assert.equal(player.length, 11);
+  assert.ok(parsed.every((manifest) => manifest.modes.length === 2), 'every bundled theme offers light and dark');
+  assert.ok(parsed.every((manifest) => !/panplay|windows|bluey|cosmo/i.test(manifest.name) || manifest.id === 'panplay-studio'));
 });
 
 test('theme manager keeps optional designs removable and storage-free', async () => {
   const manager = await read('../src/js/theme-manager.js');
   const catalog = await read('../examples/shell/themes.js');
   const showcase = await read('../examples/shell/components.html');
-  const aero = await read('../src/themes/panplay-aero.css');
-  const win9x = await read('../src/themes/panplay-win9x.css');
+  const aero = await read('../src/themes/aero.css');
+  const chunky = await read('../src/themes/chunky-90s.css');
   assert.match(manager, /export function createThemeManager/);
   assert.match(manager, /export function getThemeModeState/);
   assert.match(manager, /data-pwf-theme-style/);
   assert.match(manager, /pwf:theme-change/);
-  assert.match(showcase, /data-showcase-theme="panplay-aero"/);
-  assert.match(showcase, /data-showcase-theme="panplay-win9x"/);
-  assert.match(aero, /\[data-pwf-theme="panplay-aero"\] \.pwf-button/);
-  assert.match(win9x, /border: 2px outset/);
+  assert.match(showcase, /data-showcase-theme="aero"/);
+  assert.match(showcase, /data-showcase-theme="chunky-90s"/);
+  assert.match(showcase, /data-showcase-theme="black-edition"/);
+  assert.match(showcase, /data-showcase-theme="australian-toddler"/);
+  assert.match(aero, /\[data-pwf-theme="aero"\] \.pwf-button/);
+  assert.match(chunky, /border: 2px outset/);
   assert.doesNotMatch(manager, /localStorage|sessionStorage|document\.cookie/);
-  assert.match(catalog, /panplay-studio/);
-  assert.match(catalog, /artwork-ostfriesland/);
-  assert.match(catalog, /stadium/);
-  assert.match(catalog, /panplay-win9x/);
-  assert.match(catalog, /panplay-winxp/);
-  assert.match(catalog, /panplay-cosmo/);
-  assert.match(catalog, /modes: \['dark'\]/);
+  for (const id of ['panplay-studio', 'artwork', 'stadium', 'chunky-90s', 'experience', 'metro', 'black-edition', 'australian-toddler']) {
+    assert.ok(catalog.includes(`id: '${id}'`), id);
+  }
+  assert.doesNotMatch(catalog, /id: 'panplay-(?!studio)/);
 
   const { getThemeModeState } = await import(new URL(`../dist/pwf.js?theme=${Date.now()}`, import.meta.url));
   assert.deepEqual({ ...getThemeModeState({ modes: ['dark'] }, 'auto'), supported: [...getThemeModeState({ modes: ['dark'] }, 'auto').supported] }, { requested: 'auto', resolved: 'dark', locked: true, supported: ['dark'] });
   assert.equal(getThemeModeState({ modes: ['light', 'dark'] }, 'auto').resolved, 'auto');
   assert.equal(getThemeModeState({ modes: ['light', 'dark'] }, 'dark').locked, false);
 
-  for (const id of ['default', 'light', 'laut', 'hc-dark', 'glass', 'deepin', 'aqua', 'aero', 'winxp', 'win9x', 'cosmo']) {
-    const themeCss = await read(`../src/themes/panplay-${id}.css`);
-    assert.match(themeCss, /\.pwf-dropdown/);
-    assert.match(themeCss, /\.pwf-player/);
-    assert.match(themeCss, /color-scheme:/);
+  for (const id of ['the-player', 'lite', 'loud', 'high-contrast', 'glass', 'deepin', 'aqua', 'aero', 'experience', 'chunky-90s', 'metro', 'black-edition', 'australian-toddler', 'stadium', 'pride', 'winter']) {
+    const themeCss = await read(`../src/themes/${id}.css`);
+    assert.match(themeCss, /light-dark\(/, id);
+    assert.doesNotMatch(themeCss, /«|»|(^|\n)\s*@ /, id);
+    for (const token of ['text', 'surface-solid', 'on-accent', 'on-danger', 'on-warning', 'on-success', 'focus']) {
+      assert.ok(themeCss.includes(`--pwf-color-${token}:`), `${id} ${token}`);
+    }
+    if (!['stadium', 'pride', 'winter'].includes(id)) {
+      assert.match(themeCss, /\.pwf-dropdown/, id);
+      assert.match(themeCss, /\.pwf-player/, id);
+    }
   }
 });
 

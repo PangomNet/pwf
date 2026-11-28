@@ -33,10 +33,15 @@ and build/test output is reproducible.
 - Functional launcher pin/unpin controls with opt-in storage injection.
 - Broad page-pattern library: navbars, Heroes, stats, toolbars, avatars, steps,
   timelines, galleries, loading/empty states, and side sheets.
-- Nineteen removable theme packs and an on-demand theme manager, including
+- Twenty-one removable theme packs and an on-demand theme manager, including
   Monitor-derived Artwork/Stadium tokens, PanPlay Studio, and detailed PWF
   reconstructions of all eleven fixed themes found in the local PanPlay/oOPlay
   candidate.
+- Sticky secondary bar, tab groups, contextual tab, framed and full-screen
+  dialogs, footer display controls, glass buttons, and showcase cards
+  (complete in alpha.7).
+- PHP shell renderer, canonical HTML template, and frame check (complete in
+  alpha.7).
 - App launcher history and accessible drag-and-drop ordering (pin persistence is available).
 - Local profile/nickname adapter and reserved multi-user slots.
 - Navigation adapter with complete page loads as baseline and optional dynamic

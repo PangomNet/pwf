@@ -10,7 +10,7 @@
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
     "name": { "type": "string", "minLength": 1 },
     "description": { "type": "string" },
-    "category": { "enum": ["core", "brand", "artwork", "seasonal", "media", "legacy"] },
+    "category": { "enum": ["core", "brand", "artwork", "seasonal", "media", "player", "expressive", "legacy"] },
     "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" } },
     "removable": { "type": "boolean" },
     "provenance": { "type": "string" },

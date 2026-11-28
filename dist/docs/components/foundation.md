@@ -106,6 +106,107 @@ ARIA menu behavior instead of these generic patterns.
 </div>
 ```
 
+## Glass buttons
+
+`.pwf-button--glass` and `.pwf-button--glass-accent` are pill-shaped,
+translucent variants built from the surface, blur, and pill-radius tokens. Add
+either class to `.pwf-button`; the accent variant marks the primary action. Do
+not combine them with status variants. With increased contrast or reduced
+transparency they become solid. Translucency sits on whatever is behind it, so
+check text contrast over images and gradients.
+
+```html
+<button class="pwf-button pwf-button--glass-accent" type="submit">Confirm</button>
+<button class="pwf-button pwf-button--glass" type="button">Cancel</button>
+```
+
+## Showcase card
+
+`.pwf-showcase` is a branded tile with a full-bleed gradient. Colors are
+`--teal`, `--amber`, `--violet`, `--blue` (default), `--rose`, and
+`--slate`; applications decide what a color stands for. A custom color sets
+`--pwf-showcase-glow`, `--pwf-showcase-edge`, and `--pwf-showcase-base`. The
+card stays dark in light and dark schemes and redefines text and status tokens
+for its content. With increased contrast the gradient is removed. Place several
+cards in `.pwf-card-grid` and do not also add `.pwf-card`.
+
+Use an `<a>` when the whole tile is one destination. A tile that contains
+several links, such as linked tags, must be an `<article>` or `<div>`, because
+links cannot be nested. Pick a heading level that fits the page. A logo next to
+its name is decorative (`alt=""`), and a status needs visible text.
+
+```html
+<div class="pwf-card-grid">
+  <a class="pwf-showcase pwf-showcase--teal" href="/product">
+    <div class="pwf-showcase__header">
+      <img class="pwf-showcase__logo" src="/logo.svg" alt="">
+      <div>
+        <span class="pwf-showcase__eyebrow">Product</span>
+        <h3 class="pwf-showcase__title">Name</h3>
+      </div>
+      <span class="pwf-badge pwf-badge--success">Active</span>
+    </div>
+    <p class="pwf-showcase__text">Short description.</p>
+  </a>
+</div>
+```
+
+## Display controls
+
+`.pwf-prefs` is a compact toolbar for color scheme, scale, and contrast, made
+for the application footer. `initPreferenceControls(root, { controller })`
+binds every `data-pwf-pref` control to one preference controller, so the footer
+and a settings dialog or page stay in step. The preference name is
+`colorScheme`, `contrast`, `motion`, or `scale`.
+
+| Control | Behavior |
+| --- | --- |
+| button with `data-pwf-pref-value` | sets that value and reports it through `aria-pressed`; with `data-pwf-pref-off` a second press sets the off value |
+| select, radio | uses the control value |
+| range | applies the value while dragging |
+| checkbox | checked sets `data-pwf-pref-value` (default: contrast `more`, motion `reduce`), unchecked sets `data-pwf-pref-off` (default: contrast `standard`, motion `auto`) |
+
+```html
+<div class="pwf-prefs" role="group" aria-label="Display" data-pwf-pref-container hidden>
+  <span class="pwf-segmented" role="group" aria-label="Color scheme">
+    <button class="pwf-prefs__button" type="button" data-pwf-pref="colorScheme"
+      data-pwf-pref-value="auto" aria-label="Automatic">A</button>
+    <button class="pwf-prefs__button" type="button" data-pwf-pref="colorScheme"
+      data-pwf-pref-value="light" aria-label="Light">L</button>
+    <button class="pwf-prefs__button" type="button" data-pwf-pref="colorScheme"
+      data-pwf-pref-value="dark" aria-label="Dark">D</button>
+  </span>
+  <label class="pwf-prefs__scale">
+    <span class="pwf-visually-hidden">Scale</span>
+    <input class="pwf-range" type="range" min="0.75" max="1.5" step="0.05" data-pwf-pref="scale">
+  </label>
+  <button class="pwf-prefs__button" type="button" data-pwf-pref="contrast"
+    data-pwf-pref-value="more" data-pwf-pref-off="standard" aria-label="Increased contrast">C</button>
+</div>
+```
+
+```js
+import { createPreferenceController, initPreferenceControls } from './pwf/pwf.js';
+
+let storage = null;
+try { storage = window.localStorage; } catch { /* Keep preferences in memory. */ }
+const controller = createPreferenceController({ storage, storageKey: 'my-app.preferences' });
+controller.apply();
+const controls = initPreferenceControls(document, { controller });
+```
+
+The toolbar uses pressed buttons inside `role="group"`. Do not label it a
+`radiogroup`, which would require radio roles and arrow-key behavior. Give each
+icon-only button an accessible name. Without JavaScript the controls cannot
+work, so the `hidden` container stays hidden; the page follows the operating
+system as long as the server markup uses `auto`.
+
+Each change dispatches `pwf:preference-change` with `key` and `preferences`.
+Call `controls.sync()` after changing preferences in code. Disabling controls,
+for example for a theme with one fixed color scheme, remains the application's
+task. Stored preferences take effect when the module script runs, so a page may
+first appear with its server-rendered settings.
+
 ## List group and pagination
 
 List groups arrange related links, buttons, or static rows. Use
@@ -130,6 +231,88 @@ available without JavaScript also needs an ordinary-page route.
   </div>
 </dialog>
 ```
+
+### Framed dialog
+
+`.pwf-dialog--framed` gives a dialog a title bar with window controls, a content
+area that scrolls on its own, and an action area that stays visible.
+
+| Class or attribute | Effect |
+| --- | --- |
+| `pwf-dialog--responsive` | fills the screen up to 40rem width, a centered window above |
+| `pwf-dialog--fullscreen` | always fills the screen |
+| `pwf-dialog--compact` | narrow window for short questions; stays centered on phones |
+| `data-pwf-dialog-maximize` on a button | toggles full screen; the button reports `aria-pressed` and the dialog gets `data-pwf-maximized` |
+| `pwf-dialog__footer-start` | keeps a secondary action at the start of the action area |
+
+Put `pwf-dialog__header`, `pwf-dialog__body`, and `pwf-dialog__footer` directly in
+the dialog, or inside one `form.pwf-dialog__frame` so that footer buttons submit
+the fields.
+
+```html
+<button class="pwf-button" type="button" data-pwf-dialog-open="edit">Edit</button>
+<dialog class="pwf-dialog pwf-dialog--framed pwf-dialog--responsive" id="edit"
+  aria-labelledby="edit-title" data-pwf-confirm-dirty="Discard your changes?">
+  <form class="pwf-dialog__frame" method="post" action="/items/7">
+    <header class="pwf-dialog__header">
+      <h2 class="pwf-dialog__title" id="edit-title">Edit item</h2>
+      <div class="pwf-dialog__controls">
+        <button class="pwf-dialog__control" type="button" data-pwf-dialog-maximize
+          aria-pressed="false" aria-label="Maximize">□</button>
+        <button class="pwf-dialog__control" type="button" data-pwf-dialog-close
+          aria-label="Close">×</button>
+      </div>
+    </header>
+    <div class="pwf-dialog__body">
+      <label class="pwf-field"><span class="pwf-label">Name</span>
+        <input class="pwf-input" name="name"></label>
+    </div>
+    <footer class="pwf-dialog__footer">
+      <button class="pwf-button pwf-button--secondary" type="button" data-pwf-dialog-close>Cancel</button>
+      <button class="pwf-button" type="submit">Save</button>
+    </footer>
+  </form>
+</dialog>
+```
+
+Name the dialog with `aria-labelledby` pointing at the title, and give icon-only
+controls an accessible name. The maximize button keeps one name and changes only
+its pressed state. The maximize control is hidden where the dialog already fills
+the screen. For a question that must be answered, add `role="alertdialog"` and
+`aria-describedby`.
+
+On opening, focus goes to `autofocus` or `data-pwf-dialog-focus`, otherwise to the
+first control in the content, otherwise to a dismissing button in the action
+area. Title bar controls and destructive actions are therefore not focused first.
+
+Without JavaScript the trigger does nothing, so anything essential needs an
+ordinary page with the same form. Use `.pwf-overlay` for transient tools such as
+search, launcher, and quick settings, and `.pwf-sheet` for side panels.
+
+### Closing and unsaved input
+
+Add `data-pwf-dialog-backdrop-close` to close on a backdrop click. The click
+counts only when the pointer also went down on the backdrop, so selecting text
+and releasing outside keeps the dialog open.
+
+Add `data-pwf-confirm-dirty` to a dialog whose input is lost on closing. While a
+form control differs from its initial markup value, a backdrop click, a
+`data-pwf-dialog-close` control, and Escape ask first. The attribute value is the
+question; without one PWF asks "There are unsaved changes. Close anyway?". Set it
+in the page language.
+
+```html
+<dialog class="pwf-dialog" id="edit" aria-labelledby="edit-title"
+  data-pwf-dialog-backdrop-close data-pwf-confirm-dirty="Discard your changes?">…</dialog>
+```
+
+`initDialogs(root, { confirmDiscard })` replaces `window.confirm` with another
+synchronous answer, and `hasUnsavedChanges(dialog)` exposes the same check. The
+guard does not cover form submission, `closeDialog()` calls, or leaving the page.
+Closing does not reset the controls. Browsers may still force a modal dialog
+closed on a repeated close request, so treat the question as a convenience, not
+as protection against data loss. Do not set the attribute on dialogs that save
+every change immediately.
 
 ## Tabs
 
