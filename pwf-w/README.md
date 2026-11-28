@@ -7,6 +7,8 @@ language is optional:** static HTML with the core files is the baseline.
 | --- | --- |
 | `php/shell.php` | renders the application frame in PHP 8.0 or newer |
 | `php/wordpress-feed.php` | named adapter: WordPress posts as a same-origin JSON feed |
+| `php/config.php` | [configuration](../docs/configuration.md#on-the-server) from JSON, INI, or XML |
+| `php/language.php` | [language choice](../docs/components/language.md#on-the-server) from address, saved choice, and browser |
 
 The build copies `php/` to `dist/integrations/php/`, the path applications
 already use. Documentation: [PHP renderer](../docs/components/shell.md#php-renderer)

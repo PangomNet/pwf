@@ -9,14 +9,14 @@ function safeLink(href) {
 
 function appendInline(parent, source, resolveLink) {
   let cursor = 0;
-  for (const match of source.matchAll(inlinePattern)) {
+  for (const match of source.matchAll(new RegExp(inlinePattern))) {
     parent.append(document.createTextNode(source.slice(cursor, match.index)));
     if (match[2] != null) {
       const link = document.createElement('a');
       const original = safeLink(match[3]);
       link.href = resolveLink?.(original) || original;
-      link.textContent = match[2];
-      if (/^https?:/i.test(link.getAttribute('href') || '')) {
+      appendInline(link, match[2], resolveLink);
+      if (/^https?:/i.test(original)) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
       }
@@ -27,7 +27,7 @@ function appendInline(parent, source, resolveLink) {
       parent.append(code);
     } else {
       const emphasis = document.createElement(match[5] != null ? 'strong' : 'em');
-      emphasis.textContent = match[5] ?? match[6];
+      appendInline(emphasis, match[5] ?? match[6], resolveLink);
       parent.append(emphasis);
     }
     cursor = match.index + match[0].length;
@@ -35,14 +35,24 @@ function appendInline(parent, source, resolveLink) {
   parent.append(document.createTextNode(source.slice(cursor)));
 }
 
-function slugify(value, usedIds) {
-  const base = value.toLocaleLowerCase('de-DE')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '') || 'section';
+/**
+ * The anchor of a heading, formed the way GitHub forms it, so that one
+ * "#section" link works both in the repository and in the viewer.
+ * @param {string} heading Markdown text of the heading
+ */
+export function headingSlug(heading) {
+  return String(heading)
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+    .replace(/ /g, '-');
+}
+
+function uniqueId(heading, usedIds) {
+  const base = headingSlug(heading) || 'section';
   let candidate = base;
-  let suffix = 2;
+  let suffix = 1;
   while (usedIds.has(candidate)) candidate = `${base}-${suffix++}`;
   usedIds.add(candidate);
   return candidate;
@@ -91,7 +101,7 @@ export function renderMarkdown(markdown, target, options = {}) {
     const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
       const heading = document.createElement(`h${headingMatch[1].length}`);
-      heading.id = slugify(headingMatch[2], usedIds);
+      heading.id = uniqueId(headingMatch[2], usedIds);
       appendInline(heading, headingMatch[2], resolveLink);
       fragment.append(heading);
       index += 1;
@@ -187,7 +197,63 @@ export function renderMarkdown(markdown, target, options = {}) {
   return target;
 }
 
-/** Load and render the allowlisted source declared by data-pwf-markdown-src. */
+/**
+ * Show a source file exactly as written, without interpreting any Markdown.
+ */
+export function renderRawMarkdown(markdown, target) {
+  if (!target) throw new TypeError('A Markdown target element is required.');
+  const pre = document.createElement('pre');
+  pre.className = 'pwf-markdown__raw';
+  // Keyboard users need focus to scroll long lines.
+  pre.tabIndex = 0;
+  const code = document.createElement('code');
+  code.textContent = String(markdown);
+  pre.append(code);
+  target.replaceChildren(pre);
+  target.removeAttribute('aria-busy');
+  return target;
+}
+
+/**
+ * Build a resolveLink function that keeps links between known documents inside
+ * the application's own viewer.
+ *
+ * A link to a known document becomes route(id, { raw, fragment }). It asks for
+ * the unrendered source when it carries "?raw" or "?raw=true", or when the
+ * document is registered with raw: true. Every other link resolves against the
+ * current source and is otherwise left alone.
+ *
+ * @param {object} options
+ * @param {Record<string, { source: string, raw?: boolean }>} options.documents
+ *   the allowlist; sources are relative to base
+ * @param {string} options.current id of the document being shown
+ * @param {string} options.base address of the viewer page
+ * @param {(id: string, request: { raw: boolean, fragment: string }) => string} options.route
+ */
+export function createDocumentLinkResolver({ documents, current, base, route }) {
+  const ids = new Map(Object.entries(documents).map(([id, item]) => [new URL(item.source, base).href, id]));
+  const currentSource = new URL(documents[current].source, base);
+  return (href) => {
+    if (href.startsWith('#')) return href;
+    let url;
+    try {
+      url = new URL(href, currentSource);
+    } catch {
+      return href;
+    }
+    const file = new URL(url);
+    file.search = '';
+    file.hash = '';
+    const id = ids.get(file.href);
+    if (id === undefined) return url.href;
+    return route(id, { raw: url.searchParams.has('raw') || documents[id].raw === true, fragment: url.hash });
+  };
+}
+
+/**
+ * Load and render the allowlisted source declared by data-pwf-markdown-src.
+ * With data-pwf-markdown-raw the source is shown unrendered.
+ */
 export async function loadMarkdownViewer(viewer, options = {}) {
   if (!viewer) return false;
   const source = viewer.dataset.pwfMarkdownSrc;
@@ -198,7 +264,8 @@ export async function loadMarkdownViewer(viewer, options = {}) {
   try {
     const response = await fetcher(source, { headers: { Accept: 'text/markdown, text/plain;q=0.9' } });
     if (!response.ok) throw new Error(`Markdown request failed with ${response.status}.`);
-    renderMarkdown(await response.text(), viewer, options);
+    const render = viewer.hasAttribute('data-pwf-markdown-raw') ? renderRawMarkdown : renderMarkdown;
+    render(await response.text(), viewer, options);
     viewer.dispatchEvent(new CustomEvent('pwf:markdown-ready', { bubbles: true, detail: { source } }));
     return true;
   } catch (error) {
@@ -206,10 +273,16 @@ export async function loadMarkdownViewer(viewer, options = {}) {
     const message = document.createElement('div');
     message.className = 'pwf-markdown__fallback';
     message.setAttribute('role', 'alert');
-    message.textContent = 'Das Dokument konnte nicht eingebettet geladen werden.';
+    const german = /^de\b/i.test(viewer.closest?.('[lang]')?.getAttribute('lang') || '');
+    const labels = {
+      failed: german ? 'Das Dokument konnte nicht eingebettet geladen werden.' : 'The document could not be shown here.',
+      openSource: german ? 'Quelldatei direkt öffnen.' : 'Open the source file.',
+      ...options.messages
+    };
+    message.textContent = labels.failed;
     const link = document.createElement('a');
     link.href = source;
-    link.textContent = ' Quelldatei direkt öffnen.';
+    link.textContent = ` ${labels.openSource}`;
     message.append(link);
     viewer.replaceChildren(message);
     viewer.dispatchEvent(new CustomEvent('pwf:markdown-error', { bubbles: true, detail: { source, error } }));

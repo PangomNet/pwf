@@ -3,6 +3,7 @@ import { initTabs } from './tabs.js';
 import { initScrollRails } from './scroll-rail.js';
 import { createPreferenceController } from './preferences.js';
 import { initPreferenceControls } from './preference-controls.js';
+import { initPageProgress } from './page-progress.js';
 
 const MENUS = 'details[data-pwf-menu]';
 
@@ -39,12 +40,13 @@ export function initShellMenus(root = document) {
  * initPwf(), not in addition to it.
  *
  * @param {Document} [root]
- * @param {{ storage?: object|null, storageKey?: string,
+ * @param {{ storage?: object|null, storageKey?: string, progress?: boolean,
  *   confirmDiscard?: (message: string, dialog: Element) => boolean }} [options]
+ *   progress: use the header line as loading bar (not with reduced motion).
  *   Preferences persist only when the application injects a storage adapter.
  * @returns {{ preferences: object, controls: Function, destroy: () => void }}
  */
-export function initShell(root = document, { storage = null, storageKey = 'pwf.preferences', confirmDiscard } = {}) {
+export function initShell(root = document, { storage = null, storageKey = 'pwf.preferences', progress = true, confirmDiscard } = {}) {
   const preferences = createPreferenceController({ root: root.documentElement, storage, storageKey });
   // Without stored values the server-rendered settings stay untouched.
   let stored = null;
@@ -55,12 +57,14 @@ export function initShell(root = document, { storage = null, storageKey = 'pwf.p
     preferences.set({ colorScheme: pwfColorScheme, contrast: pwfContrast, motion: pwfMotion }, { persist: false });
   }
   const controls = initPreferenceControls(root, { controller: preferences });
+  const pageProgress = progress && root.documentElement && root.querySelector?.('.pwf-app__header') ? initPageProgress(root) : null;
   const cleanups = [
+    () => pageProgress?.destroy(),
     initDialogs(root, confirmDiscard ? { confirmDiscard } : {}),
     initTabs(root),
     initScrollRails(root),
     initShellMenus(root),
     controls
   ];
-  return { preferences, controls, destroy: () => cleanups.forEach((cleanup) => cleanup()) };
+  return { preferences, controls, progress: pageProgress, destroy: () => cleanups.forEach((cleanup) => cleanup()) };
 }

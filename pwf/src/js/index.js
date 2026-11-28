@@ -4,10 +4,15 @@ export { initShell, initShellMenus } from './shell.js';
 export { initPreferenceControls } from './preference-controls.js';
 export { initTabs, selectTab } from './tabs.js';
 export { createToastRegion, showToast } from './toast.js';
-export { initMarkdownViewers, loadMarkdownViewer, renderMarkdown } from './markdown-viewer.js';
+export { createDocumentLinkResolver, headingSlug, initMarkdownViewers, loadMarkdownViewer, renderMarkdown, renderRawMarkdown } from './markdown-viewer.js';
 export { initScrollRails } from './scroll-rail.js';
 export { initLaunchers } from './launcher.js';
 export { createAddonRegistry } from './addons.js';
+export { createTranslator, detectLanguage, initLanguageControls, languageAddress, matchLanguage, negotiateLanguage, rememberLanguage, translateDocument, TRANSLATABLE_ATTRIBUTES } from './language.js';
+export { createProgress, initPageProgress, isPageNavigation } from './page-progress.js';
+export { createPreloader, initPreloader } from './preloader.js';
+export { CONFIG_FORMATS, DEFAULT_USER_SETTINGS, SETTINGS, coerceSetting, configFormat, loadConfig, normalizeConfig, parseConfig } from './config.js';
+export { applySettings, createSettingsStore, initSettingsPanels } from './settings.js';
 export { createThemeManager, getThemeModeState, getThemeVariant } from './theme-manager.js';
 export { initDismissibles } from './dismissible.js';
 

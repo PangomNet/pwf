@@ -1,4 +1,4 @@
-import { applyPreferences, initDialogs } from '../../dist/pwf.js';
+import { applyPreferences, initDialogs, negotiateLanguage } from '../../dist/pwf.js';
 import { applyStrings, dateAtUtcHour, initSpaceScene, initStage, loadFeed, pickLine } from '../../dist/addons/space-stage/space-stage.js';
 import { LINES, STRINGS } from './strings.js';
 import { addStylesheet, loadJson, loadSiteConfig, readSettings, safeStorage, writeSettings } from './site-config.js';
@@ -13,9 +13,15 @@ const SETTINGS = {
 const storage = safeStorage();
 const stored = readSettings(storage);
 const pick = (key, fallback) => (SETTINGS[key].includes(stored[key]) ? stored[key] : fallback);
-const browserLanguage = (navigator.language || 'de').slice(0, 2);
+const { language } = negotiateLanguage({
+  available: SETTINGS.lang,
+  requested: new URLSearchParams(location.search).get('hl') || '',
+  stored: stored.lang,
+  preferred: navigator.languages,
+  fallback: 'en'
+});
 const settings = {
-  lang: pick('lang', SETTINGS.lang.includes(browserLanguage) ? browserLanguage : 'de'),
+  lang: language,
   scheme: pick('scheme', 'original'),
   accent: pick('accent', 'red'),
   effects: pick('effects', 'full')
@@ -133,6 +139,12 @@ const languageSelect = document.querySelector('[data-site-lang]');
 languageSelect.value = settings.lang;
 languageSelect.addEventListener('change', () => {
   settings.lang = languageSelect.value;
+  // A language in the address would otherwise win again after a reload.
+  const address = new URL(location.href);
+  if (address.searchParams.has('hl')) {
+    address.searchParams.set('hl', settings.lang);
+    history.replaceState(null, '', address);
+  }
   writeSettings(storage, settings);
   applyLanguage();
 });

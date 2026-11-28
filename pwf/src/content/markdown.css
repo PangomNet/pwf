@@ -68,5 +68,8 @@
   .pwf-markdown table { display: block; overflow-x: auto; }
 }
 
+/* Unrendered source: lines stay as written and scroll sideways. */
+.pwf-markdown pre.pwf-markdown__raw { margin: 0; border: 0; border-radius: 0; padding: 0; background: transparent; color: var(--pwf-color-text); font-family: var(--pwf-font-mono); font-size: 0.82rem; line-height: 1.6; tab-size: 4; }
+
 /* Long paths and identifiers must not widen narrow screens. */
 .pwf-markdown :not(pre) > code { overflow-wrap: anywhere; }

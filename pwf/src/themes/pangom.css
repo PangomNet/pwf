@@ -53,6 +53,7 @@
 
   /* Space stays space in both modes for the app header and footer. */
   --pwf-pangom-space: #05050a;
+  --pwf-progress-rest: rgba(5, 5, 10, .82);
   --pwf-pangom-space-ink: #f4f2ec;
   --pwf-pangom-space-dim: #b3b1b0;
   --pwf-pangom-spectrum: linear-gradient(90deg, #ed1c24 0 25%, #1c75bc 25% 50%, #39b54a 50% 75%, #c4d600 75%);

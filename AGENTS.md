@@ -5,6 +5,11 @@
   out of it. `dist/` is generated; edit the sources.
 - Check changes against `docs/design-principles.md`.
 - Keep `docs/ai-assistance.md` truthful about how PWF is built and tested.
+- Language: the repository (code, comments, documentation, commits) is English.
+  Every demo and example is available in German and English. Add new demo texts
+  to `examples/i18n/` (or the example's own string files) in the same change;
+  tests fail on a missing translation. Built-in interface texts of a module need
+  both languages and a way to replace them.
 - Keep framework code independent of ONA globals, routes, cookies, branding, and
   regional data. ONA integration belongs in a named adapter.
 - Preserve semantic HTML and complete-page navigation. JavaScript may enhance a

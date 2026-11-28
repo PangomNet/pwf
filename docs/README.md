@@ -28,6 +28,11 @@ site doubles as a reference implementation and a continuous integration target.
   surface and the remaining component families without implying fake support.
 - [Application shell](components/shell.md) documents the monitor-inspired but
   product-neutral frame, navigation, content patterns, and settings layout.
+- [Configuration and settings](configuration.md): one file as JSON, INI, or
+  XML, and a settings panel for any page.
+- [Loading bar and preloader](components/loading.md).
+- [Language](components/language.md) covers browser and server language choice
+  and page translation.
 - [Markdown viewer](components/markdown-viewer.md) documents the first content
   module and its safe in-shell rendering contract.
 - [Scroll rail](components/scroll-rail.md) documents mouse, wheel, touch, and

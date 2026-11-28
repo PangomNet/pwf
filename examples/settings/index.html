@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de" data-pwf-theme="standard" data-pwf-color-scheme="auto" data-pwf-contrast="auto" data-pwf-motion="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einstellungen und Konfiguration · PWF</title>
+  <link rel="stylesheet" href="../../dist/pwf.css">
+  <link rel="stylesheet" href="../../dist/themes/standard.css" data-pwf-theme-style="standard">
+  <style>pre { overflow: auto; max-width: 100%; }</style>
+  <script type="module" src="./page.js"></script>
+</head>
+<body class="pwf-app" data-pwf-accent="blue">
+  <div class="pwf-preloader" data-pwf-preloader>
+    <div class="pwf-preloader__content"><span class="pwf-loader" aria-hidden="true"></span><p role="status">Seite wird geladen …</p></div>
+  </div>
+  <a class="pwf-skip-link" href="#main">Zum Inhalt springen</a>
+  <header class="pwf-app__header">
+    <div class="pwf-app__header-inner">
+      <div class="pwf-app__header-primary">
+        <a class="pwf-app__brand pwf-app__brand--wordmark" href="./"><span class="pwf-app__brand-name pwf-display">Beispieldienst</span></a>
+        <nav class="pwf-app__tabs" aria-label="Geöffnete Seiten">
+          <a class="pwf-app__tab" href="../shell/index.html">PWF Showcase</a>
+          <a class="pwf-app__tab" href="./" aria-current="page">Einstellungen</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <div class="pwf-app__subbar"><div class="pwf-app__subbar-inner">
+    <nav class="pwf-breadcrumb" aria-label="Brotkrumen"><ol><li><a href="../shell/index.html">PWF</a></li><li aria-current="page">Einstellungen</li></ol></nav>
+    <nav class="pwf-context-nav" aria-label="Seitennavigation"><a href="#service">Dienst</a><a href="#interface">Darstellung</a><a href="#configuration">Konfiguration</a></nav>
+  </div></div>
+
+  <main class="pwf-app__main" id="main">
+    <div class="pwf-app__stage"><div class="pwf-app__content pwf-content-stack">
+      <section class="pwf-page-hero" aria-labelledby="page-title"><div>
+        <p class="pwf-eyebrow">Beispiel</p>
+        <h1 id="page-title">Die eigene Einstellungsseite eines Dienstes</h1>
+        <p>Oben stehen die Einstellungen des Dienstes. Darunter hat PWF seine Felder selbst eingefügt, genau die, die die Konfiguration für Besucher freigibt.</p>
+      </div></section>
+
+      <section class="pwf-panel pwf-panel--solid pwf-stack" id="service" aria-labelledby="service-title">
+        <h2 class="pwf-panel__title" id="service-title">Einstellungen des Dienstes</h2>
+        <label class="pwf-choice"><input type="checkbox" checked><span>Neuigkeiten per E-Mail</span></label>
+        <label class="pwf-field"><span class="pwf-label">Anzeigename</span><input class="pwf-input" value="Alex"></label>
+        <p class="pwf-hint">Diese beiden Felder gehören dem Beispieldienst und werden nirgends gespeichert.</p>
+      </section>
+
+      <section class="pwf-panel pwf-panel--solid pwf-stack" id="interface" aria-labelledby="interface-title">
+        <h2 class="pwf-panel__title" id="interface-title">Darstellung (von PWF)</h2>
+        <div data-pwf-settings><noscript><p>Diese Felder brauchen JavaScript.</p></noscript></div>
+      </section>
+
+      <section class="pwf-panel pwf-panel--solid pwf-stack" id="loading" aria-labelledby="loading-title">
+        <h2 class="pwf-panel__title" id="loading-title">Ladebalken und Preloader</h2>
+        <p>Die farbige Linie unter dem Kopf füllt sich, während eine Seite lädt. Bei reduzierter Bewegung bleibt sie ruhig.</p>
+        <div class="pwf-cluster">
+          <button class="pwf-button" type="button" data-demo-progress>Ladebalken zeigen</button>
+          <button class="pwf-button pwf-button--secondary" type="button" data-demo-preloader>Preloader zeigen</button>
+        </div>
+        <p class="pwf-hint" role="status" data-demo-status></p>
+      </section>
+
+      <section class="pwf-panel pwf-panel--solid pwf-stack" id="configuration" aria-labelledby="configuration-title">
+        <h2 class="pwf-panel__title" id="configuration-title">Konfiguration</h2>
+        <p>Wer die Instanz betreibt, wählt eines von drei Formaten. Alle drei bedeuten dasselbe.</p>
+        <nav class="pwf-cluster" aria-label="Konfigurationsformat">
+          <a class="pwf-button pwf-button--secondary" href="./?config=json" data-demo-format="json">JSON</a>
+          <a class="pwf-button pwf-button--secondary" href="./?config=ini" data-demo-format="ini">INI</a>
+          <a class="pwf-button pwf-button--secondary" href="./?config=xml" data-demo-format="xml">XML</a>
+        </nav>
+        <pre tabindex="0"><code data-demo-file>pwf.conf.json</code></pre>
+        <p class="pwf-hint" data-demo-problems></p>
+      </section>
+    </div></div>
+  </main>
+
+  <div class="pwf-app__framework-divider"><span>Pangom Web Framework</span></div>
+  <footer class="pwf-app__footer"><div class="pwf-app__footer-inner"><div></div>
+    <nav class="pwf-app__footer-links" aria-label="Fußnavigation"><a href="../shell/document.html?doc=configuration">Dokumentation</a></nav>
+    <div class="pwf-app__footer-meta"></div>
+  </div></footer>
+</body>
+</html>

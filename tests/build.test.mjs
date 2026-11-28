@@ -51,7 +51,7 @@ test('shell reference keeps navigation usable as complete page links', async () 
   assert.match(settings, /id="privacy"/);
   assert.match(settings, /data-pwf-pref="colorScheme"/);
   const documentPage = await read('../examples/shell/document.html');
-  const documentRuntime = await read('../examples/shell/document.js');
+  const documentRuntime = await read('../examples/shell/documents.js');
   const onaRelationship = await read('../docs/ona-monitor-relationship.md');
   const components = await read('../examples/shell/components.html');
   for (const page of [home, documentPage, components]) {

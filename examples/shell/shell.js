@@ -1,8 +1,12 @@
-import { PWF_VERSION, createPreferenceController, createThemeManager, getThemeModeState, initLaunchers, initPreferenceControls, initPwf, initShellMenus, openDialog } from '../../dist/pwf.js';
+import { PWF_VERSION, initPageProgress, createPreferenceController, createThemeManager, getThemeModeState, initLaunchers, initPreferenceControls, initPwf, initShellMenus, openDialog } from '../../dist/pwf.js';
 import { SHOWCASE_THEMES } from './themes.js';
+import { localize, t } from '../i18n/demo.js';
 
+// First, so that every module below reads translated labels and the page language.
+localize();
 initPwf();
 initShellMenus();
+initPageProgress();
 
 let launcherStorage = null;
 try { launcherStorage = window.localStorage; } catch { /* The launcher also works in memory. */ }
@@ -46,7 +50,7 @@ function createVariantField(themeControl) {
   field.className = quick ? 'pwf-quick-setting' : 'pwf-field';
   const caption = document.createElement('span');
   caption.className = row ? 'pwf-label pwf-visually-hidden' : 'pwf-label';
-  caption.textContent = 'Variation';
+  caption.textContent = t('Variation');
   const picker = document.createElement('select');
   picker.className = 'pwf-select';
   picker.dataset.shellVariant = '';
@@ -56,9 +60,9 @@ function createVariantField(themeControl) {
     variantRow.className = 'pwf-setting-row';
     const text = document.createElement('div');
     const title = document.createElement('h3');
-    title.textContent = 'Variation';
+    title.textContent = t('Variation');
     const hint = document.createElement('p');
-    hint.textContent = 'Weitere Ausführungen des Themes, jede in Hell und Dunkel.';
+    hint.textContent = t('Weitere Ausführungen des Themes, jede in Hell und Dunkel.');
     text.append(title, hint);
     variantRow.append(text, field);
     row.insertAdjacentElement('afterend', variantRow);
@@ -80,11 +84,11 @@ document.querySelectorAll('[data-shell-theme]').forEach((control) => {
     const themes = SHOWCASE_THEMES.filter((theme) => theme.category === category);
     if (!themes.length) return;
     const group = document.createElement('optgroup');
-    group.label = label;
+    group.label = t(label);
     themes.forEach((theme) => {
       const option = document.createElement('option');
       option.value = theme.id;
-      option.textContent = theme.name;
+      option.textContent = t(theme.name);
       group.append(option);
     });
     control.append(group);
@@ -108,9 +112,11 @@ function applyThemeMode(theme) {
   root.dataset.pwfThemeMode = state.locked ? 'fixed' : 'adaptive';
   document.querySelectorAll('[data-pwf-pref="colorScheme"]').forEach((control) => {
     control.disabled = state.locked;
-    control.setAttribute('aria-description', state.locked
-      ? `Dieses Theme besitzt nur die feste ${state.resolved === 'dark' ? 'dunkle' : 'helle'} Originaldarstellung.`
-      : 'Das Theme unterstützt helle, dunkle und automatische Darstellung.');
+    control.setAttribute('aria-description', t(!state.locked
+      ? 'Das Theme unterstützt helle, dunkle und automatische Darstellung.'
+      : state.resolved === 'dark'
+        ? 'Dieses Theme besitzt nur die feste dunkle Originaldarstellung.'
+        : 'Dieses Theme besitzt nur die feste helle Originaldarstellung.'));
     // Footer buttons explain the lock through aria-description alone.
     if (control.tagName !== 'SELECT') return;
     let hint = control.parentElement?.querySelector('[data-shell-theme-mode-status]');
@@ -120,9 +126,9 @@ function applyThemeMode(theme) {
       hint.dataset.shellThemeModeStatus = '';
       control.insertAdjacentElement('afterend', hint);
     }
-    if (hint) hint.textContent = state.locked
-      ? `Festes ${state.resolved === 'dark' ? 'dunkles' : 'helles'} Originalschema`
-      : 'Automatik sowie Hell und Dunkel verfügbar';
+    if (hint) hint.textContent = t(!state.locked
+      ? 'Automatik sowie Hell und Dunkel verfügbar'
+      : state.resolved === 'dark' ? 'Festes dunkles Originalschema' : 'Festes helles Originalschema');
   });
 }
 
@@ -134,7 +140,7 @@ function syncVariantPickers(theme, current) {
     picker.replaceChildren(...(variants.length ? variants : [{ id: '', name: 'Standard' }]).map((variant) => {
       const option = document.createElement('option');
       option.value = variant.id;
-      option.textContent = variant.name;
+      option.textContent = t(variant.name);
       return option;
     }));
     if (current) picker.value = current;
@@ -173,8 +179,8 @@ function updateSearch() {
     if (matches) visible += 1;
   });
   searchStatus.textContent = query.length < 2
-    ? 'Mindestens zwei Zeichen eingeben.'
-    : visible ? `${visible} ${visible === 1 ? 'Treffer' : 'Treffer'}.` : 'Keine Treffer.';
+    ? t('Mindestens zwei Zeichen eingeben.')
+    : visible ? t('{count} Treffer.', { count: visible }) : t('Keine Treffer.');
 }
 
 searchInput?.addEventListener('input', updateSearch);

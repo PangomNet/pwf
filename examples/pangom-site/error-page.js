@@ -1,5 +1,5 @@
 /** Shared behavior of the 404 and 403 console pages. The kind comes from <body data-site-error>. */
-import { applyPreferences } from '../../dist/pwf.js';
+import { applyPreferences, negotiateLanguage } from '../../dist/pwf.js';
 import { initEscalation, initSpaceScene } from '../../dist/addons/space-stage/space-stage.js';
 import { ERROR_STRINGS } from './error-strings.js';
 import { addStylesheet, loadJson, loadSiteConfig, readSettings, safeStorage } from './site-config.js';
@@ -26,7 +26,9 @@ const query = new URLSearchParams(location.search);
 const product = detectProduct(query);
 const triedPath = query.get('path') || location.pathname;
 const settings = readSettings(safeStorage());
-const lang = settings.lang || ((navigator.language || 'de').startsWith('en') ? 'en' : 'de');
+const { language: lang } = negotiateLanguage({
+  available: ['de', 'en'], requested: query.get('hl') || '', stored: settings.lang, preferred: navigator.languages, fallback: 'en'
+});
 
 document.documentElement.lang = lang;
 document.documentElement.dataset.pwfThemeVariant = settings.accent || 'red';

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../dist/schemas/config.schema.json",
+  "appearance": {
+    "theme": "standard",
+    "themeVariant": "",
+    "colorScheme": "auto",
+    "contrast": "auto",
+    "motion": "auto",
+    "scale": 1,
+    "layout": "normal"
+  },
+  "shell": { "stickyHeader": true, "stickySubbar": true, "divider": true },
+  "progress": { "enabled": true },
+  "preloader": { "enabled": true, "delay": 150, "minimum": 400, "maximum": 8000 },
+  "language": { "available": ["en", "de"], "fallback": "en" },
+  "user": {
+    "allow": [
+      "appearance.theme", "appearance.themeVariant", "appearance.colorScheme", "appearance.contrast",
+      "appearance.motion", "appearance.scale", "appearance.layout", "progress.enabled"
+    ]
+  }
+}

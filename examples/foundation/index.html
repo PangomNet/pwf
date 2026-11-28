@@ -37,6 +37,10 @@
       <h2 class="pwf-panel__title" id="preferences-title">Live preferences</h2>
       <div class="demo-controls">
         <label class="pwf-field">
+          <span class="pwf-label">Language</span>
+          <select class="pwf-select" data-pwf-language disabled><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option></select>
+        </label>
+        <label class="pwf-field">
           <span class="pwf-label">Theme</span>
           <select class="pwf-select" data-demo-theme>
             <option value="pangom">Pangom</option>
@@ -149,7 +153,9 @@
 
   <script type="module">
     import { PWF_VERSION, applyPreferences, initPwf, showToast } from '../../dist/pwf.js';
+    import { localize, t } from '../i18n/demo.js';
 
+    localize();
     initPwf();
     document.querySelector('[data-demo-version]').textContent = PWF_VERSION;
     const root = document.documentElement;
@@ -180,7 +186,7 @@
       update();
     });
     document.querySelector('[data-demo-toast]').addEventListener('click', () => {
-      showToast('The notification module loaded independently.');
+      showToast(t('The notification module loaded independently.'));
     });
   </script>
 </body>

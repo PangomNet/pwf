@@ -46,6 +46,10 @@ The repository is in active alpha development. The current slices provide:
   designs of the PanPlay/oOPlay player, each in light and dark—plus an on-demand manager;
 - a capability-gated add-on registry and the first separate Media Player package
   with native audio/video fallback, timeline, queue, and optional Media Session;
+- the header line as loading bar, a fail-safe preloader, and one configuration
+  file (JSON, INI, or XML) with an embeddable settings panel;
+- language detection for German, English, or any other offered language, in
+  the browser and in PHP; all examples are available in German and English;
 - a PHP shell renderer with contextual tab and tab groups, a canonical HTML
   template, and a structural frame check;
 - framed dialogs with title bar and optional full screen, footer display

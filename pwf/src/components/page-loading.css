@@ -1,0 +1,71 @@
+/*
+ * The header's accent line as loading bar: this element dims the part not yet
+ * reached. Its thickness follows the theme's line.
+ */
+.pwf-app__progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: calc(-1 * var(--pwf-progress-height, 2px));
+  height: var(--pwf-progress-height, 2px);
+  background: var(--pwf-progress-rest, color-mix(in srgb, var(--pwf-color-surface-solid) 80%, transparent));
+  transform: scaleX(calc(1 - var(--pwf-load, 0)));
+  transform-origin: right center;
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+}
+
+[dir="rtl"] .pwf-app__progress { transform-origin: left center; }
+
+.pwf-app__progress[data-pwf-progress-stroke] {
+  height: var(--pwf-progress-height, 3px);
+  inset-block-end: calc(-1 * var(--pwf-progress-height, 3px));
+  background: var(--pwf-progress-fill, var(--pwf-route-accent, var(--pwf-color-accent)));
+  transform: scaleX(var(--pwf-load, 0));
+  transform-origin: left center;
+}
+
+[dir="rtl"] .pwf-app__progress[data-pwf-progress-stroke] { transform-origin: right center; }
+
+/* Full-page preloader. It appears only when loading takes a moment, and it
+   gives up on its own, so it can never lock a page. */
+.pwf-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  padding: var(--pwf-space-5);
+  background: var(--pwf-color-canvas);
+  color: var(--pwf-color-text);
+  text-align: center;
+  visibility: hidden;
+  animation:
+    pwf-preloader-appear 0s linear var(--pwf-preloader-delay, 150ms) forwards,
+    pwf-preloader-give-up 0s linear var(--pwf-preloader-maximum, 8s) forwards;
+}
+
+.pwf-preloader__content { display: grid; justify-items: center; gap: var(--pwf-space-4); }
+.pwf-preloader__content p { margin: 0; color: var(--pwf-color-text-muted); }
+.pwf-preloader[data-pwf-preloader-done] { animation: pwf-preloader-leave 0.25s ease forwards; }
+
+@keyframes pwf-preloader-appear { to { visibility: visible; } }
+@keyframes pwf-preloader-give-up { from, to { visibility: hidden; } }
+@keyframes pwf-preloader-leave {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Without scripts nothing would take it away early. */
+@media (scripting: none) {
+  .pwf-preloader { display: none; }
+}
+
+/* Shell parts an application can switch off in its configuration. */
+[data-pwf-sticky-header="false"] .pwf-app__header { position: relative; }
+[data-pwf-sticky-header="false"] .pwf-app__subbar { inset-block-start: 0; }
+[data-pwf-sticky-subbar="false"] .pwf-app__subbar { position: static; }
+[data-pwf-divider="false"] .pwf-app__framework-divider { display: none; }
+
+@media print {
+  .pwf-preloader, .pwf-app__progress { display: none; }
+}

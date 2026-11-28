@@ -5,8 +5,18 @@ function formatTime(value) {
   return `${minutes}:${seconds}`;
 }
 
-/** Enhance a semantic audio or video element with optional PWF controls. */
-export function initMediaPlayers(root = document, { mediaSession = false } = {}) {
+const LABELS = Object.freeze({
+  en: { play: 'Start playback', pause: 'Pause playback', soundOn: 'Sound', muted: 'Muted' },
+  de: { play: 'Wiedergabe starten', pause: 'Wiedergabe pausieren', soundOn: 'Ton', muted: 'Stumm' }
+});
+
+/**
+ * Enhance a semantic audio or video element with optional PWF controls.
+ * The page language chooses German or English wording; labels replaces it.
+ */
+export function initMediaPlayers(root = document, { mediaSession = false, labels = {} } = {}) {
+  const language = String((root.documentElement || root.ownerDocument?.documentElement)?.lang || '').slice(0, 2).toLowerCase();
+  const text = { ...(LABELS[language] || LABELS.en), ...labels };
   const cleanups = [];
   root.querySelectorAll('[data-pwf-media-player]').forEach((player) => {
     const media = player.querySelector('audio, video');
@@ -20,10 +30,10 @@ export function initMediaPlayers(root = document, { mediaSession = false } = {})
     const sync = () => {
       if (play) {
         play.textContent = media.paused ? '▶' : '❚❚';
-        play.setAttribute('aria-label', media.paused ? 'Wiedergabe starten' : 'Wiedergabe pausieren');
+        play.setAttribute('aria-label', media.paused ? text.play : text.pause);
       }
       if (mute) {
-        mute.textContent = media.muted ? 'Stumm' : 'Ton';
+        mute.textContent = media.muted ? text.muted : text.soundOn;
         mute.setAttribute('aria-pressed', String(media.muted));
       }
       if (timeline) {

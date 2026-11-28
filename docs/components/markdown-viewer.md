@@ -44,6 +44,61 @@ loads one element, while `renderMarkdown(markdown, target, options)` renders
 already available text. A `fetcher` option can inject an application-specific
 transport without changing the renderer.
 
+## Links between documents
+
+`createDocumentLinkResolver()` keeps links between documents inside the viewer.
+It takes the same allowlist the application uses for loading, so a Markdown file
+that links to another one needs no special syntax.
+
+```js
+import { createDocumentLinkResolver, initMarkdownViewers } from '@pangom/pwf';
+
+const documents = {
+  start: { source: '/docs/README.md' },
+  setup: { source: '/docs/setup.md' },
+  license: { source: '/LICENSE', raw: true }
+};
+
+await initMarkdownViewers(document, {
+  resolveLink: createDocumentLinkResolver({
+    documents,
+    current: 'start',
+    base: location.href,
+    route: (id, { raw, fragment }) => `?doc=${id}${raw ? '&raw=1' : ''}${fragment}`
+  })
+});
+```
+
+| Link in the Markdown source | Opens |
+| --- | --- |
+| `setup.md` or `setup.md#install` | the document in the viewer, rendered |
+| `setup.md?raw=true` or `setup.md?raw` | the document in the viewer, unrendered |
+| any link to an entry with `raw: true` | unrendered |
+| `#install` | the section on the same page |
+| a file that is not in the list | the file itself |
+| `https://…` written in the source | the target in a new tab |
+
+### Showing a source unrendered
+
+Use this for a file whose exact text matters or that the supported subset would
+distort. Mark one link with `?raw=true`, or register the document with
+`raw: true` so that no link can render it. `?raw=true` is the form GitHub uses
+for raw files, and a static server ignores it, so the link stays valid outside
+the viewer.
+
+The unrendered view is a focusable `<pre>` with the class
+`pwf-markdown__raw`; long lines scroll sideways. Set
+`data-pwf-markdown-raw` on the viewer element, or call
+`renderRawMarkdown(text, target)`. The reference route adds a switch between
+the rendered page and its source.
+
+### Anchors
+
+Headings get the same anchors GitHub gives them (`headingSlug()`): lower case,
+punctuation removed, spaces as hyphens, and `-1`, `-2` for repeats. "Toward
+1.0" is `#toward-10`. Content arrives after the browser has looked for a
+fragment, so scroll to `location.hash` once `initMarkdownViewers()` resolved.
+
 ## Supported source
 
 - ATX headings (`#` through `######`) with stable generated IDs;
@@ -53,7 +108,8 @@ transport without changing the renderer.
 - pipe tables;
 - links, strong text, and emphasis.
 
-Unsupported syntax remains readable text. The module does not provide syntax
+Formatting nests, for example inline code inside a link label. Unsupported syntax
+remains readable text. The module does not provide syntax
 highlighting, execute embedded HTML, load remote assets, or persist anything.
 
 ## Navigation and failure behavior

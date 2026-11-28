@@ -2,6 +2,27 @@
 
 How the parts are versioned: [docs/versioning.md](docs/versioning.md).
 
+## Unreleased
+
+- The header's accent line doubles as loading bar (`initPageProgress()`, on by
+  default in `initShell()`; never with reduced motion), and a fail-safe
+  preloader.
+- Configuration as `pwf.conf.json`, `.ini`, or `.xml`, read in the browser and
+  by `pwf-w/php/config.php`; a settings panel for any page.
+- New language module (`detectLanguage()`, `translateDocument()`,
+  `initLanguageControls()`) and `pwf-w/php/language.php`.
+- All examples are available in German and English.
+- The launcher, media player, and Markdown viewer now speak English unless the
+  page language is German.
+- Links between documents stay in the Markdown viewer
+  (`createDocumentLinkResolver()`); `?raw=true` or a `raw` entry shows a file
+  unrendered, and the documentation route switches between both views.
+- Heading anchors now match GitHub's, so `#section` links work in both places.
+  Custom links to the former anchors need updating.
+- Fixed: long titles and wide content no longer widen pages at 320 pixels;
+  formatting inside link labels, local files opening in a new tab, and
+  jumping to a section after loading.
+
 ## pwf 0.1.0-alpha.7 and pwf-w 0.1.0-alpha.1
 
 Development state on `main`, not a tagged release. Upgrading from alpha.6:

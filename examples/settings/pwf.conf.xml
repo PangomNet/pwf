@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PWF configuration. The browser reads this file: no secrets in here. -->
+<pwf-config version="1">
+  <appearance>
+    <theme>standard</theme>
+    <themeVariant></themeVariant>
+    <colorScheme>auto</colorScheme>
+    <contrast>auto</contrast>
+    <motion>auto</motion>
+    <scale>1</scale>
+    <layout>normal</layout>
+  </appearance>
+  <shell>
+    <stickyHeader>true</stickyHeader>
+    <stickySubbar>true</stickySubbar>
+    <divider>true</divider>
+  </shell>
+  <progress>
+    <enabled>true</enabled>
+  </progress>
+  <preloader>
+    <enabled>true</enabled>
+    <delay>150</delay>
+    <minimum>400</minimum>
+    <maximum>8000</maximum>
+  </preloader>
+  <language>
+    <available>en, de</available>
+    <fallback>en</fallback>
+  </language>
+  <!-- The settings visitors may change themselves; one element each. -->
+  <user>
+    <allow>appearance.theme</allow>
+    <allow>appearance.themeVariant</allow>
+    <allow>appearance.colorScheme</allow>
+    <allow>appearance.contrast</allow>
+    <allow>appearance.motion</allow>
+    <allow>appearance.scale</allow>
+    <allow>appearance.layout</allow>
+    <allow>progress.enabled</allow>
+  </user>
+</pwf-config>

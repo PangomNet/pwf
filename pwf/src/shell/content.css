@@ -60,7 +60,11 @@
   background: var(--pwf-status-color, var(--pwf-color-success));
 }
 
-.pwf-content-stack { display: grid; gap: 1.5rem; }
+/* The column may shrink: wide content scrolls itself instead of the page. */
+.pwf-content-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+/* Long compound words in a title break instead of widening narrow screens. */
+.pwf-page-hero > * { min-width: 0; }
+.pwf-page-hero h1 { overflow-wrap: anywhere; hyphens: auto; }
 .pwf-content-section { display: grid; gap: 1rem; }
 
 .pwf-section-heading {

@@ -133,6 +133,9 @@ shown only to users who may edit. Hiding a link is not access control.
 the theme's decorative font. Below 40rem the name hides when a logo exists, so
 the link needs an `aria-label`.
 
+The header line also serves as [loading bar](loading.md#loading-bar);
+`initShell(root, { progress: false })` turns that off.
+
 ## PHP renderer
 
 `integrations/php/shell.php` (in builds: `dist/integrations/php/shell.php`)

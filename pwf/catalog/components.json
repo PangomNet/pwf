@@ -240,11 +240,56 @@
     {
       "id": "markdown-viewer",
       "status": "experimental",
-      "css": ["pwf-document-layout", "pwf-document-nav", "pwf-markdown"],
+      "css": ["pwf-document-layout", "pwf-document-nav", "pwf-markdown", "pwf-markdown__raw"],
       "javascript": "initMarkdownViewers",
       "semantics": "Render allowlisted Markdown into an article inside the application shell and retain a direct source link as the failure fallback.",
       "documentation": "docs/components/markdown-viewer.md#markdown-viewer",
-      "enhancement": "The safe renderer creates DOM nodes without innerHTML and emits pwf:markdown-ready or pwf:markdown-error."
+      "enhancement": "The safe renderer creates DOM nodes without innerHTML and emits pwf:markdown-ready or pwf:markdown-error. createDocumentLinkResolver keeps document links in the viewer; ?raw=true or data-pwf-markdown-raw shows the source unrendered."
+    },
+    {
+      "id": "page-progress",
+      "status": "experimental",
+      "css": ["pwf-app__progress"],
+      "javascript": "initPageProgress",
+      "semantics": "Decorative and hidden from assistive technology.",
+      "documentation": "docs/components/loading.md#loading-bar",
+      "enhancement": "Off with reduced motion or data-pwf-page-progress=\"off\"."
+    },
+    {
+      "id": "preloader",
+      "status": "experimental",
+      "css": ["pwf-preloader", "pwf-preloader__content"],
+      "javascript": "initPreloader",
+      "semantics": "State the status in text with role=\"status\".",
+      "documentation": "docs/components/loading.md#preloader",
+      "enhancement": "CSS delays it and gives it up, so a failed script cannot lock the page."
+    },
+    {
+      "id": "configuration",
+      "status": "experimental",
+      "css": [],
+      "javascript": "loadConfig",
+      "semantics": "The file is public and holds no secrets.",
+      "documentation": "docs/configuration.md#one-file-three-formats",
+      "enhancement": "JSON, INI, or XML with the same meaning; pwf-w reads it in PHP."
+    },
+    {
+      "id": "settings-panel",
+      "status": "experimental",
+      "css": [],
+      "javascript": "initSettingsPanels",
+      "semantics": "Labeled native form controls.",
+      "documentation": "docs/configuration.md#settings-panel",
+      "enhancement": "data-pwf-settings containers load the panel module on demand and show only allowed settings."
+    },
+    {
+      "id": "language",
+      "status": "experimental",
+      "css": [],
+      "javascript": "detectLanguage",
+      "semantics": "Set the document lang to the language shown and give each language option its own lang.",
+      "documentation": "docs/components/language.md#language",
+      "enhancement": "data-pwf-language selects save a choice and reload with ?hl=. translateDocument respects translate=\"no\" and code. pwf-w provides the same negotiation in PHP."
     },
     {
       "id": "showcase-card",

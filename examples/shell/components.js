@@ -1,6 +1,7 @@
 import { initDismissibles, showToast } from '../../dist/pwf.js';
 import { initMediaPlayers } from '../../dist/addons/media-player/media-player.js';
 import './shell.js';
+import { t } from '../i18n/demo.js';
 import { MOTION_GROUPS, clearMotion, playMotion } from '../../dist/addons/motion-library/motion-library.js';
 
 initMediaPlayers(document);
@@ -30,7 +31,7 @@ syncThemePreviews();
 
 document.querySelectorAll('[data-showcase-toast]').forEach((button) => {
   button.addEventListener('click', () => {
-    showToast('Die Benachrichtigung wurde als unabhängiges Modul geladen.');
+    showToast(t('Die Benachrichtigung wurde als unabhängiges Modul geladen.'));
   });
 });
 
@@ -68,7 +69,7 @@ if (fxList && fxTarget) {
     const wrapper = document.createElement('div');
     wrapper.className = 'showcase-motion-group';
     const heading = document.createElement('h3');
-    heading.textContent = group.title;
+    heading.textContent = t(group.title);
     const buttons = document.createElement('div');
     buttons.className = 'pwf-cluster';
     group.effects.forEach((effect) => {
@@ -92,10 +93,10 @@ if (fxList && fxTarget) {
     const start = fxAll.getAttribute('aria-pressed') !== 'true';
     const token = ++run;
     fxAll.setAttribute('aria-pressed', String(start));
-    if (!start) { clearMotion(fxTarget); fxStatus.textContent = 'Angehalten.'; return; }
+    if (!start) { clearMotion(fxTarget); fxStatus.textContent = t('Angehalten.'); return; }
     for (const [index, effect] of effects.entries()) {
       if (token !== run) return;
-      fxStatus.textContent = `${index + 1} von ${effects.length}`;
+      fxStatus.textContent = t('{number} von {total}', { number: index + 1, total: effects.length });
       await play(effect);
       await new Promise((resolve) => window.setTimeout(resolve, 250));
     }

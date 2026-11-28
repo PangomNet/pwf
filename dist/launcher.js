@@ -41,12 +41,20 @@ function prepareItem(link) {
   return item;
 }
 
+const LABELS = Object.freeze({
+  en: { pin: 'Pin {label}', unpin: 'Unpin {label}', pinTitle: 'Pin page', unpinTitle: 'Remove from pinned pages', pinned: '{label} was pinned.', unpinned: '{label} was unpinned.' },
+  de: { pin: '{label} anpinnen', unpin: '{label} lösen', pinTitle: 'Seite anpinnen', unpinTitle: 'Von angepinnten Seiten lösen', pinned: '{label} wurde angepinnt.', unpinned: '{label} wurde gelöst.' }
+});
+
 /**
  * Add pin controls to launcher links. Persistence is opt-in through storage.
  * @param {ParentNode} root
  * @param {{storage?: Storage|null, storageKey?: string}} options
  */
 export function initLaunchers(root = document, options = {}) {
+  const language = String((root.documentElement || root.ownerDocument?.documentElement)?.lang || '').slice(0, 2).toLowerCase();
+  // The page language chooses the built-in wording; options.labels overrides it.
+  const text = { ...(LABELS[language] || LABELS.en), ...options.labels };
   const cleanups = [];
   root.querySelectorAll('[data-pwf-launcher], #shell-launcher').forEach((launcher, launcherIndex) => {
     launcher.setAttribute('data-pwf-launcher', '');
@@ -78,8 +86,8 @@ export function initLaunchers(root = document, options = {}) {
         button?.setAttribute('aria-pressed', String(active));
         if (button) {
           const label = button.dataset.pwfLauncherLabel;
-          button.setAttribute('aria-label', active ? `${label} lösen` : `${label} anpinnen`);
-          button.title = active ? 'Von angepinnten Seiten lösen' : 'Seite anpinnen';
+          button.setAttribute('aria-label', (active ? text.unpin : text.pin).replace('{label}', label));
+          button.title = active ? text.unpinTitle : text.pinTitle;
         }
       });
     };
@@ -94,10 +102,10 @@ export function initLaunchers(root = document, options = {}) {
       const label = button.dataset.pwfLauncherLabel;
       if (pinned.has(id)) {
         pinned.delete(id);
-        status.textContent = `${label} wurde gelöst.`;
+        status.textContent = text.unpinned.replace('{label}', label);
       } else {
         pinned.add(id);
-        status.textContent = `${label} wurde angepinnt.`;
+        status.textContent = text.pinned.replace('{label}', label);
       }
       writePinned(options.storage, key, pinned);
       render();
