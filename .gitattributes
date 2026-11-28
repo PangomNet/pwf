@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Text files use LF everywhere, so builds and tests behave the same on every system.
+* text=auto eol=lf
