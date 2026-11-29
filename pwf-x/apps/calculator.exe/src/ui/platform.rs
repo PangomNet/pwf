@@ -1,5 +1,5 @@
 //! Everything that differs between operating systems, in one place: where the
-//! settings live, the language of the system, and the fonts.
+//! settings live, the language and contrast mode of the system, and the fonts.
 
 use eframe::egui::{FontData, FontDefinitions, FontFamily};
 use std::path::PathBuf;
@@ -27,6 +27,49 @@ pub fn locale() -> String {
         .next()
         .unwrap_or_default()
         .replace('_', "-")
+}
+
+/// The high-contrast mode of Windows: `Some(true)` with a dark window,
+/// `Some(false)` with a light one, `None` while it is off or unknown. It only
+/// reads; other systems are not asked yet.
+pub fn high_contrast() -> Option<bool> {
+    contrast_settings().and_then(|(flags, window)| contrast_scheme(flags, window))
+}
+
+/// From the flags of HIGHCONTRAST and the window color (0x00BBGGRR).
+fn contrast_scheme(flags: u32, window: u32) -> Option<bool> {
+    const ON: u32 = 1;
+    let part = |shift: u32| (window >> shift) & 0xff;
+    let brightness = 299 * part(0) + 587 * part(8) + 114 * part(16);
+    (flags & ON != 0).then_some(brightness < 128_000)
+}
+
+#[cfg(windows)]
+fn contrast_settings() -> Option<(u32, u32)> {
+    #[repr(C)]
+    struct HighContrast {
+        size: u32,
+        flags: u32,
+        scheme: *mut u16,
+    }
+    #[link(name = "user32")]
+    extern "system" {
+        fn SystemParametersInfoW(action: u32, size: u32, data: *mut std::ffi::c_void, update: u32) -> i32;
+        fn GetSysColor(index: i32) -> u32;
+    }
+    const GET_HIGH_CONTRAST: u32 = 0x0042;
+    const WINDOW_COLOR: i32 = 5;
+    let size = std::mem::size_of::<HighContrast>() as u32;
+    let mut data = HighContrast { size, flags: 0, scheme: std::ptr::null_mut() };
+    // SAFETY: the structure has the documented layout and its own size.
+    let read = unsafe { SystemParametersInfoW(GET_HIGH_CONTRAST, size, (&mut data as *mut HighContrast).cast(), 0) };
+    // SAFETY: reading a system color has no preconditions.
+    (read != 0).then(|| (data.flags, unsafe { GetSysColor(WINDOW_COLOR) }))
+}
+
+#[cfg(not(windows))]
+fn contrast_settings() -> Option<(u32, u32)> {
+    None
 }
 
 fn settings_file() -> Option<PathBuf> {
@@ -95,4 +138,24 @@ pub fn fonts(theme: &str) -> FontDefinitions {
     let proportional = fonts.families[&FontFamily::Name(REGULAR.into())].clone();
     fonts.families.insert(FontFamily::Proportional, proportional);
     fonts
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_contrast_mode_follows_the_flag_and_the_window_color() {
+        assert_eq!(contrast_scheme(0, 0x000000), None);
+        assert_eq!(contrast_scheme(1, 0x000000), Some(true));
+        assert_eq!(contrast_scheme(1, 0xffffff), Some(false));
+        assert_eq!(contrast_scheme(0x7f, 0x202020), Some(true));
+    }
+
+    /// Only reads; whatever the computer is set to, Windows must answer.
+    #[cfg(windows)]
+    #[test]
+    fn windows_answers_the_contrast_question() {
+        assert!(contrast_settings().is_some());
+    }
 }

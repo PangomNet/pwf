@@ -83,8 +83,8 @@ Size: one file of 6.0 MB, which needs the Visual C++ runtime
 calculator's package folder holds 19.1 MB, plus framework packages it shares
 with other apps.
 
-The change made after these runs concerns only the keyboard; it was not measured
-again.
+The changes made after these runs, to the keyboard and the contrast mode, were
+not measured again.
 
 ## Five reported failures
 
@@ -114,7 +114,7 @@ Ours is not free of faults. Both are fixed:
 - In the native program, Alt and a digit switched the mode **and typed the
   digit**. We added that fault ourselves, together with the shortcuts, and our
   test missed it because it sent only the key, not the character that comes with
-  it. The test now sends both. The fix has not been tried again on a real window.
+  it. The test now sends both, and the maintainer tried the fix on a real window.
 
 Smaller differences remain: our calculation line groups thousands, and dividing
 by zero shows other words and disables other keys.
@@ -147,9 +147,14 @@ One example each gave the same result in both: sin 30° = 0.5; the parabola
 
 The Windows 95 look is a look. The program was built and tried on Windows 10 only.
 
-The native program follows the light or dark setting of Windows. It does **not**
-follow the high-contrast mode of Windows; its High Contrast theme has to be
-chosen by hand. We did not test the Windows calculator in that mode.
+The native program follows the light or dark setting of Windows. At the time of
+the comparison it did **not** follow the high-contrast mode of Windows. We had
+simply forgotten it, and it was a small addition: while the mode is on, the
+program now shows its High Contrast theme, light or dark like the Windows window
+color. It uses the colors of that theme, not the contrast colors chosen in
+Windows. Tests answer the question in place of Windows; **the mode itself has not
+been switched on to try it.** We did not test the Windows calculator in that
+mode either.
 
 ## Linux and macOS
 

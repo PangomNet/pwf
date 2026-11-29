@@ -4,6 +4,8 @@ How the parts are versioned: [docs/versioning.md](docs/versioning.md).
 
 ## Unreleased
 
+- The native calculator shows its High Contrast theme while the high-contrast
+  mode of Windows is on.
 - Native calculator fix: Alt and a digit no longer type the digit when they
   switch the mode.
 - How the native calculator compares with the Windows 10 calculator, with

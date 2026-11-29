@@ -31,6 +31,7 @@ pub const NATIVE: &[(&str, &str, &str)] = &[
     ("themeFull", "Formen übersetzt", "shapes translated"),
     ("themeColors", "nur Farben", "colors only"),
     ("themeNote", "Bei „nur Farben“ übernimmt das Programm die Farben des Themes, aber noch nicht seine Formen und Effekte.", "With \"colors only\" the program takes the theme's colors, but not yet its shapes and effects."),
+    ("systemContrast", "Der Kontrastmodus von Windows ist an: Das Programm zeigt das Theme High Contrast. Deine Auswahl gilt wieder, sobald er aus ist.", "The high-contrast mode of Windows is on: the program shows the High Contrast theme. Your choice returns when it is off."),
     ("about", "Über", "About"),
     ("calendar", "Kalender öffnen", "Open calendar"),
     ("previousMonth", "Voriger Monat", "Previous month"),

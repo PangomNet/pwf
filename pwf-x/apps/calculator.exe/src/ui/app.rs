@@ -93,6 +93,9 @@ pub struct App {
     overlay: Overlay,
     memory_tab: bool,
     system_dark: bool,
+    /// Asks the system for its high-contrast mode; the tests answer themselves.
+    contrast_probe: fn() -> Option<bool>,
+    contrast: Option<bool>,
     skin: Skin,
     applied: Option<(String, String, bool)>,
     flash: Option<(String, Instant)>,
@@ -147,6 +150,8 @@ impl App {
             overlay: Overlay::None,
             memory_tab: false,
             system_dark: false,
+            contrast_probe: platform::high_contrast,
+            contrast: None,
             skin: Skin::build(&theme, "", false),
             applied: None,
             flash: None,
@@ -400,17 +405,23 @@ impl App {
             Scheme::Light => false,
             Scheme::Dark => true,
         };
-        let wanted = (self.theme.clone(), self.variant().to_string(), dark);
+        // The high-contrast mode of the system comes before the chosen theme,
+        // which stays chosen and returns when the mode is off again.
+        self.contrast = (self.contrast_probe)();
+        let wanted = match self.contrast {
+            Some(dark) => ("high-contrast".to_string(), String::new(), dark),
+            None => (self.theme.clone(), self.variant().to_string(), dark),
+        };
         if self.applied.as_ref() == Some(&wanted) {
             return;
         }
         let fonts_change = self.applied.as_ref().is_none_or(|a| a.0 != wanted.0);
-        self.skin = Skin::build(&wanted.0, &wanted.1, dark);
+        self.skin = Skin::build(&wanted.0, &wanted.1, wanted.2);
         if fonts_change {
             ui.ctx().set_fonts(platform::fonts(&wanted.0));
         }
         let visuals = self.skin.visuals();
-        let theme = if dark { egui::Theme::Dark } else { egui::Theme::Light };
+        let theme = if wanted.2 { egui::Theme::Dark } else { egui::Theme::Light };
         ui.ctx().set_theme(theme);
         ui.ctx().set_visuals_of(theme, visuals);
         ui.ctx().all_styles_mut(|style| {
@@ -960,6 +971,9 @@ impl App {
             egui::ScrollArea::vertical().max_height(screen.height() - 100.0).show(ui, |ui| {
                 ui.heading(self.t("settings"));
                 ui.add_space(4.0);
+                if self.contrast.is_some() {
+                    ui.small(self.t("systemContrast"));
+                }
                 let note = |full: bool, app: &App| app.t(if full { "themeFull" } else { "themeColors" });
                 ui.label(self.t("theme"));
                 let current = skin::theme(&self.theme);
@@ -1157,6 +1171,8 @@ mod tests {
         fn open(mode: &str, size: [f32; 2]) -> Window {
             let options = Options { mode: Some(mode.into()), lang: Some("de".into()), theme: Some("standard".into()), scheme: Some("dark".into()), portable: true, ..Options::default() };
             let mut window = Window { context: egui::Context::default(), app: App::new(options), size: Vec2::new(size[0], size[1]), time: 0.0 };
+            // The tests must not depend on how this computer is set up.
+            window.app.contrast_probe = || None;
             for _ in 0..4 {
                 window.send(Vec::new());
             }
@@ -1266,6 +1282,26 @@ mod tests {
             window.type_text("5+3=");
             assert_eq!(window.display(), "8");
         }
+    }
+
+    #[test]
+    fn the_contrast_mode_of_the_system_comes_before_the_chosen_theme() {
+        let mut window = Window::open("standard", [400.0, 700.0]);
+        let shown = |window: &Window| window.app.applied.clone().map(|a| (a.0, a.2)).expect("a theme");
+        window.app.theme = "chunky-90s".into();
+        window.send(Vec::new());
+        for dark in [true, false] {
+            window.app.contrast_probe = if dark { || Some(true) } else { || Some(false) };
+            window.send(Vec::new());
+            assert_eq!(shown(&window), ("high-contrast".to_string(), dark));
+            assert_eq!(window.app.skin.dark, dark);
+            assert_eq!(window.app.theme, "chunky-90s", "the choice is kept");
+        }
+        window.click("bar-settings");
+        window.app.overlay = Overlay::None;
+        window.app.contrast_probe = || None;
+        window.send(Vec::new());
+        assert_eq!(shown(&window).0, "chunky-90s");
     }
 
     #[test]

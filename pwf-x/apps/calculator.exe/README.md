@@ -54,6 +54,12 @@ graphing, date calculation, and the twelve converters; history and memory;
 keyboard and clipboard; German and English; all 26 PWF themes with their
 variants, light, dark, or as the system.
 
+While the high-contrast mode of Windows is on, the program shows the High
+Contrast theme, light or dark like the Windows window color; the chosen theme
+returns afterwards. It uses the theme's colors, not those chosen in Windows. The
+mode is read whenever the window is drawn. This has been tested with answers
+given by the tests, not by switching the mode in Windows.
+
 ## What does not work yet, and why
 
 | Missing | Why |
