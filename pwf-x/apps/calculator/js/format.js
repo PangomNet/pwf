@@ -97,3 +97,61 @@ export function readNumber(text, separators) {
   }
   return null;
 }
+
+/** The signs people write for the four operations. */
+const PASTED_SIGNS = {
+  '+': 'plus', '-': 'minus', '−': 'minus', '–': 'minus', '*': 'multiply', '×': 'multiply', x: 'multiply', X: 'multiply',
+  '•': 'multiply', '·': 'multiply', '⋅': 'multiply', '/': 'divide', '÷': 'divide', ':': 'divide'
+};
+const PASTED_NUMBER = /^\d(?:[\d.,'\u00a0\u202f]|\s(?=\d))*(?:[eE][+-]?\d+)?/;
+const MAX_PASTE = 200;
+
+/**
+ * Read a calculation from the clipboard, such as "80×40" or "(2 + 3) : 5 =".
+ * Everything is checked before a single key is pressed.
+ * @param {{ decimal: string, group: string }} separators
+ * @param {{ parentheses?: boolean }} [options]
+ * @returns {Array<{ number: string }|{ key: string }>|null} null when the text
+ *   is not a calculation of numbers, the four operations, and parentheses
+ */
+export function readExpression(text, separators, { parentheses = false } = {}) {
+  let rest = String(text).trim();
+  if (!rest || rest.length > MAX_PASTE) return null;
+  const steps = [];
+  let expectsNumber = true;
+  let depth = 0;
+  while (rest) {
+    rest = rest.replace(/^\s+/, '');
+    const sign = rest[0];
+    if (expectsNumber) {
+      if (parentheses && sign === '(') {
+        steps.push({ key: 'openParenthesis' });
+        depth += 1;
+        rest = rest.slice(1);
+        continue;
+      }
+      const negative = sign === '-' || sign === '−';
+      const body = (negative ? rest.slice(1) : rest).replace(/^\s+/, '');
+      const found = PASTED_NUMBER.exec(body);
+      const number = found && readNumber(found[0], separators);
+      if (!found || number === null) return null;
+      steps.push({ number: negative ? `-${number}` : number });
+      rest = body.slice(found[0].length);
+      expectsNumber = false;
+    } else if (parentheses && sign === ')') {
+      if (!depth) return null;
+      depth -= 1;
+      steps.push({ key: 'closeParenthesis' });
+      rest = rest.slice(1);
+    } else if (sign === '=' && !rest.slice(1).trim()) {
+      steps.push({ key: 'equals' });
+      rest = '';
+    } else if (Object.hasOwn(PASTED_SIGNS, sign)) {
+      steps.push({ key: PASTED_SIGNS[sign] });
+      rest = rest.slice(1);
+      expectsNumber = true;
+    } else return null;
+  }
+  // A calculation has an operation and does not end in the middle of one.
+  return !expectsNumber && steps.length > 1 ? steps : null;
+}

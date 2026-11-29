@@ -27,7 +27,9 @@ as `convert-length`.
 
 - **Standard:** the four operations, percent, reciprocal, square, square root,
   sign, CE, C, and backspace. Operations run in the order they are typed
-  (`2 + 3 × 4` is `20`), and `=` repeats the last one.
+  (`2 + 3 × 4` is `20`), and `=` repeats the last one. As in the Windows
+  calculator, an operator that completes a calculation files it in the history
+  (`2 + 3 =` `5`) and the line continues with its result (`5 ×`).
 - **Scientific:** operator precedence and parentheses, powers, roots,
   logarithms, factorials (also of fractions), trigonometric and hyperbolic
   functions with their inverses in degrees, radians, or gradians, π, e, random
@@ -89,7 +91,8 @@ extreme inputs may differ.
 | Ctrl+M, Ctrl+P, Ctrl+Q | store, add to, subtract from memory |
 | Ctrl+R, Ctrl+L | recall, clear memory; **only in the installed window**, because a browser tab needs these keys |
 | Ctrl+H, Ctrl+Shift+D | show, clear the history |
-| Ctrl+C, Ctrl+V | copy, paste |
+| Ctrl+C, Ctrl+V | copy, paste a number or a calculation such as `80×40` or `80:40` (also `x`, `•`, `÷`; parentheses in the scientific mode) |
+| Alt+1 to Alt+5 | standard, scientific, graphing, programmer, date |
 
 Scientific mode: `s` `o` `t` sine, cosine, tangent (with Shift their inverses),
 `(` `)`, `^` or `y` power (`Y` root), `!` factorial, `p` π, `l` log, `n` ln

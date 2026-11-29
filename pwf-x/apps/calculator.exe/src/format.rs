@@ -218,3 +218,117 @@ pub fn read_number(text: &str, s: Separators) -> Option<String> {
     }
     None
 }
+
+/// One step of a pasted calculation.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Pasted {
+    /// With "." as decimal separator.
+    Number(String),
+    Key(&'static str),
+}
+
+impl Pasted {
+    pub fn label(&self) -> &str {
+        match self {
+            Pasted::Number(text) => text,
+            Pasted::Key(key) => key,
+        }
+    }
+}
+
+fn pasted_sign(sign: char) -> Option<&'static str> {
+    Some(match sign {
+        '+' => "plus",
+        '-' | '−' | '–' => "minus",
+        '*' | '×' | 'x' | 'X' | '•' | '·' | '⋅' => "multiply",
+        '/' | '÷' | ':' => "divide",
+        _ => return None,
+    })
+}
+
+/// How many characters at the start form a number: digits with separators,
+/// spaces between digits, and an exponent.
+fn number_length(text: &[char]) -> usize {
+    let digit = |i: usize| text.get(i).is_some_and(char::is_ascii_digit);
+    if !digit(0) {
+        return 0;
+    }
+    let mut end = 1;
+    while end < text.len() {
+        let c = text[end];
+        let part = c.is_ascii_digit() || matches!(c, '.' | ',' | '\'' | '\u{a0}' | '\u{202f}') || (c.is_whitespace() && digit(end + 1));
+        if !part {
+            break;
+        }
+        end += 1;
+    }
+    if matches!(text.get(end), Some('e' | 'E')) {
+        let signed = usize::from(matches!(text.get(end + 1), Some('+' | '-')));
+        if digit(end + 1 + signed) {
+            end += 1 + signed;
+            while digit(end) {
+                end += 1;
+            }
+        }
+    }
+    end
+}
+
+/// Reads a calculation from the clipboard, such as "80×40" or "(2 + 3) : 5 =".
+/// Everything is checked before a single key is pressed.
+pub fn read_expression(text: &str, s: Separators, parentheses: bool) -> Option<Vec<Pasted>> {
+    let characters: Vec<char> = text.trim().chars().collect();
+    if characters.is_empty() || characters.len() > 200 {
+        return None;
+    }
+    let skip = |mut at: usize| {
+        while characters.get(at).is_some_and(|c| c.is_whitespace()) {
+            at += 1;
+        }
+        at
+    };
+    let mut steps = Vec::new();
+    let mut expects_number = true;
+    let mut depth = 0;
+    let mut at = 0;
+    while at < characters.len() {
+        at = skip(at);
+        let sign = *characters.get(at)?;
+        if expects_number {
+            if parentheses && sign == '(' {
+                steps.push(Pasted::Key("openParenthesis"));
+                depth += 1;
+                at += 1;
+                continue;
+            }
+            let negative = sign == '-' || sign == '−';
+            let start = if negative { skip(at + 1) } else { at };
+            let length = number_length(&characters[start.min(characters.len())..]);
+            if length == 0 {
+                return None;
+            }
+            let chunk: String = characters[start..start + length].iter().collect();
+            let number = read_number(&chunk, s)?;
+            steps.push(Pasted::Number(if negative { format!("-{number}") } else { number }));
+            at = start + length;
+            expects_number = false;
+        } else if parentheses && sign == ')' {
+            if depth == 0 {
+                return None;
+            }
+            depth -= 1;
+            steps.push(Pasted::Key("closeParenthesis"));
+            at += 1;
+        } else if sign == '=' && skip(at + 1) >= characters.len() {
+            steps.push(Pasted::Key("equals"));
+            at = characters.len();
+        } else if let Some(key) = pasted_sign(sign) {
+            steps.push(Pasted::Key(key));
+            at += 1;
+            expects_number = true;
+        } else {
+            return None;
+        }
+    }
+    (!expects_number && steps.len() > 1).then_some(steps)
+}

@@ -74,11 +74,26 @@ pub fn from_text(character: char, mode: &str) -> Option<String> {
     Some(plain.into())
 }
 
-/// Keys without a character, and combinations with Ctrl.
+fn mode_shortcut(key: Key) -> Option<&'static str> {
+    Some(match key {
+        Key::Num1 => "mode:standard",
+        Key::Num2 => "mode:scientific",
+        Key::Num3 => "mode:graphing",
+        Key::Num4 => "mode:programmer",
+        Key::Num5 => "mode:date",
+        _ => return None,
+    })
+}
+
+/// Keys without a character, and combinations with Ctrl or Alt.
 pub fn from_key(key: Key, modifiers: Modifiers, mode: &str) -> Option<&'static str> {
     // AltGr reports Control and Alt; its characters come as text.
     if modifiers.alt {
-        return None;
+        if modifiers.ctrl || modifiers.shift {
+            return None;
+        }
+        // Alt and a digit switch the mode, as in the Windows calculator.
+        return mode_shortcut(key);
     }
     if modifiers.ctrl || modifiers.command {
         if modifiers.shift {
@@ -91,12 +106,7 @@ pub fn from_key(key: Key, modifiers: Modifiers, mode: &str) -> Option<&'static s
             Key::R => "memoryRecall",
             Key::L => "memoryClear",
             Key::H => "history",
-            Key::Num1 => "mode:standard",
-            Key::Num2 => "mode:scientific",
-            Key::Num3 => "mode:graphing",
-            Key::Num4 => "mode:programmer",
-            Key::Num5 => "mode:date",
-            _ => return None,
+            _ => return mode_shortcut(key),
         });
     }
     let programmer = mode == "programmer";

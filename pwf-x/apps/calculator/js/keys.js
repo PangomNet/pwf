@@ -20,6 +20,8 @@ const PROGRAMMER = {
   '(': 'openParenthesis', ')': 'closeParenthesis',
   F2: 'wordDword', F3: 'wordWord', F4: 'wordByte', F12: 'wordQword', F5: 'baseHex', F6: 'baseDec', F7: 'baseOct', F8: 'baseBin'
 };
+/** Alt and a digit switch the mode, as in the Windows calculator. */
+const WITH_ALT = { 1: 'mode:standard', 2: 'mode:scientific', 3: 'mode:graphing', 4: 'mode:programmer', 5: 'mode:date' };
 const WITH_CONTROL = { m: 'memoryStore', p: 'memoryAdd', q: 'memorySubtract', h: 'history' };
 /** These would take over reload and the address bar, so only a window of its own uses them. */
 const WINDOW_ONLY = { r: 'memoryRecall', l: 'memoryClear' };
@@ -34,6 +36,7 @@ export function keyAction(event, { ownWindow = false, mode = 'standard' } = {}) 
   // AltGr, used for @ on German keyboards, reports Control and Alt.
   const altGraph = Boolean(event.getModifierState?.('AltGraph')) || Boolean(event.ctrlKey && event.altKey);
   if (!altGraph) {
+    if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && Object.hasOwn(WITH_ALT, event.key)) return WITH_ALT[event.key];
     if (event.altKey || event.metaKey) return null;
     if (event.ctrlKey) {
       const letter = event.key.toLowerCase();

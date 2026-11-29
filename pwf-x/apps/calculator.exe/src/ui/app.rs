@@ -8,7 +8,7 @@ use super::text::{fill, lookup, Lang};
 use super::views::{ConverterState, DateState, GraphState};
 use super::widgets::{bold, button, fitted, grid, regular, Button};
 use calc::converter::CATEGORIES;
-use calc::format::{format_entry, format_expression, format_integer, format_value, read_number, Separators, ENGLISH, GERMAN};
+use calc::format::{format_entry, format_expression, format_integer, format_value, read_expression, read_number, Pasted, Separators, ENGLISH, GERMAN};
 use calc::functions::Angle;
 use calc::machine::{Machine, Value, View};
 use calc::programmer::{Programmer, ShiftMode};
@@ -317,6 +317,15 @@ impl App {
         } else if is_calculator(&self.mode) {
             if let Some(number) = read_number(text, separators) {
                 self.machine_mut().paste(&number);
+            } else if let Some(steps) = read_expression(text, separators, self.mode == "scientific") {
+                for step in steps {
+                    match step {
+                        Pasted::Number(number) => {
+                            self.machine_mut().paste(&number);
+                        }
+                        Pasted::Key(key) => self.press(key),
+                    }
+                }
             }
         }
     }
@@ -345,11 +354,13 @@ impl App {
                         self.overlay = Overlay::None;
                         continue;
                     }
-                    if typing_in_field || self.overlay != Overlay::None {
+                    let Some(name) = keys::from_key(key, modifiers, &self.mode) else { continue };
+                    // Switching the mode works from everywhere, also from a field.
+                    let switching = name.starts_with("mode:");
+                    if (typing_in_field && !switching) || self.overlay != Overlay::None {
                         continue;
                     }
-                    let Some(name) = keys::from_key(key, modifiers, &self.mode) else { continue };
-                    if date_or_graph && !name.starts_with("mode:") {
+                    if date_or_graph && !switching {
                         continue;
                     }
                     // A button reached with Tab keeps Enter for itself.
@@ -1176,6 +1187,72 @@ mod tests {
         fn display(&self) -> String {
             let view = self.app.machine().view();
             self.app.display_text(&view)
+        }
+    }
+
+    /// Five failures reported for the Windows calculator (microsoft/calculator
+    /// #2451, #2447, #2067, #2114, and lost keys after a mode switch).
+    mod reported_failures {
+        use super::*;
+
+        fn paste(window: &mut Window, text: &str) {
+            window.send(vec![Event::Paste(text.to_string())]);
+        }
+
+        #[test]
+        fn implied_multiplication_keeps_the_first_summand() {
+            for keys in ["900+(25)2", "900+(25)*2"] {
+                let mut window = Window::open("scientific", [400.0, 700.0]);
+                window.type_text(keys);
+                window.key(Key::Enter, Modifiers::NONE);
+                assert_eq!(window.display(), "950", "{keys}");
+            }
+        }
+
+        #[test]
+        fn the_keyboard_survives_a_visit_to_the_graphing_mode() {
+            let mut window = Window::open("scientific", [400.0, 700.0]);
+            window.type_text("123");
+            window.key(Key::Num3, Modifiers::ALT);
+            assert_eq!(window.app.mode, "graphing", "Alt+3 opens graphing, as on Windows");
+            window.key(Key::Num2, Modifiers::ALT);
+            assert_eq!(window.app.mode, "scientific", "Alt+2 returns");
+            window.key(Key::Escape, Modifiers::NONE);
+            paste(&mut window, "123");
+            assert_eq!(window.display(), "123", "paste still works");
+            window.type_text("45");
+            assert_eq!(window.display(), "12.345", "digits still work");
+        }
+
+        #[test]
+        fn nested_parentheses_end_at_zero() {
+            let mut window = Window::open("scientific", [400.0, 700.0]);
+            window.type_text("(5+15)-(10*(5-3))");
+            // The value of the parenthesis just closed, then the result.
+            assert_eq!(window.display(), "20");
+            window.key(Key::Enter, Modifiers::NONE);
+            assert_eq!(window.display(), "0");
+        }
+
+        #[test]
+        fn pasted_times_and_divide_signs_calculate() {
+            for mode in ["standard", "scientific"] {
+                for (text, expected) in [("80×40", "3.200"), ("80÷40", "2"), ("80x40", "3.200"), ("80•40", "3.200"), ("80:40", "2")] {
+                    let mut window = Window::open(mode, [400.0, 700.0]);
+                    paste(&mut window, text);
+                    window.key(Key::Enter, Modifiers::NONE);
+                    assert_eq!(window.display(), expected, "{mode} {text}");
+                }
+            }
+        }
+
+        #[test]
+        fn no_key_is_lost_right_after_a_mode_switch() {
+            let mut window = Window::open("standard", [400.0, 700.0]);
+            window.click("bar-modes");
+            window.click("scientific");
+            window.type_text("5+3=");
+            assert_eq!(window.display(), "8");
         }
     }
 

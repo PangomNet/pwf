@@ -8,7 +8,7 @@ import { ACTIONS, SECOND_KEYS, WINDOW_KEYS, trigonometryKey } from '../pwf-x/app
 import { STRINGS } from '../pwf-x/apps/calculator/js/strings.js';
 import { themeCatalog } from '../dist/theme-catalog.js';
 import { createCalculator } from '../pwf-x/apps/calculator/js/engine.js';
-import { SEPARATORS, formatEntry, formatExpression, formatNumber, readNumber } from '../pwf-x/apps/calculator/js/format.js';
+import { SEPARATORS, formatEntry, formatExpression, formatNumber, readExpression, readNumber } from '../pwf-x/apps/calculator/js/format.js';
 import { parse, squareRoot, multiply, subtract } from '../pwf-x/apps/calculator/js/rational.js';
 
 const KEYS = {
@@ -58,9 +58,20 @@ test('the standard mode runs operations in the order they are typed', () => {
   assert.equal(result('2 + 3 * 4 ='), '20');
   const calculator = press('2 + 3 *');
   assert.equal(display(calculator), '5');
-  assert.equal(line(calculator), '2 + 3 ×');
+  assert.equal(line(calculator), '5 ×', 'the completed part makes way for its result');
   assert.equal(result('8 + - 3 ='), '5', 'a second operator replaces the first');
   assert.equal(result('5 + ='), '10');
+});
+
+test('without precedence, each further operator completes a history entry', () => {
+  const entries = (calculator) => calculator.view().history.map((item) => `${formatExpression(item.expression, SEPARATORS.en)} ${formatNumber(item.result, SEPARATORS.en)}`);
+  const chain = press('2 + 3 * 4 =');
+  assert.equal(line(chain), '5 × 4 =');
+  assert.deepEqual(entries(chain), ['5 × 4 = 20', '2 + 3 = 5']);
+  assert.deepEqual(entries(press('1 / 3 * 3 =')), ['0.3333333333333333 × 3 = 1', '1 ÷ 3 = 0.3333333333333333']);
+  assert.deepEqual(entries(press('8 + - * 2')), [], 'changing the operator completes nothing');
+  assert.deepEqual(entries(press('9 + 7 sqr -')), ['9 + sqr(7) = 58']);
+  assert.deepEqual(entries(press('5 / 0 +')), [], 'a failed step leaves no entry');
 });
 
 test('equals repeats the last operation', () => {
@@ -208,7 +219,10 @@ test('the keyboard follows the calculator and leaves browser keys alone', () => 
   assert.equal(key('r', { ctrlKey: true }), null, 'reload stays reload in a tab');
   assert.equal(keyAction({ key: 'r', ctrlKey: true }, { ownWindow: true }), 'memoryRecall');
   for (const other of ['Tab', ' ', 'F5', 'a', 'ArrowLeft', 'constructor']) assert.equal(key(other), null, other);
-  assert.equal(key('1', { altKey: true }), null);
+  assert.equal(key('3', { altKey: true }), 'mode:graphing', 'as on Windows');
+  assert.equal(key('2', { altKey: true }), 'mode:scientific');
+  assert.equal(key('9', { altKey: true }), null);
+  assert.equal(key('f', { altKey: true }), null, 'browser menus keep their keys');
 });
 
 test('every key has an action that its mode understands', async () => {
@@ -383,4 +397,29 @@ test('scientific memory, history, errors, and random numbers', () => {
   assert.equal(shown(science('+ sin ( )', failed)), 'divideByZero');
   assert.equal(shown(science('7', failed)), '7');
   assert.equal(shown(science('2 * ( 3 + 4 ) 5 =')), '70', 'a digit after ")" multiplies');
+});
+
+test('pasted calculations run like typed ones, other text is refused', () => {
+  const run = (text, calculator, parentheses = false) => {
+    const steps = readExpression(text, SEPARATORS.en, { parentheses });
+    if (!steps) return 'refused';
+    for (const step of steps) {
+      if ('number' in step) calculator.paste(step.number);
+      else ACTIONS[step.key](calculator);
+    }
+    ACTIONS.equals(calculator);
+    return display(calculator);
+  };
+  for (const [text, expected] of [['80×40', '3,200'], ['80÷40', '2'], ['80x40', '3,200'], ['80•40', '3,200'], ['80:40', '2'], ['80 * 40', '3,200'], ['-5 + 3', '-2'], ['1,000 − 1', '999']]) {
+    assert.equal(run(text, createCalculator()), expected, text);
+    assert.equal(run(text, createScientificCalculator()), expected, text);
+  }
+  assert.equal(run('(5+15)-(10*(5-3))', createScientificCalculator(), true), '0');
+  assert.equal(run('900+(25)*2', createScientificCalculator(), true), '950');
+  for (const text of ['80×', '×40', '2++2', '(1+2', 'abc', '80', 'alert(1)', '1+2; 3', '2 = 3', '1+'.repeat(150) + '1']) {
+    const steps = readExpression(text, SEPARATORS.en, { parentheses: true });
+    if (text === '(1+2') assert.ok(steps, 'an open parenthesis closes at equals');
+    else assert.equal(steps, null, text);
+  }
+  assert.equal(readExpression('(1+2)*3', SEPARATORS.en), null, 'the standard mode has no parentheses');
 });

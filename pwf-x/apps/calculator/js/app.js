@@ -10,7 +10,7 @@ import { initGraphView } from './graph-view.js';
 import { BASES, createProgrammerCalculator } from './programmer.js';
 import { CATEGORIES } from './units-data.js';
 import { ANGLE_UNITS, createScientificCalculator } from './scientific.js';
-import { SEPARATORS, formatEntry, formatExpression, formatInteger, formatNumber, readNumber } from './format.js';
+import { SEPARATORS, formatEntry, formatExpression, formatInteger, formatNumber, readExpression, readNumber } from './format.js';
 import { keyAction } from './keys.js';
 import { STRINGS } from './strings.js';
 
@@ -418,10 +418,16 @@ document.addEventListener('keydown', (event) => {
     open.forEach((menu) => menu.removeAttribute('open'));
     return;
   }
-  // Date and graph are made of ordinary fields, which keep their keys.
-  if (shownView === 'date' || shownView === 'graph') return;
   const name = keyAction(event, { ownWindow: ownWindow(), mode: shownView === 'converter' ? 'converter' : mode });
   if (!name) return;
+  // Switching the mode works from everywhere.
+  if (name.startsWith('mode:')) {
+    event.preventDefault();
+    chooseMode(name.slice(5));
+    return;
+  }
+  // Date and graph are made of ordinary fields, which keep their keys.
+  if (shownView === 'date' || shownView === 'graph') return;
   const focused = event.target;
   if (focused.closest?.('select, input, textarea')) return;
   if (event.key === 'Enter') {
@@ -464,6 +470,17 @@ document.addEventListener('paste', (event) => {
   // The programmer mode reads whole numbers in its current base.
   const number = mode === 'programmer' && shownView === 'calculator' ? clipboard : readNumber(clipboard, separators);
   const target = shownView === 'converter' ? otherView('converter') : calculator;
+  if (number === null && shownView === 'calculator' && mode !== 'programmer') {
+    const steps = readExpression(clipboard, separators, { parentheses: mode === 'scientific' });
+    if (steps) {
+      for (const step of steps) {
+        if ('number' in step) calculator.paste(step.number);
+        else if (!calculator.view().error || step.key === 'equals') ACTIONS[step.key](calculator);
+      }
+      render();
+      return;
+    }
+  }
   if (number === null || !target.paste(number)) {
     announce(t('pasteFailed'));
     return;

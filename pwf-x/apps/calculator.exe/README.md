@@ -38,13 +38,14 @@ web version work through long lists of cases and writes down its results;
 | --- | --- |
 | 3708 key sequences, 126,831 key presses | after **every** press: display, calculation line, memory, history, open parentheses; standard, scientific, programmer |
 | 3121 conversions | every unit into every other, with the extra results |
-| 6036 | date differences, adding and subtracting dates, pasted numbers |
+| 9086 | date differences, adding and subtracting dates, pasted numbers and calculations |
 | 48 equations | accepted or refused, and values at ten points (floating point, within 1e-12) |
 
 Writing these cases found one crash in the web version, which is fixed in both.
 
 **This shows that the native and the web version agree. It does not show that
-either agrees with the Windows calculator.** That comparison has not been made.
+either agrees with the Windows calculator.** Only a few calculations have been
+compared with it by hand; that is no systematic comparison.
 
 ## What works
 
@@ -94,8 +95,9 @@ development computer, other Windows versions, and other computers.
 
 ## Speed and resources
 
-**No comparison with the Windows calculator has been measured yet.** Nothing here
-claims that this program is faster or uses less memory.
+A first comparison with the Windows 10 calculator was measured on one computer;
+its results are not published here. This page does not claim that the program is
+faster or uses less memory.
 
 ## Parts
 

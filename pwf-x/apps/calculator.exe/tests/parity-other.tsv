@@ -6034,3 +6034,3053 @@ read	de	5.	-
 read	en	5.	-
 read	de	1'000	1000
 read	en	1'000	1000
+expression	de	80×40	80 multiply 40
+expression	en+	80×40	80 multiply 40
+expression	de	80÷40	80 divide 40
+expression	en+	80÷40	80 divide 40
+expression	de	80x40	80 multiply 40
+expression	en+	80x40	80 multiply 40
+expression	de	80•40	80 multiply 40
+expression	en+	80•40	80 multiply 40
+expression	de	80:40	80 divide 40
+expression	en+	80:40	80 divide 40
+expression	de	80 * 40	80 multiply 40
+expression	en+	80 * 40	80 multiply 40
+expression	de	-5 + 3	-5 plus 3
+expression	en+	-5 + 3	-5 plus 3
+expression	de	1.000,5 − 1	1000.5 minus 1
+expression	en+	1.000,5 − 1	1000.5 minus 1
+expression	de	(5+15)-(10*(5-3))	-
+expression	en+	(5+15)-(10*(5-3))	openParenthesis 5 plus 15 closeParenthesis minus openParenthesis 10 multiply openParenthesis 5 minus 3 closeParenthesis closeParenthesis
+expression	de	900+(25)*2	-
+expression	en+	900+(25)*2	900 plus openParenthesis 25 closeParenthesis multiply 2
+expression	de	(1+2	-
+expression	en+	(1+2	openParenthesis 1 plus 2
+expression	de	80×	-
+expression	en+	80×	-
+expression	de	×40	-
+expression	en+	×40	-
+expression	de	2++2	-
+expression	en+	2++2	-
+expression	de	abc	-
+expression	en+	abc	-
+expression	de	80	-
+expression	en+	80	-
+expression	de	2 = 3	-
+expression	en+	2 = 3	-
+expression	de	1 + 2 =	1 plus 2 equals
+expression	en+	1 + 2 =	1 plus 2 equals
+expression	de	12 000 x 2	12000 multiply 2
+expression	en+	12 000 x 2	12000 multiply 2
+expression	de	1e5/2	1e5 divide 2
+expression	en+	1e5/2	1e5 divide 2
+expression	de	)1+2	-
+expression	en+	)1+2	-
+expression	de	1+(-2)	-
+expression	en+	1+(-2)	1 plus openParenthesis -2 closeParenthesis
+expression	de	5--3	5 minus -3
+expression	en+	5--3	5 minus -3
+expression	de	1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	-
+expression	en+	1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1	-
+expression	de		-
+expression	en+		-
+expression	de	3.5−−251	3.5 minus -251
+expression	en+	3.5−−251	3.5 minus -251
+expression	de	•1,51−1,5×=−x	-
+expression	en+	•1,51−1,5×=−x	-
+expression	de	:*x+1+252	-
+expression	en+	:*x+1+252	-
+expression	de	÷)1,5×	-
+expression	en+	÷)1,5×	-
+expression	de	1/	-
+expression	en+	1/	-
+expression	de	−*	-
+expression	en+	−*	-
+expression	de	:x÷:/1	-
+expression	en+	:x÷:/1	-
+expression	de	*3.5-1.000251 -2	-
+expression	en+	*3.5-1.000251 -2	-
+expression	de	−x÷•a 11.000(	-
+expression	en+	−x÷•a 11.000(	-
+expression	de	*×1.000-2	-
+expression	en+	*×1.000-2	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	1•=x+ (1.0003.5	-
+expression	en+	1•=x+ (1.0003.5	-
+expression	de	×a:	-
+expression	en+	×a:	-
+expression	de	−	-
+expression	en+	−	-
+expression	de	×+25+1.000=a×)	-
+expression	en+	×+25+1.000=a×)	-
+expression	de	:÷(:a3.53.51.000:	-
+expression	en+	:÷(:a3.53.51.000:	-
+expression	de	× ÷•:	-
+expression	en+	× ÷•:	-
+expression	de	a•=a1.000+:3.5	-
+expression	en+	a•=a1.000+:3.5	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	)3.5/)-1−	-
+expression	en+	)3.5/)-1−	-
+expression	de	−×1.000 	-
+expression	en+	−×1.000 	-
+expression	de	×/ =	-
+expression	en+	×/ =	-
+expression	de	−×÷3.5•=	-
+expression	en+	−×÷3.5•=	-
+expression	de	251,5 −1**x	-
+expression	en+	251,5 −1**x	-
+expression	de	=+2	-
+expression	en+	=+2	-
+expression	de	*:	-
+expression	en+	*:	-
+expression	de	(*	-
+expression	en+	(*	-
+expression	de	/+2a1,5	-
+expression	en+	/+2a1,5	-
+expression	de	 1.0001,53.5−×•:2	-
+expression	en+	 1.0001,53.5−×•:2	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	 1,5::×2	-
+expression	en+	 1,5::×2	-
+expression	de	25 ÷2= 	25 divide 2 equals
+expression	en+	25 ÷2= 	25 divide 2 equals
+expression	de	-*3.51.0001=1.000×:	-
+expression	en+	-*3.51.0001=1.000×:	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	x)	-
+expression	en+	x)	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	a×+25=1(((	-
+expression	en+	a×+25=1(((	-
+expression	de	a	-
+expression	en+	a	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	1.0001+÷/=252-	-
+expression	en+	1.0001+÷/=252-	-
+expression	de	×251,5−-3.5*	-
+expression	en+	×251,5−-3.5*	-
+expression	de	×((: 2:3.5)	-
+expression	en+	×((: 2:3.5)	-
+expression	de	a×x=:1,5/	-
+expression	en+	a×x=:1,5/	-
+expression	de	=:−251.000)a+	-
+expression	en+	=:−251.000)a+	-
+expression	de	1*1.000	1 multiply 1000
+expression	en+	1*1.000	1 multiply 1.000
+expression	de	)×+*1.000×1.000/	-
+expression	en+	)×+*1.000×1.000/	-
+expression	de	x1,5=1,5)	-
+expression	en+	x1,5=1,5)	-
+expression	de	−	-
+expression	en+	−	-
+expression	de	(25÷	-
+expression	en+	(25÷	-
+expression	de	)-xx−	-
+expression	en+	)-xx−	-
+expression	de	 ÷)×:	-
+expression	en+	 ÷)×:	-
+expression	de	:(=(/=	-
+expression	en+	:(=(/=	-
+expression	de	-25•1,5	-25 multiply 1.5
+expression	en+	-25•1,5	-25 multiply 1.5
+expression	de	:1.00025	-
+expression	en+	:1.00025	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	 1,51,53.51.0002=−	-
+expression	en+	 1,51,53.51.0002=−	-
+expression	de	:+/1,5:÷)	-
+expression	en+	:+/1,5:÷)	-
+expression	de	 •÷)×=−	-
+expression	en+	 •÷)×=−	-
+expression	de	x/• 	-
+expression	en+	x/• 	-
+expression	de	12a:25	-
+expression	en+	12a:25	-
+expression	de	a1.000/1.0001.000x+−(	-
+expression	en+	a1.000/1.0001.000x+−(	-
+expression	de	x1:	-
+expression	en+	x1:	-
+expression	de	×−2×)	-
+expression	en+	×−2×)	-
+expression	de	×	-
+expression	en+	×	-
+expression	de	1.000•	-
+expression	en+	1.000•	-
+expression	de	×÷× a(×	-
+expression	en+	×÷× a(×	-
+expression	de	(: ÷×	-
+expression	en+	(: ÷×	-
+expression	de	1,5*3.5•-	-
+expression	en+	1,5*3.5•-	-
+expression	de	(:)a 25a	-
+expression	en+	(:)a 25a	-
+expression	de	)1.0003.5−	-
+expression	en+	)1.0003.5−	-
+expression	de	):-• /*1.000	-
+expression	en+	):-• /*1.000	-
+expression	de	+1.0001,5/	-
+expression	en+	+1.0001,5/	-
+expression	de	)1,5•-3.5ax+	-
+expression	en+	)1,5•-3.5ax+	-
+expression	de	a253.5-1)÷×*	-
+expression	en+	a253.5-1)÷×*	-
+expression	de	a/1 •=×	-
+expression	en+	a/1 •=×	-
+expression	de	1,5•x(-	-
+expression	en+	1,5•x(-	-
+expression	de	(:÷1*=	-
+expression	en+	(:÷1*=	-
+expression	de	1,5:2-	-
+expression	en+	1,5:2-	-
+expression	de	1−	-
+expression	en+	1−	-
+expression	de	3.5−(	-
+expression	en+	3.5−(	-
+expression	de	•-	-
+expression	en+	•-	-
+expression	de	2*	-
+expression	en+	2*	-
+expression	de	/3.51.0001,5	-
+expression	en+	/3.51.0001,5	-
+expression	de	1,5(1.000/3.5	-
+expression	en+	1,5(1.000/3.5	-
+expression	de	+-2 	-
+expression	en+	+-2 	-
+expression	de	÷=+×	-
+expression	en+	÷=+×	-
+expression	de	 x25( (:	-
+expression	en+	 x25( (:	-
+expression	de	• a÷	-
+expression	en+	• a÷	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	/(	-
+expression	en+	/(	-
+expression	de	−25 	-
+expression	en+	−25 	-
+expression	de	÷×	-
+expression	en+	÷×	-
+expression	de	=	-
+expression	en+	=	-
+expression	de	/-÷÷	-
+expression	en+	/-÷÷	-
+expression	de	−*(+*÷3.5÷	-
+expression	en+	−*(+*÷3.5÷	-
+expression	de	:1,5	-
+expression	en+	:1,5	-
+expression	de	1,5×25	1.5 multiply 25
+expression	en+	1,5×25	1.5 multiply 25
+expression	de	1,5:11,5	1.5 divide 11.5
+expression	en+	1,5:11,5	1.5 divide 11.5
+expression	de	-a*×•=2-=	-
+expression	en+	-a*×•=2-=	-
+expression	de	1.0003.5/	-
+expression	en+	1.0003.5/	-
+expression	de	a×/11.000	-
+expression	en+	a×/11.000	-
+expression	de	/(	-
+expression	en+	/(	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	a1÷1.000	-
+expression	en+	a1÷1.000	-
+expression	de	-1.000*)+	-
+expression	en+	-1.000*)+	-
+expression	de	2(	-
+expression	en+	2(	-
+expression	de	-÷	-
+expression	en+	-÷	-
+expression	de	(()25×	-
+expression	en+	(()25×	-
+expression	de	ax÷	-
+expression	en+	ax÷	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	21,51-/	-
+expression	en+	21,51-/	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	÷a=25-=	-
+expression	en+	÷a=25-=	-
+expression	de	a÷ 21.0003.5	-
+expression	en+	a÷ 21.0003.5	-
+expression	de	=*1.000	-
+expression	en+	=*1.000	-
+expression	de	--1a1x:	-
+expression	en+	--1a1x:	-
+expression	de	 -)- (1/1,5	-
+expression	en+	 -)- (1/1,5	-
+expression	de	1,5a3.5(2	-
+expression	en+	1,5a3.5(2	-
+expression	de	2x((= 1.000•1,5	-
+expression	en+	2x((= 1.000•1,5	-
+expression	de	--	-
+expression	en+	--	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	1,5//	-
+expression	en+	1,5//	-
+expression	de	-1+:× 21,5*	-
+expression	en+	-1+:× 21,5*	-
+expression	de	1,5+•25*	-
+expression	en+	1,5+•25*	-
+expression	de	/x1.000 )-1.000•	-
+expression	en+	/x1.000 )-1.000•	-
+expression	de	+:=(•÷	-
+expression	en+	+:=(•÷	-
+expression	de	=253.5•/:	-
+expression	en+	=253.5•/:	-
+expression	de	÷2*1.000-	-
+expression	en+	÷2*1.000-	-
+expression	de	3.522•	-
+expression	en+	3.522•	-
+expression	de	:-25	-
+expression	en+	:-25	-
+expression	de	*3.5a)÷	-
+expression	en+	*3.5a)÷	-
+expression	de	/:1,5((−-	-
+expression	en+	/:1,5((−-	-
+expression	de	/3.5÷×•3.5	-
+expression	en+	/3.5÷×•3.5	-
+expression	de	a+11.00011.000	-
+expression	en+	a+11.00011.000	-
+expression	de	+•-+22−1	-
+expression	en+	+•-+22−1	-
+expression	de	=1x	-
+expression	en+	=1x	-
+expression	de	253.5	-
+expression	en+	253.5	-
+expression	de	)−1)	-
+expression	en+	)−1)	-
+expression	de	1,5+112××1	-
+expression	en+	1,5+112××1	-
+expression	de	1.0001,5=−25	-
+expression	en+	1.0001,5=−25	-
+expression	de	:a**×/ *	-
+expression	en+	:a**×/ *	-
+expression	de	−*	-
+expression	en+	−*	-
+expression	de	a-11x/	-
+expression	en+	a-11x/	-
+expression	de	× 2×3.5	-
+expression	en+	× 2×3.5	-
+expression	de	25 	-
+expression	en+	25 	-
+expression	de	25=:a	-
+expression	en+	25=:a	-
+expression	de	*x +−a−	-
+expression	en+	*x +−a−	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	×=(=x1.000-	-
+expression	en+	×=(=x1.000-	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	a+÷+×•	-
+expression	en+	a+÷+×•	-
+expression	de	::×	-
+expression	en+	::×	-
+expression	de	( 1	-
+expression	en+	( 1	openParenthesis 1
+expression	de	-a/)−+	-
+expression	en+	-a/)−+	-
+expression	de	÷•)+	-
+expression	en+	÷•)+	-
+expression	de	/=	-
+expression	en+	/=	-
+expression	de	1.000•− -x÷1	-
+expression	en+	1.000•− -x÷1	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	 −•1.000+1.000-−−	-
+expression	en+	 −•1.000+1.000-−−	-
+expression	de	1.000::−	-
+expression	en+	1.000::−	-
+expression	de	+1,5−1+-	-
+expression	en+	+1,5−1+-	-
+expression	de	1.000 •1,5÷a1• 	-
+expression	en+	1.000 •1,5÷a1• 	-
+expression	de	11,5:−/25 	-
+expression	en+	11,5:−/25 	-
+expression	de	x/*1•1	-
+expression	en+	x/*1•1	-
+expression	de	25 *×a:•25	-
+expression	en+	25 *×a:•25	-
+expression	de	1,5*•)	-
+expression	en+	1,5*•)	-
+expression	de	− 1(/÷25÷−	-
+expression	en+	− 1(/÷25÷−	-
+expression	de	•*÷:/x:÷	-
+expression	en+	•*÷:/x:÷	-
+expression	de	3.5+	-
+expression	en+	3.5+	-
+expression	de	aa/1,5÷1/•x	-
+expression	en+	aa/1,5÷1/•x	-
+expression	de	2:1	2 divide 1
+expression	en+	2:1	2 divide 1
+expression	de	1=25a	-
+expression	en+	1=25a	-
+expression	de	1-1.0001-× 	-
+expression	en+	1-1.0001-× 	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	+−	-
+expression	en+	+−	-
+expression	de	1,5•x•	-
+expression	en+	1,5•x•	-
+expression	de	 x--	-
+expression	en+	 x--	-
+expression	de	(=+(	-
+expression	en+	(=+(	-
+expression	de	÷+	-
+expression	en+	÷+	-
+expression	de	-+1.0001=1,51.000/	-
+expression	en+	-+1.0001=1,51.000/	-
+expression	de	x1,5-+÷	-
+expression	en+	x1,5-+÷	-
+expression	de	3.5− 	-
+expression	en+	3.5− 	-
+expression	de	÷− /a1)	-
+expression	en+	÷− /a1)	-
+expression	de	•÷	-
+expression	en+	•÷	-
+expression	de	a)/=3.5)1.000:	-
+expression	en+	a)/=3.5)1.000:	-
+expression	de	1.000( a  a:÷	-
+expression	en+	1.000( a  a:÷	-
+expression	de	 ÷	-
+expression	en+	 ÷	-
+expression	de	: *2	-
+expression	en+	: *2	-
+expression	de	(a−=+	-
+expression	en+	(a−=+	-
+expression	de	 1.000÷1,5-x	-
+expression	en+	 1.000÷1,5-x	-
+expression	de	3.5:=*xx21,5	-
+expression	en+	3.5:=*xx21,5	-
+expression	de	*()(	-
+expression	en+	*()(	-
+expression	de	1−1,5	1 minus 1.5
+expression	en+	1−1,5	1 minus 1.5
+expression	de	3.5(=a•):×	-
+expression	en+	3.5(=a•):×	-
+expression	de	21.000*(=1,5× 1,5	-
+expression	en+	21.000*(=1,5× 1,5	-
+expression	de	*)25/1−):3.5	-
+expression	en+	*)25/1−):3.5	-
+expression	de	 −a=	-
+expression	en+	 −a=	-
+expression	de	*−/×/	-
+expression	en+	*−/×/	-
+expression	de	÷:	-
+expression	en+	÷:	-
+expression	de	3.5×23.5	3.5 multiply 23.5
+expression	en+	3.5×23.5	3.5 multiply 23.5
+expression	de	2	-
+expression	en+	2	-
+expression	de	(:x	-
+expression	en+	(:x	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	(*-a×	-
+expression	en+	(*-a×	-
+expression	de	25−	-
+expression	en+	25−	-
+expression	de	1.000÷3.5)/−	-
+expression	en+	1.000÷3.5)/−	-
+expression	de	−3.5	-
+expression	en+	−3.5	-
+expression	de	+1,5 25	-
+expression	en+	+1,5 25	-
+expression	de	 3.5 	-
+expression	en+	 3.5 	-
+expression	de	a÷	-
+expression	en+	a÷	-
+expression	de	-* *)	-
+expression	en+	-* *)	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	1.000/1.0002	1000 divide 1.0002
+expression	en+	1.000/1.0002	1.000 divide 1.0002
+expression	de	 251*(3.5	-
+expression	en+	 251*(3.5	251 multiply openParenthesis 3.5
+expression	de	=)/25-:/×	-
+expression	en+	=)/25-:/×	-
+expression	de	x1+3.5	-
+expression	en+	x1+3.5	-
+expression	de	*=1.0003.5	-
+expression	en+	*=1.0003.5	-
+expression	de	 •÷1.0001,5225:+	-
+expression	en+	 •÷1.0001,5225:+	-
+expression	de	3.5×	-
+expression	en+	3.5×	-
+expression	de	1,5 	-
+expression	en+	1,5 	-
+expression	de	1:−•1+1.0002 	-
+expression	en+	1:−•1+1.0002 	-
+expression	de	=25	-
+expression	en+	=25	-
+expression	de	11.000a**/:÷	-
+expression	en+	11.000a**/:÷	-
+expression	de	÷1:+−	-
+expression	en+	÷1:+−	-
+expression	de	==)÷x	-
+expression	en+	==)÷x	-
+expression	de	= *+ −)1.000	-
+expression	en+	= *+ −)1.000	-
+expression	de	) ×−-:x1,51	-
+expression	en+	) ×−-:x1,51	-
+expression	de	3.5+25÷•	-
+expression	en+	3.5+25÷•	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	3.5:2• (/1.000	-
+expression	en+	3.5:2• (/1.000	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	(1.000-1+:2(x	-
+expression	en+	(1.000-1+:2(x	-
+expression	de	1.000	-
+expression	en+	1.000	-
+expression	de	-(•a−=1,5)3.5	-
+expression	en+	-(•a−=1,5)3.5	-
+expression	de	(25-1,5	-
+expression	en+	(25-1,5	openParenthesis 25 minus 1.5
+expression	de	-=••=	-
+expression	en+	-=••=	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	x1+	-
+expression	en+	x1+	-
+expression	de	a)25+(3.5(	-
+expression	en+	a)25+(3.5(	-
+expression	de	 :	-
+expression	en+	 :	-
+expression	de	1,5=x	-
+expression	en+	1,5=x	-
+expression	de	=:251.0003.5	-
+expression	en+	=:251.0003.5	-
+expression	de	×:a1,5•+-+−	-
+expression	en+	×:a1,5•+-+−	-
+expression	de	•x	-
+expression	en+	•x	-
+expression	de	÷2×a)21,5	-
+expression	en+	÷2×a)21,5	-
+expression	de	1.0001/=1,5*:3.5=	-
+expression	en+	1.0001/=1,5*:3.5=	-
+expression	de	-•=3.5+	-
+expression	en+	-•=3.5+	-
+expression	de	•••×÷x	-
+expression	en+	•••×÷x	-
+expression	de	1.0001.000	-
+expression	en+	1.0001.000	-
+expression	de	 1+1,5	1 plus 1.5
+expression	en+	 1+1,5	1 plus 1.5
+expression	de	−1−1.000	-1 minus 1000
+expression	en+	−1−1.000	-1 minus 1.000
+expression	de	2:2•--	-
+expression	en+	2:2•--	-
+expression	de	2÷1=3.53.5•a	-
+expression	en+	2÷1=3.53.5•a	-
+expression	de	÷+•	-
+expression	en+	÷+•	-
+expression	de	1.000:÷−/(÷1,5	-
+expression	en+	1.000:÷−/(÷1,5	-
+expression	de	×:1,5)÷/1*	-
+expression	en+	×:1,5)÷/1*	-
+expression	de	3.5*x	-
+expression	en+	3.5*x	-
+expression	de	x/	-
+expression	en+	x/	-
+expression	de	×•×25/	-
+expression	en+	×•×25/	-
+expression	de	3.5x(251.0003.5a1,5=	-
+expression	en+	3.5x(251.0003.5a1,5=	-
+expression	de	• a−	-
+expression	en+	• a−	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	x=*1.0001.000x/a	-
+expression	en+	x=*1.0001.000x/a	-
+expression	de	a•	-
+expression	en+	a•	-
+expression	de	1-	-
+expression	en+	1-	-
+expression	de	- −/×	-
+expression	en+	- −/×	-
+expression	de	-x−25	-
+expression	en+	-x−25	-
+expression	de	x2=	-
+expression	en+	x2=	-
+expression	de	÷x21(	-
+expression	en+	÷x21(	-
+expression	de	=1)11//=	-
+expression	en+	=1)11//=	-
+expression	de	1.000)x (-	-
+expression	en+	1.000)x (-	-
+expression	de	-:1,5 25:+/	-
+expression	en+	-:1,5 25:+/	-
+expression	de	2-	-
+expression	en+	2-	-
+expression	de	x•a)=125	-
+expression	en+	x•a)=125	-
+expression	de	=1.000÷x÷2•)-	-
+expression	en+	=1.000÷x÷2•)-	-
+expression	de	252•−3.5(	-
+expression	en+	252•−3.5(	-
+expression	de	2=25/=  xx	-
+expression	en+	2=25/=  xx	-
+expression	de	:3.5)):1.000×a	-
+expression	en+	:3.5)):1.000×a	-
+expression	de	:=	-
+expression	en+	:=	-
+expression	de	2x1,5	2 multiply 1.5
+expression	en+	2x1,5	2 multiply 1.5
+expression	de	2-3.5)+25−3.51,5	-
+expression	en+	2-3.5)+25−3.51,5	-
+expression	de	××-	-
+expression	en+	××-	-
+expression	de	•+×	-
+expression	en+	•+×	-
+expression	de	:x25/-:	-
+expression	en+	:x25/-:	-
+expression	de	−25*1.000	-25 multiply 1000
+expression	en+	−25*1.000	-25 multiply 1.000
+expression	de	×2xx	-
+expression	en+	×2xx	-
+expression	de	•(a	-
+expression	en+	•(a	-
+expression	de	11,5×25•:1.000	-
+expression	en+	11,5×25•:1.000	-
+expression	de	×/a*	-
+expression	en+	×/a*	-
+expression	de	a×/=*-2a	-
+expression	en+	a×/=*-2a	-
+expression	de	×+	-
+expression	en+	×+	-
+expression	de	3.5÷=1.000	-
+expression	en+	3.5÷=1.000	-
+expression	de	*1,5251,5+×1	-
+expression	en+	*1,5251,5+×1	-
+expression	de	3.5 x-	-
+expression	en+	3.5 x-	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	)−()	-
+expression	en+	)−()	-
+expression	de	25)1	-
+expression	en+	25)1	-
+expression	de	=−/++	-
+expression	en+	=−/++	-
+expression	de	*1.000-+1.000a*2/	-
+expression	en+	*1.000-+1.000a*2/	-
+expression	de	x*1×-x2+/	-
+expression	en+	x*1×-x2+/	-
+expression	de	a*	-
+expression	en+	a*	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	x  2=	-
+expression	en+	x  2=	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	/*1.000-1.0002/	-
+expression	en+	/*1.000-1.0002/	-
+expression	de	*1.000	-
+expression	en+	*1.000	-
+expression	de	+x+1.000-	-
+expression	en+	+x+1.000-	-
+expression	de	÷2512×	-
+expression	en+	÷2512×	-
+expression	de	−•1.000×:	-
+expression	en+	−•1.000×:	-
+expression	de	−-	-
+expression	en+	−-	-
+expression	de	3.5*/−−(	-
+expression	en+	3.5*/−−(	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	1+1.000+(: 25	-
+expression	en+	1+1.000+(: 25	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	÷x•1 +*	-
+expression	en+	÷x•1 +*	-
+expression	de	a3.5:*1−=x	-
+expression	en+	a3.5:*1−=x	-
+expression	de	1,5)))2(:=	-
+expression	en+	1,5)))2(:=	-
+expression	de	 (=25÷÷:×	-
+expression	en+	 (=25÷÷:×	-
+expression	de	(1.000•)251: 	-
+expression	en+	(1.000•)251: 	-
+expression	de	x/1	-
+expression	en+	x/1	-
+expression	de	1,51	-
+expression	en+	1,51	-
+expression	de	12)(x):	-
+expression	en+	12)(x):	-
+expression	de	1.000•÷1,51,5−a	-
+expression	en+	1.000•÷1,51,5−a	-
+expression	de	×=	-
+expression	en+	×=	-
+expression	de	−+:-1.0001 •	-
+expression	en+	−+:-1.0001 •	-
+expression	de	+ 	-
+expression	en+	+ 	-
+expression	de	:++x 1.000•a	-
+expression	en+	:++x 1.000•a	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	)×1	-
+expression	en+	)×1	-
+expression	de	−	-
+expression	en+	−	-
+expression	de	-)1.000 	-
+expression	en+	-)1.000 	-
+expression	de	1,53.5x(a3.5•	-
+expression	en+	1,53.5x(a3.5•	-
+expression	de	/1(-1,51.000	-
+expression	en+	/1(-1,51.000	-
+expression	de	-13.5+:1,51,5	-
+expression	en+	-13.5+:1,51,5	-
+expression	de	=(25:25-	-
+expression	en+	=(25:25-	-
+expression	de	- 1	-
+expression	en+	- 1	-
+expression	de	−/÷253.5 /-−	-
+expression	en+	−/÷253.5 /-−	-
+expression	de	23.5÷-a=(	-
+expression	en+	23.5÷-a=(	-
+expression	de	3.5 ÷aa1	-
+expression	en+	3.5 ÷aa1	-
+expression	de	(25 	-
+expression	en+	(25 	openParenthesis 25
+expression	de	25	-
+expression	en+	25	-
+expression	de	+/21,5(/	-
+expression	en+	+/21,5(/	-
+expression	de	-=-1,5=(*/1.000	-
+expression	en+	-=-1,5=(*/1.000	-
+expression	de	= 	-
+expression	en+	= 	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	x+((1,5=÷(	-
+expression	en+	x+((1,5=÷(	-
+expression	de	)=	-
+expression	en+	)=	-
+expression	de	)*=3.5	-
+expression	en+	)*=3.5	-
+expression	de	)×a	-
+expression	en+	)×a	-
+expression	de	253.5*÷	-
+expression	en+	253.5*÷	-
+expression	de	x/-	-
+expression	en+	x/-	-
+expression	de	=1:	-
+expression	en+	=1:	-
+expression	de	÷ 12÷	-
+expression	en+	÷ 12÷	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	2=÷/•÷	-
+expression	en+	2=÷/•÷	-
+expression	de	)3.5a*−	-
+expression	en+	)3.5a*−	-
+expression	de	2)22=/2//	-
+expression	en+	2)22=/2//	-
+expression	de	•1,5	-
+expression	en+	•1,5	-
+expression	de	25+3.5-:3.5/	-
+expression	en+	25+3.5-:3.5/	-
+expression	de	÷1,5 -( 	-
+expression	en+	÷1,5 -( 	-
+expression	de	(a/2	-
+expression	en+	(a/2	-
+expression	de	/2/=	-
+expression	en+	/2/=	-
+expression	de	21,51.000 	-
+expression	en+	21,51.000 	-
+expression	de	11,5:/3.5/	-
+expression	en+	11,5:/3.5/	-
+expression	de	++	-
+expression	en+	++	-
+expression	de	×1,5•251/3.5/	-
+expression	en+	×1,5•251/3.5/	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	(x2x	-
+expression	en+	(x2x	-
+expression	de	a*3.51,525÷+=	-
+expression	en+	a*3.51,525÷+=	-
+expression	de	1,5=a*•/	-
+expression	en+	1,5=a*•/	-
+expression	de	a	-
+expression	en+	a	-
+expression	de	) x2a÷3.52	-
+expression	en+	) x2a÷3.52	-
+expression	de	x251)	-
+expression	en+	x251)	-
+expression	de	+)25(()a÷•	-
+expression	en+	+)25(()a÷•	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	/a	-
+expression	en+	/a	-
+expression	de	(•/x•/	-
+expression	en+	(•/x•/	-
+expression	de	/a1,5	-
+expression	en+	/a1,5	-
+expression	de	÷a11,5	-
+expression	en+	÷a11,5	-
+expression	de	:−225=:	-
+expression	en+	:−225=:	-
+expression	de	(*	-
+expression	en+	(*	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	÷25a*2 (	-
+expression	en+	÷25a*2 (	-
+expression	de	25-25÷=	-
+expression	en+	25-25÷=	-
+expression	de	−/×25	-
+expression	en+	−/×25	-
+expression	de	a:	-
+expression	en+	a:	-
+expression	de	+÷*1,5))=×2	-
+expression	en+	+÷*1,5))=×2	-
+expression	de	 x	-
+expression	en+	 x	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	x+	-
+expression	en+	x+	-
+expression	de	(*	-
+expression	en+	(*	-
+expression	de	+-*	-
+expression	en+	+-*	-
+expression	de	1,5:	-
+expression	en+	1,5:	-
+expression	de	*(2:(+*	-
+expression	en+	*(2:(+*	-
+expression	de	1-)×3.522/	-
+expression	en+	1-)×3.522/	-
+expression	de	2−−−	-
+expression	en+	2−−−	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	25(÷*113.5-	-
+expression	en+	25(÷*113.5-	-
+expression	de	/1.000	-
+expression	en+	/1.000	-
+expression	de	=(*:+÷•	-
+expression	en+	=(*:+÷•	-
+expression	de	/)2	-
+expression	en+	/)2	-
+expression	de	*3.5÷=	-
+expression	en+	*3.5÷=	-
+expression	de	:÷	-
+expression	en+	:÷	-
+expression	de	1,511,5 ×:×)	-
+expression	en+	1,511,5 ×:×)	-
+expression	de	x)*1,5/=x1.000	-
+expression	en+	x)*1,5/=x1.000	-
+expression	de	÷ −	-
+expression	en+	÷ −	-
+expression	de	-)•×	-
+expression	en+	-)•×	-
+expression	de	−=/a 1.000+=25	-
+expression	en+	−=/a 1.000+=25	-
+expression	de	x×1.000:3.5:	-
+expression	en+	x×1.000:3.5:	-
+expression	de	−xx•(	-
+expression	en+	−xx•(	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	•×*1.0001.000÷1251,5	-
+expression	en+	•×*1.0001.000÷1251,5	-
+expression	de	 •×1,51,5//+÷	-
+expression	en+	 •×1,51,5//+÷	-
+expression	de	÷*1,5	-
+expression	en+	÷*1,5	-
+expression	de	-x•−+a	-
+expression	en+	-x•−+a	-
+expression	de	+ (÷)÷)−=	-
+expression	en+	+ (÷)÷)−=	-
+expression	de	3.5+ 	-
+expression	en+	3.5+ 	-
+expression	de	:−÷a	-
+expression	en+	:−÷a	-
+expression	de	25225+225−	-
+expression	en+	25225+225−	-
+expression	de	 ×a)	-
+expression	en+	 ×a)	-
+expression	de	)1.000*÷×x:=	-
+expression	en+	)1.000*÷×x:=	-
+expression	de	1a2x	-
+expression	en+	1a2x	-
+expression	de	*a	-
+expression	en+	*a	-
+expression	de	x×1.000	-
+expression	en+	x×1.000	-
+expression	de	÷/	-
+expression	en+	÷/	-
+expression	de	 2÷	-
+expression	en+	 2÷	-
+expression	de	25•×1.000	-
+expression	en+	25•×1.000	-
+expression	de	÷÷•×3.525a3.5	-
+expression	en+	÷÷•×3.525a3.5	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	*3.5 	-
+expression	en+	*3.5 	-
+expression	de	+21.000	-
+expression	en+	+21.000	-
+expression	de	3.5-•21*ax*	-
+expression	en+	3.5-•21*ax*	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	÷−3.51.000×1,5	-
+expression	en+	÷−3.51.000×1,5	-
+expression	de	×	-
+expression	en+	×	-
+expression	de	÷/*()253.5÷*	-
+expression	en+	÷/*()253.5÷*	-
+expression	de	25+/:a1,5:3.5	-
+expression	en+	25+/:a1,5:3.5	-
+expression	de	)×:2+-	-
+expression	en+	)×:2+-	-
+expression	de	+((*3.5:21	-
+expression	en+	+((*3.5:21	-
+expression	de	× 1÷÷÷1,5=	-
+expression	en+	× 1÷÷÷1,5=	-
+expression	de	-−1	-
+expression	en+	-−1	-
+expression	de	25÷1,5)3.5•×25-	-
+expression	en+	25÷1,5)3.5•×25-	-
+expression	de	a2*a/*	-
+expression	en+	a2*a/*	-
+expression	de	a:/	-
+expression	en+	a:/	-
+expression	de	 3.5	-
+expression	en+	 3.5	-
+expression	de	/1,5=×	-
+expression	en+	/1,5=×	-
+expression	de	−÷x	-
+expression	en+	−÷x	-
+expression	de	3.5)×/••	-
+expression	en+	3.5)×/••	-
+expression	de	*a−	-
+expression	en+	*a−	-
+expression	de	÷ a−	-
+expression	en+	÷ a−	-
+expression	de	 (:	-
+expression	en+	 (:	-
+expression	de	)  x	-
+expression	en+	)  x	-
+expression	de	×-+-÷:-÷+	-
+expression	en+	×-+-÷:-÷+	-
+expression	de	x÷−21,5(	-
+expression	en+	x÷−21,5(	-
+expression	de	÷ a1,5	-
+expression	en+	÷ a1,5	-
+expression	de	/)•1:1.000	-
+expression	en+	/)•1:1.000	-
+expression	de	 ÷*)−-	-
+expression	en+	 ÷*)−-	-
+expression	de	(•1/*(	-
+expression	en+	(•1/*(	-
+expression	de	×1.000	-
+expression	en+	×1.000	-
+expression	de	1.000:xa−25	-
+expression	en+	1.000:xa−25	-
+expression	de	=1,5a	-
+expression	en+	=1,5a	-
+expression	de	×225	-
+expression	en+	×225	-
+expression	de	−2x 2*	-
+expression	en+	−2x 2*	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	•1.000125÷-1.0001.000	-
+expression	en+	•1.000125÷-1.0001.000	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	25-(1−1,5x	-
+expression	en+	25-(1−1,5x	-
+expression	de	-/	-
+expression	en+	-/	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	=a÷12a=)	-
+expression	en+	=a÷12a=)	-
+expression	de	÷−=÷1	-
+expression	en+	÷−=÷1	-
+expression	de	×	-
+expression	en+	×	-
+expression	de	-2•	-
+expression	en+	-2•	-
+expression	de	1,5 	-
+expression	en+	1,5 	-
+expression	de	x251:*	-
+expression	en+	x251:*	-
+expression	de	25÷(×/	-
+expression	en+	25÷(×/	-
+expression	de	a−	-
+expression	en+	a−	-
+expression	de	2×•((	-
+expression	en+	2×•((	-
+expression	de	122/:11(−	-
+expression	en+	122/:11(−	-
+expression	de	1,51/	-
+expression	en+	1,51/	-
+expression	de	=1.000	-
+expression	en+	=1.000	-
+expression	de	−=3.5•=××+	-
+expression	en+	−=3.5•=××+	-
+expression	de	+÷ x2÷	-
+expression	en+	+÷ x2÷	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	×1,5	-
+expression	en+	×1,5	-
+expression	de	25•+−3.51(−	-
+expression	en+	25•+−3.51(−	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	:+•-	-
+expression	en+	:+•-	-
+expression	de	--	-
+expression	en+	--	-
+expression	de	x÷: /	-
+expression	en+	x÷: /	-
+expression	de	))=)*•1.00025−	-
+expression	en+	))=)*•1.00025−	-
+expression	de	1•a•+	-
+expression	en+	1•a•+	-
+expression	de	2x	-
+expression	en+	2x	-
+expression	de	−+:3.5-:	-
+expression	en+	−+:3.5-:	-
+expression	de	:•−12522-	-
+expression	en+	:•−12522-	-
+expression	de	)/3.5*2-3.5 2	-
+expression	en+	)/3.5*2-3.5 2	-
+expression	de	-(2-x*•	-
+expression	en+	-(2-x*•	-
+expression	de	/÷*1 ××:/	-
+expression	en+	/÷*1 ××:/	-
+expression	de	=:÷	-
+expression	en+	=:÷	-
+expression	de	125	-
+expression	en+	125	-
+expression	de	25 	-
+expression	en+	25 	-
+expression	de	1÷•*•×-•a	-
+expression	en+	1÷•*•×-•a	-
+expression	de	( 1,5x−1.0001 1.000	-
+expression	en+	( 1,5x−1.0001 1.000	-
+expression	de	1,5•	-
+expression	en+	1,5•	-
+expression	de	21.000	-
+expression	en+	21.000	-
+expression	de	÷/−/(×*:=	-
+expression	en+	÷/−/(×*:=	-
+expression	de	1.000/x3.525•	-
+expression	en+	1.000/x3.525•	-
+expression	de	-•x×2(3.5	-
+expression	en+	-•x×2(3.5	-
+expression	de	−	-
+expression	en+	−	-
+expression	de	x•+=25	-
+expression	en+	x•+=25	-
+expression	de	=+÷:225=	-
+expression	en+	=+÷:225=	-
+expression	de	-•1.000÷:- 	-
+expression	en+	-•1.000÷:- 	-
+expression	de	/÷/-1.000-1.000=	-
+expression	en+	/÷/-1.000-1.000=	-
+expression	de	x:)a/-	-
+expression	en+	x:)a/-	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	÷	-
+expression	en+	÷	-
+expression	de	× 	-
+expression	en+	× 	-
+expression	de	-(21)*	-
+expression	en+	-(21)*	-
+expression	de	1.000(•21,5 3.5a	-
+expression	en+	1.000(•21,5 3.5a	-
+expression	de	+ −	-
+expression	en+	+ −	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	-2•a/−/	-
+expression	en+	-2•a/−/	-
+expression	de	=)××3.5x25	-
+expression	en+	=)××3.5x25	-
+expression	de	1,5×3.5:×25x− 	-
+expression	en+	1,5×3.5:×25x− 	-
+expression	de	3.5*+)1.000	-
+expression	en+	3.5*+)1.000	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	×1.000	-
+expression	en+	×1.000	-
+expression	de	/+	-
+expression	en+	/+	-
+expression	de	/x-3.5  /1.0001.000	-
+expression	en+	/x-3.5  /1.0001.000	-
+expression	de	1,5a/	-
+expression	en+	1,5a/	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	+==* 	-
+expression	en+	+==* 	-
+expression	de	:×1,53.5 3.5	-
+expression	en+	:×1,53.5 3.5	-
+expression	de	:1.0003.5	-
+expression	en+	:1.0003.5	-
+expression	de	)25+a÷•−	-
+expression	en+	)25+a÷•−	-
+expression	de	1.0003.5)2•+•	-
+expression	en+	1.0003.5)2•+•	-
+expression	de	•252•	-
+expression	en+	•252•	-
+expression	de	xa=(1-251.000	-
+expression	en+	xa=(1-251.000	-
+expression	de	251.000(*•×÷	-
+expression	en+	251.000(*•×÷	-
+expression	de	--	-
+expression	en+	--	-
+expression	de	a25-÷	-
+expression	en+	a25-÷	-
+expression	de	=/−(×1-)•	-
+expression	en+	=/−(×1-)•	-
+expression	de	25•25/1.000	25 multiply 25 divide 1000
+expression	en+	25•25/1.000	25 multiply 25 divide 1.000
+expression	de	((-25=x−25−	-
+expression	en+	((-25=x−25−	-
+expression	de	=1×1.000/(	-
+expression	en+	=1×1.000/(	-
+expression	de	/2•25x	-
+expression	en+	/2•25x	-
+expression	de	3.51,5	-
+expression	en+	3.51,5	-
+expression	de	−−)−-a×+	-
+expression	en+	−−)−-a×+	-
+expression	de	•x-1.0002x=25	-
+expression	en+	•x-1.0002x=25	-
+expression	de	**2× 1-	-
+expression	en+	**2× 1-	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	(x1,5•x1.000	-
+expression	en+	(x1,5•x1.000	-
+expression	de	−25−	-
+expression	en+	−25−	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	÷--/1==-=	-
+expression	en+	÷--/1==-=	-
+expression	de	−2a)(	-
+expression	en+	−2a)(	-
+expression	de	÷:/	-
+expression	en+	÷:/	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	=	-
+expression	en+	=	-
+expression	de	/+ 11	-
+expression	en+	/+ 11	-
+expression	de	::1.0001)−a11	-
+expression	en+	::1.0001)−a11	-
+expression	de	3.5−−*x3.5=×	-
+expression	en+	3.5−−*x3.5=×	-
+expression	de	://1,5)(	-
+expression	en+	://1,5)(	-
+expression	de	- x(a3.5 	-
+expression	en+	- x(a3.5 	-
+expression	de	×* ×	-
+expression	en+	×* ×	-
+expression	de	1.000	-
+expression	en+	1.000	-
+expression	de	1−=*a  1,5	-
+expression	en+	1−=*a  1,5	-
+expression	de	3.5a 1.000:2: 	-
+expression	en+	3.5a 1.000:2: 	-
+expression	de	÷2×)):x•−	-
+expression	en+	÷2×)):x•−	-
+expression	de	):-://	-
+expression	en+	):-://	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	1.0001,5××- -•)	-
+expression	en+	1.0001,5××- -•)	-
+expression	de	1,5a:-×	-
+expression	en+	1,5a:-×	-
+expression	de	=/	-
+expression	en+	=/	-
+expression	de	3.5×:	-
+expression	en+	3.5×:	-
+expression	de	)/−×	-
+expression	en+	)/−×	-
+expression	de	)1,5÷1x=1.000− 	-
+expression	en+	)1,5÷1x=1.000− 	-
+expression	de	(a÷+x/	-
+expression	en+	(a÷+x/	-
+expression	de	x)x*×1.0003.5/1	-
+expression	en+	x)x*×1.0003.5/1	-
+expression	de	-1.000•21,5:÷÷	-
+expression	en+	-1.000•21,5:÷÷	-
+expression	de	x:a=/1	-
+expression	en+	x:a=/1	-
+expression	de	2−=÷+	-
+expression	en+	2−=÷+	-
+expression	de	2×*	-
+expression	en+	2×*	-
+expression	de	a/3.52:/11,5	-
+expression	en+	a/3.52:/11,5	-
+expression	de	11.000•a÷:	-
+expression	en+	11.000•a÷:	-
+expression	de	251a =(	-
+expression	en+	251a =(	-
+expression	de	3.51.000125×	-
+expression	en+	3.51.000125×	-
+expression	de	1=2	-
+expression	en+	1=2	-
+expression	de	1,5(	-
+expression	en+	1,5(	-
+expression	de	xa:=--(	-
+expression	en+	xa:=--(	-
+expression	de	1,5()×3.5a)25	-
+expression	en+	1,5()×3.5a)25	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	×)+25×−	-
+expression	en+	×)+25×−	-
+expression	de	×*1.000	-
+expression	en+	×*1.000	-
+expression	de	1.000•25)+ −3.5	-
+expression	en+	1.000•25)+ −3.5	-
+expression	de	/)2•	-
+expression	en+	/)2•	-
+expression	de	25• ×*1=	-
+expression	en+	25• ×*1=	-
+expression	de	−*x÷(1)	-
+expression	en+	−*x÷(1)	-
+expression	de	)=×= a	-
+expression	en+	)=×= a	-
+expression	de	(3.5	-
+expression	en+	(3.5	openParenthesis 3.5
+expression	de	1.000+:=-3.5	-
+expression	en+	1.000+:=-3.5	-
+expression	de	(/×/*	-
+expression	en+	(/×/*	-
+expression	de	-(÷+1.000•−	-
+expression	en+	-(÷+1.000•−	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	(213.5x =-	-
+expression	en+	(213.5x =-	-
+expression	de	/•1.000	-
+expression	en+	/•1.000	-
+expression	de	×)-25x1=	-
+expression	en+	×)-25x1=	-
+expression	de	 111:25	111 divide 25
+expression	en+	 111:25	111 divide 25
+expression	de	a)==a2−:	-
+expression	en+	a)==a2−:	-
+expression	de	:-	-
+expression	en+	:-	-
+expression	de	−251.000	-
+expression	en+	−251.000	-
+expression	de	−2=÷	-
+expression	en+	−2=÷	-
+expression	de	)••=a•1-	-
+expression	en+	)••=a•1-	-
+expression	de	 (2-x-*a×	-
+expression	en+	 (2-x-*a×	-
+expression	de	(÷•×÷1-− 	-
+expression	en+	(÷•×÷1-− 	-
+expression	de	1.0003.5	-
+expression	en+	1.0003.5	-
+expression	de	÷+*− 1,51,5(	-
+expression	en+	÷+*− 1,51,5(	-
+expression	de	)÷	-
+expression	en+	)÷	-
+expression	de	x1,5-	-
+expression	en+	x1,5-	-
+expression	de	1:12	1 divide 12
+expression	en+	1:12	1 divide 12
+expression	de	a	-
+expression	en+	a	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	−x	-
+expression	en+	−x	-
+expression	de	−)21.000a251,5÷-	-
+expression	en+	−)21.000a251,5÷-	-
+expression	de	(/	-
+expression	en+	(/	-
+expression	de	=(*)x1.000	-
+expression	en+	=(*)x1.000	-
+expression	de	•1,5/1.000−1.000•	-
+expression	en+	•1,5/1.000−1.000•	-
+expression	de	2+1•×25)25	-
+expression	en+	2+1•×25)25	-
+expression	de	21,525*:)=+−	-
+expression	en+	21,525*:)=+−	-
+expression	de	=•3.53.52*a×x	-
+expression	en+	=•3.53.52*a×x	-
+expression	de	+2)11.0001,5/(	-
+expression	en+	+2)11.0001,5/(	-
+expression	de	:+2−1,5	-
+expression	en+	:+2−1,5	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	−÷−×:)++−	-
+expression	en+	−÷−×:)++−	-
+expression	de	3.5=:2521,5x= 	-
+expression	en+	3.5=:2521,5x= 	-
+expression	de	25−(1.000	-
+expression	en+	25−(1.000	25 minus openParenthesis 1.000
+expression	de	+*)(	-
+expression	en+	+*)(	-
+expression	de	×25-2a11x	-
+expression	en+	×25-2a11x	-
+expression	de	)3.5/-1.000(	-
+expression	en+	)3.5/-1.000(	-
+expression	de	×x1•1.00025:•	-
+expression	en+	×x1•1.00025:•	-
+expression	de	a3.5×	-
+expression	en+	a3.5×	-
+expression	de	:-(÷/×	-
+expression	en+	:-(÷/×	-
+expression	de	 •3.5×2)1(×	-
+expression	en+	 •3.5×2)1(×	-
+expression	de	((=*×÷	-
+expression	en+	((=*×÷	-
+expression	de	=+/2×	-
+expression	en+	=+/2×	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	==•×:÷	-
+expression	en+	==•×:÷	-
+expression	de	3.5×-	-
+expression	en+	3.5×-	-
+expression	de	3.52x1÷	-
+expression	en+	3.52x1÷	-
+expression	de	+−2x	-
+expression	en+	+−2x	-
+expression	de	=×+x−11.000 	-
+expression	en+	=×+x−11.000 	-
+expression	de	3.5211.000:2	-
+expression	en+	3.5211.000:2	-
+expression	de	1.0003.5	-
+expression	en+	1.0003.5	-
+expression	de	−1.000	-
+expression	en+	−1.000	-
+expression	de	:251.000*	-
+expression	en+	:251.000*	-
+expression	de	: 25+)	-
+expression	en+	: 25+)	-
+expression	de	÷ ::+a•	-
+expression	en+	÷ ::+a•	-
+expression	de	−	-
+expression	en+	−	-
+expression	de	x1==25-a3.5	-
+expression	en+	x1==25-a3.5	-
+expression	de	•-*x+•	-
+expression	en+	•-*x+•	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	=(	-
+expression	en+	=(	-
+expression	de	/1*×	-
+expression	en+	/1*×	-
+expression	de	)=25	-
+expression	en+	)=25	-
+expression	de	•/×a1.000(×21	-
+expression	en+	•/×a1.000(×21	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	•(1,5	-
+expression	en+	•(1,5	-
+expression	de	÷x	-
+expression	en+	÷x	-
+expression	de	− 21,5/*+*	-
+expression	en+	− 21,5/*+*	-
+expression	de	•(x:x/ 	-
+expression	en+	•(x:x/ 	-
+expression	de	(=a=1,5:1×	-
+expression	en+	(=a=1,5:1×	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	-x1×++	-
+expression	en+	-x1×++	-
+expression	de	−/25−÷2=	-
+expression	en+	−/25−÷2=	-
+expression	de	:25)**	-
+expression	en+	:25)**	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	1•2:−•*1	-
+expression	en+	1•2:−•*1	-
+expression	de	2+23.5 	2 plus 23.5
+expression	en+	2+23.5 	2 plus 23.5
+expression	de	1,51.000)	-
+expression	en+	1,51.000)	-
+expression	de	 aa/1.00025×	-
+expression	en+	 aa/1.00025×	-
+expression	de	/1.000x×−−251.000	-
+expression	en+	/1.000x×−−251.000	-
+expression	de	25/xx=:*	-
+expression	en+	25/xx=:*	-
+expression	de	)*(×a)252	-
+expression	en+	)*(×a)252	-
+expression	de	23.51,5÷=:• 	-
+expression	en+	23.51,5÷=:• 	-
+expression	de	(13.5-	-
+expression	en+	(13.5-	-
+expression	de	1.000ax	-
+expression	en+	1.000ax	-
+expression	de	1+3.5/×• 	-
+expression	en+	1+3.5/×• 	-
+expression	de	)× 	-
+expression	en+	)× 	-
+expression	de	 25	-
+expression	en+	 25	-
+expression	de	3.5+(-11	-
+expression	en+	3.5+(-11	3.5 plus openParenthesis -11
+expression	de	−:=	-
+expression	en+	−:=	-
+expression	de	)/=1,525)1=(	-
+expression	en+	)/=1,525)1=(	-
+expression	de	x25*=/−1)x	-
+expression	en+	x25*=/−1)x	-
+expression	de	1.000( (:: +2	-
+expression	en+	1.000( (:: +2	-
+expression	de	a	-
+expression	en+	a	-
+expression	de	+:=*1÷x	-
+expression	en+	+:=*1÷x	-
+expression	de	*=−1.000xa:	-
+expression	en+	*=−1.000xa:	-
+expression	de	*25	-
+expression	en+	*25	-
+expression	de	3.5x=1,5•	-
+expression	en+	3.5x=1,5•	-
+expression	de	)1.000	-
+expression	en+	)1.000	-
+expression	de	-•)×3.53.53.5(1	-
+expression	en+	-•)×3.53.53.5(1	-
+expression	de	•*−  ×x25−	-
+expression	en+	•*−  ×x25−	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	3.5a•(+×	-
+expression	en+	3.5a•(+×	-
+expression	de	- ÷÷ )2(•	-
+expression	en+	- ÷÷ )2(•	-
+expression	de	÷(x	-
+expression	en+	÷(x	-
+expression	de	÷1,5/1.000a	-
+expression	en+	÷1,5/1.000a	-
+expression	de	-1.0001.000•×−/1,5	-
+expression	en+	-1.0001.000•×−/1,5	-
+expression	de	3.5(3.5	-
+expression	en+	3.5(3.5	-
+expression	de	×	-
+expression	en+	×	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	×(-1.000	-
+expression	en+	×(-1.000	-
+expression	de	•*	-
+expression	en+	•*	-
+expression	de	251.000*(a1,5)=*	-
+expression	en+	251.000*(a1,5)=*	-
+expression	de	-3.5	-
+expression	en+	-3.5	-
+expression	de	+•a1(x3.5:	-
+expression	en+	+•a1(x3.5:	-
+expression	de	1.0001,5xx3.5/	-
+expression	en+	1.0001,5xx3.5/	-
+expression	de	*)25	-
+expression	en+	*)25	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	*1	-
+expression	en+	*1	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	•a1	-
+expression	en+	•a1	-
+expression	de	×1.000 +/((÷1	-
+expression	en+	×1.000 +/((÷1	-
+expression	de	13.5:25	13.5 divide 25
+expression	en+	13.5:25	13.5 divide 25
+expression	de	x1+(*21.000	-
+expression	en+	x1+(*21.000	-
+expression	de	aa)	-
+expression	en+	aa)	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	22•×/	-
+expression	en+	22•×/	-
+expression	de	):×	-
+expression	en+	):×	-
+expression	de	((+•25	-
+expression	en+	((+•25	-
+expression	de	=×=×2=/13.5	-
+expression	en+	=×=×2=/13.5	-
+expression	de	−1,51a•25-÷1.000	-
+expression	en+	−1,51a•25-÷1.000	-
+expression	de	=1:-1)	-
+expression	en+	=1:-1)	-
+expression	de	÷1x*x×	-
+expression	en+	÷1x*x×	-
+expression	de	a1,51.0001.00021,5+	-
+expression	en+	a1,51.0001.00021,5+	-
+expression	de	÷252x1=	-
+expression	en+	÷252x1=	-
+expression	de	)3.51.0001,5×÷	-
+expression	en+	)3.51.0001,5×÷	-
+expression	de	/ 	-
+expression	en+	/ 	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	253.5a-a 25/=	-
+expression	en+	253.5a-a 25/=	-
+expression	de	1,5a2-−•-*a	-
+expression	en+	1,5a2-−•-*a	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	25/	-
+expression	en+	25/	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	2−2•	-
+expression	en+	2−2•	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	+×-25-/25	-
+expression	en+	+×-25-/25	-
+expression	de	*2525	-
+expression	en+	*2525	-
+expression	de	*×+÷×3.5 	-
+expression	en+	*×+÷×3.5 	-
+expression	de	-−	-
+expression	en+	-−	-
+expression	de	a-/x-(1.000	-
+expression	en+	a-/x-(1.000	-
+expression	de	)*=x)a==	-
+expression	en+	)*=x)a==	-
+expression	de	1,53.5*1.0001.000	-
+expression	en+	1,53.5*1.0001.000	-
+expression	de	1.000+/1+ x1,5	-
+expression	en+	1.000+/1+ x1,5	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	−=:a2+2x÷	-
+expression	en+	−=:a2+2x÷	-
+expression	de	(x 	-
+expression	en+	(x 	-
+expression	de	−3.5	-
+expression	en+	−3.5	-
+expression	de	)a	-
+expression	en+	)a	-
+expression	de	 ÷251,53.525−=	-
+expression	en+	 ÷251,53.525−=	-
+expression	de	a) a2	-
+expression	en+	a) a2	-
+expression	de	-1+1	-1 plus 1
+expression	en+	-1+1	-1 plus 1
+expression	de	/=)1,5)+a	-
+expression	en+	/=)1,5)+a	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	xa)−•	-
+expression	en+	xa)−•	-
+expression	de	=	-
+expression	en+	=	-
+expression	de	1,51.0001+2+a	-
+expression	en+	1,51.0001+2+a	-
+expression	de	3.51,5+:11,5 	-
+expression	en+	3.51,5+:11,5 	-
+expression	de	•2a(/	-
+expression	en+	•2a(/	-
+expression	de	 =•• =:(a	-
+expression	en+	 =•• =:(a	-
+expression	de	 −•(=+×:+	-
+expression	en+	 −•(=+×:+	-
+expression	de	−1,52-	-
+expression	en+	−1,52-	-
+expression	de	 a3.5*−	-
+expression	en+	 a3.5*−	-
+expression	de	1/×−1.0001:25	-
+expression	en+	1/×−1.0001:25	-
+expression	de	=3.5* •125=•	-
+expression	en+	=3.5* •125=•	-
+expression	de	−1,5•=(3.5a÷	-
+expression	en+	−1,5•=(3.5a÷	-
+expression	de	a/	-
+expression	en+	a/	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	×=1.0001+1,5×	-
+expression	en+	×=1.0001+1,5×	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	÷1.000)-)a/	-
+expression	en+	÷1.000)-)a/	-
+expression	de	-−=	-
+expression	en+	-−=	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	•2-x	-
+expression	en+	•2-x	-
+expression	de	25•(×25a)(	-
+expression	en+	25•(×25a)(	-
+expression	de	3.5×−1=×25÷	-
+expression	en+	3.5×−1=×25÷	-
+expression	de	/:	-
+expression	en+	/:	-
+expression	de	a)	-
+expression	en+	a)	-
+expression	de	 1,51.000*a÷	-
+expression	en+	 1,51.000*a÷	-
+expression	de	-/×1,51.000	-
+expression	en+	-/×1,51.000	-
+expression	de	1,5•x1,5×•3.5(	-
+expression	en+	1,5•x1,5×•3.5(	-
+expression	de	(×	-
+expression	en+	(×	-
+expression	de	/)a1:	-
+expression	en+	/)a1:	-
+expression	de	•25=1.000:	-
+expression	en+	•25=1.000:	-
+expression	de	 1,51.0001,5(25	-
+expression	en+	 1,51.0001,5(25	-
+expression	de	ax)  25	-
+expression	en+	ax)  25	-
+expression	de	÷25-+ *3.5	-
+expression	en+	÷25-+ *3.5	-
+expression	de	÷( a=3.5	-
+expression	en+	÷( a=3.5	-
+expression	de	×	-
+expression	en+	×	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	11.000	-
+expression	en+	11.000	-
+expression	de	)1252/=	-
+expression	en+	)1252/=	-
+expression	de	+:11,51,525 :a	-
+expression	en+	+:11,51,525 :a	-
+expression	de	(÷=13.5=	-
+expression	en+	(÷=13.5=	-
+expression	de	=	-
+expression	en+	=	-
+expression	de	1,5aa=1,5 •*3.5	-
+expression	en+	1,5aa=1,5 •*3.5	-
+expression	de	÷a+2	-
+expression	en+	÷a+2	-
+expression	de	2÷x1.0001(a	-
+expression	en+	2÷x1.0001(a	-
+expression	de	××÷+	-
+expression	en+	××÷+	-
+expression	de	/1•÷	-
+expression	en+	/1•÷	-
+expression	de	3.5x25	3.5 multiply 25
+expression	en+	3.5x25	3.5 multiply 25
+expression	de	-• 2*−	-
+expression	en+	-• 2*−	-
+expression	de	1(−2x	-
+expression	en+	1(−2x	-
+expression	de	a25 × ×−-	-
+expression	en+	a25 × ×−-	-
+expression	de	−×))	-
+expression	en+	−×))	-
+expression	de	1,5-1.000 	1.5 minus 1000
+expression	en+	1,5-1.000 	1.5 minus 1.000
+expression	de	1,5(=×	-
+expression	en+	1,5(=×	-
+expression	de	25 1.0003.51.000	-
+expression	en+	25 1.0003.51.000	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	*−x×÷×	-
+expression	en+	*−x×÷×	-
+expression	de	*=):+1.000	-
+expression	en+	*=):+1.000	-
+expression	de	•3.5(1•x1,51,5 	-
+expression	en+	•3.5(1•x1,51,5 	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	*1-÷-	-
+expression	en+	*1-÷-	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	1.0001,5−	-
+expression	en+	1.0001,5−	-
+expression	de	(=/•3.5=	-
+expression	en+	(=/•3.5=	-
+expression	de	÷)-a/	-
+expression	en+	÷)-a/	-
+expression	de	+−	-
+expression	en+	+−	-
+expression	de	-*	-
+expression	en+	-*	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	 3.5	-
+expression	en+	 3.5	-
+expression	de	:222•	-
+expression	en+	:222•	-
+expression	de	2a/1.000*	-
+expression	en+	2a/1.000*	-
+expression	de	1,51.0001.0002	-
+expression	en+	1,51.0001.0002	-
+expression	de	1.000=25×+1	-
+expression	en+	1.000=25×+1	-
+expression	de	=1.000	-
+expression	en+	=1.000	-
+expression	de	x3.5	-
+expression	en+	x3.5	-
+expression	de	•:1+ 	-
+expression	en+	•:1+ 	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	:/252	-
+expression	en+	:/252	-
+expression	de	-/a+×1,5*1-	-
+expression	en+	-/a+×1,5*1-	-
+expression	de	=×−x=	-
+expression	en+	=×−x=	-
+expression	de	)*	-
+expression	en+	)*	-
+expression	de	3.5)	-
+expression	en+	3.5)	-
+expression	de	2	-
+expression	en+	2	-
+expression	de	(25)1/3.5=a×	-
+expression	en+	(25)1/3.5=a×	-
+expression	de	//3.5aa)•=3.5	-
+expression	en+	//3.5aa)•=3.5	-
+expression	de	)x:−251	-
+expression	en+	)x:−251	-
+expression	de	(−*•1,5x	-
+expression	en+	(−*•1,5x	-
+expression	de	3.5/1.000x	-
+expression	en+	3.5/1.000x	-
+expression	de	−××1,52÷=	-
+expression	en+	−××1,52÷=	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	1.000×251.000•3.5 (	-
+expression	en+	1.000×251.000•3.5 (	-
+expression	de	1-2(2×a=	-
+expression	en+	1-2(2×a=	-
+expression	de	1(÷*− 	-
+expression	en+	1(÷*− 	-
+expression	de	 /:1.000÷:	-
+expression	en+	 /:1.000÷:	-
+expression	de	×xa	-
+expression	en+	×xa	-
+expression	de	(*3.5-1-	-
+expression	en+	(*3.5-1-	-
+expression	de	+× +(	-
+expression	en+	+× +(	-
+expression	de	•=	-
+expression	en+	•=	-
+expression	de	:×*x−	-
+expression	en+	:×*x−	-
+expression	de	2÷+(	-
+expression	en+	2÷+(	-
+expression	de	/1.0001.000÷25=25×÷	-
+expression	en+	/1.0001.000÷25=25×÷	-
+expression	de	(=2a-	-
+expression	en+	(=2a-	-
+expression	de	×2525−−×3.5==	-
+expression	en+	×2525−−×3.5==	-
+expression	de	1.000225 *a	-
+expression	en+	1.000225 *a	-
+expression	de	25+ 	-
+expression	en+	25+ 	-
+expression	de	*÷3.51.000=×-−×	-
+expression	en+	*÷3.51.000=×-−×	-
+expression	de	1,5-/:	-
+expression	en+	1,5-/:	-
+expression	de	:22521,5=	-
+expression	en+	:22521,5=	-
+expression	de	+−:1.000	-
+expression	en+	+−:1.000	-
+expression	de	•3.5	-
+expression	en+	•3.5	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	3.53.5-−×	-
+expression	en+	3.53.5-−×	-
+expression	de	x+ :/1,5+*	-
+expression	en+	x+ :/1,5+*	-
+expression	de	÷/	-
+expression	en+	÷/	-
+expression	de	 1,5=1,5×1.0003.5x	-
+expression	en+	 1,5=1,5×1.0003.5x	-
+expression	de	/22x×(=1.000	-
+expression	en+	/22x×(=1.000	-
+expression	de	1•251.000xx×(	-
+expression	en+	1•251.000xx×(	-
+expression	de	xx÷+1,52+×	-
+expression	en+	xx÷+1,52+×	-
+expression	de	×25 /−×−+	-
+expression	en+	×25 /−×−+	-
+expression	de	−25/x=	-
+expression	en+	−25/x=	-
+expression	de	 ×)÷ 1.000:	-
+expression	en+	 ×)÷ 1.000:	-
+expression	de	×=25+)(1,5	-
+expression	en+	×=25+)(1,5	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	-/= :-1.000•	-
+expression	en+	-/= :-1.000•	-
+expression	de	3.51,5+-/	-
+expression	en+	3.51,5+-/	-
+expression	de	x**3.51.000)	-
+expression	en+	x**3.51.000)	-
+expression	de	*2×25	-
+expression	en+	*2×25	-
+expression	de	3.5x1+:	-
+expression	en+	3.5x1+:	-
+expression	de	2	-
+expression	en+	2	-
+expression	de	*+	-
+expression	en+	*+	-
+expression	de	)	-
+expression	en+	)	-
+expression	de	•1(	-
+expression	en+	•1(	-
+expression	de	 -×:	-
+expression	en+	 -×:	-
+expression	de	x+*1÷*:	-
+expression	en+	x+*1÷*:	-
+expression	de	x(25×3.5	-
+expression	en+	x(25×3.5	-
+expression	de	25÷3.5	25 divide 3.5
+expression	en+	25÷3.5	25 divide 3.5
+expression	de	÷*	-
+expression	en+	÷*	-
+expression	de	1,51−:1,5-	-
+expression	en+	1,51−:1,5-	-
+expression	de	−+:a(	-
+expression	en+	−+:a(	-
+expression	de	x+--(•−a÷	-
+expression	en+	x+--(•−a÷	-
+expression	de	2a1.000	-
+expression	en+	2a1.000	-
+expression	de	×+1,5	-
+expression	en+	×+1,5	-
+expression	de	1.000÷1=	1000 divide 1 equals
+expression	en+	1.000÷1=	1.000 divide 1 equals
+expression	de	÷x/2-)÷	-
+expression	en+	÷x/2-)÷	-
+expression	de	−1,5=1=	-
+expression	en+	−1,5=1=	-
+expression	de	(1,5:=+×x 1.000	-
+expression	en+	(1,5:=+×x 1.000	-
+expression	de	*/=	-
+expression	en+	*/=	-
+expression	de	1a2	-
+expression	en+	1a2	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	/aa*::*3.5	-
+expression	en+	/aa*::*3.5	-
+expression	de	−):-	-
+expression	en+	−):-	-
+expression	de	1,5 −•3.5:•	-
+expression	en+	1,5 −•3.5:•	-
+expression	de	+***1.000-1.000	-
+expression	en+	+***1.000-1.000	-
+expression	de	1,5ax* •/ 1,5	-
+expression	en+	1,5ax* •/ 1,5	-
+expression	de	-1,5•(1:×	-
+expression	en+	-1,5•(1:×	-
+expression	de	13.5−2)1.000252/	-
+expression	en+	13.5−2)1.000252/	-
+expression	de	x=	-
+expression	en+	x=	-
+expression	de	•1.000aa(25÷2+	-
+expression	en+	•1.000aa(25÷2+	-
+expression	de	3.51(3.5/+ 25	-
+expression	en+	3.51(3.5/+ 25	-
+expression	de	**11,5*1,5+•	-
+expression	en+	**11,5*1,5+•	-
+expression	de	×÷:××	-
+expression	en+	×÷:××	-
+expression	de	11.000:2xx*×1,5	-
+expression	en+	11.000:2xx*×1,5	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	252(( 25)•	-
+expression	en+	252(( 25)•	-
+expression	de	25/-	-
+expression	en+	25/-	-
+expression	de	 : /	-
+expression	en+	 : /	-
+expression	de	:+	-
+expression	en+	:+	-
+expression	de	 •−1,5(x=*(	-
+expression	en+	 •−1,5(x=*(	-
+expression	de	3.5a 	-
+expression	en+	3.5a 	-
+expression	de	×=a2 +*-	-
+expression	en+	×=a2 +*-	-
+expression	de	(-:)a-(	-
+expression	en+	(-:)a-(	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	÷•)/x	-
+expression	en+	÷•)/x	-
+expression	de	**-**/1.000•25	-
+expression	en+	**-**/1.000•25	-
+expression	de	a/	-
+expression	en+	a/	-
+expression	de	2÷x1,5÷a3.51.000	-
+expression	en+	2÷x1,5÷a3.51.000	-
+expression	de	−×2•=/÷1.000	-
+expression	en+	−×2•=/÷1.000	-
+expression	de	-×=×- 	-
+expression	en+	-×=×- 	-
+expression	de	•x*)1,5	-
+expression	en+	•x*)1,5	-
+expression	de	25÷	-
+expression	en+	25÷	-
+expression	de	)25a1.000	-
+expression	en+	)25a1.000	-
+expression	de	:1.000	-
+expression	en+	:1.000	-
+expression	de	-3.5-+	-
+expression	en+	-3.5-+	-
+expression	de	21,5	-
+expression	en+	21,5	-
+expression	de	/3.5−+3.5(=−+	-
+expression	en+	/3.5−+3.5(=−+	-
+expression	de	x1,5a1	-
+expression	en+	x1,5a1	-
+expression	de	1,52-	-
+expression	en+	1,52-	-
+expression	de	+−+-2()25	-
+expression	en+	+−+-2()25	-
+expression	de	**3.5•	-
+expression	en+	**3.5•	-
+expression	de	/1:)	-
+expression	en+	/1:)	-
+expression	de	=x:−*	-
+expression	en+	=x:−*	-
+expression	de	a)*21.000•	-
+expression	en+	a)*21.000•	-
+expression	de	1/a1.00023.5:)	-
+expression	en+	1/a1.00023.5:)	-
+expression	de	x1−/122=*	-
+expression	en+	x1−/122=*	-
+expression	de	1.000	-
+expression	en+	1.000	-
+expression	de	x•-÷1/1=	-
+expression	en+	x•-÷1/1=	-
+expression	de	x•÷)1,5(+×	-
+expression	en+	x•÷)1,5(+×	-
+expression	de	( ×*1,5	-
+expression	en+	( ×*1,5	-
+expression	de	/ (×x	-
+expression	en+	/ (×x	-
+expression	de	1,525/1.000x )	-
+expression	en+	1,525/1.000x )	-
+expression	de	1,52/ 	-
+expression	en+	1,52/ 	-
+expression	de	21/	-
+expression	en+	21/	-
+expression	de	 )11:-a+	-
+expression	en+	 )11:-a+	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	1.000+1,5 x1=*1.000	-
+expression	en+	1.000+1,5 x1=*1.000	-
+expression	de	1.000(	-
+expression	en+	1.000(	-
+expression	de	÷-/3.5÷	-
+expression	en+	÷-/3.5÷	-
+expression	de	/+3.5	-
+expression	en+	/+3.5	-
+expression	de	−+1.000÷+×125-	-
+expression	en+	−+1.000÷+×125-	-
+expression	de	*−−1,5*×:25)	-
+expression	en+	*−−1,5*×:25)	-
+expression	de	••	-
+expression	en+	••	-
+expression	de	÷1,51÷÷1,5÷x×	-
+expression	en+	÷1,51÷÷1,5÷x×	-
+expression	de	-1.000=	-1000 equals
+expression	en+	-1.000=	-1.000 equals
+expression	de	2−/	-
+expression	en+	2−/	-
+expression	de	/2-÷	-
+expression	en+	/2-÷	-
+expression	de	=x)=+)+	-
+expression	en+	=x)=+)+	-
+expression	de	+a)25/:1.000−	-
+expression	en+	+a)25/:1.000−	-
+expression	de	()2a−+1	-
+expression	en+	()2a−+1	-
+expression	de	1-+	-
+expression	en+	1-+	-
+expression	de	÷x(/25: 	-
+expression	en+	÷x(/25: 	-
+expression	de	21,5-3.5=	21.5 minus 3.5 equals
+expression	en+	21,5-3.5=	21.5 minus 3.5 equals
+expression	de	(-−−	-
+expression	en+	(-−−	-
+expression	de	:)1(((	-
+expression	en+	:)1(((	-
+expression	de	 ×	-
+expression	en+	 ×	-
+expression	de	1:a	-
+expression	en+	1:a	-
+expression	de	+-	-
+expression	en+	+-	-
+expression	de	223.5×*1,5:/	-
+expression	en+	223.5×*1,5:/	-
+expression	de	1.000+x+3.5a	-
+expression	en+	1.000+x+3.5a	-
+expression	de	*)•−x+•/	-
+expression	en+	*)•−x+•/	-
+expression	de	*3.525x	-
+expression	en+	*3.525x	-
+expression	de	25-/1,5-(-×)	-
+expression	en+	25-/1,5-(-×)	-
+expression	de	1,5:3.5×/25(	-
+expression	en+	1,5:3.5×/25(	-
+expression	de	×3.5)x-÷•*+	-
+expression	en+	×3.5)x-÷•*+	-
+expression	de	:+21	-
+expression	en+	:+21	-
+expression	de	×*-:=1,5−	-
+expression	en+	×*-:=1,5−	-
+expression	de	*•1.000+	-
+expression	en+	*•1.000+	-
+expression	de	3.5-25	3.5 minus 25
+expression	en+	3.5-25	3.5 minus 25
+expression	de	- 1,5+-1.00025−/	-
+expression	en+	- 1,5+-1.00025−/	-
+expression	de	−)*	-
+expression	en+	−)*	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	1.00025+ 25*3.5	1.00025 plus 25 multiply 3.5
+expression	en+	1.00025+ 25*3.5	1.00025 plus 25 multiply 3.5
+expression	de	)1,5x3.525	-
+expression	en+	)1,5x3.525	-
+expression	de	3.5 	-
+expression	en+	3.5 	-
+expression	de	(a1,5	-
+expression	en+	(a1,5	-
+expression	de	:3.5+×+	-
+expression	en+	:3.5+×+	-
+expression	de	2	-
+expression	en+	2	-
+expression	de	×÷	-
+expression	en+	×÷	-
+expression	de	÷=2*x	-
+expression	en+	÷=2*x	-
+expression	de	−:÷/•	-
+expression	en+	−:÷/•	-
+expression	de	3.51a1,5	-
+expression	en+	3.51a1,5	-
+expression	de	- 3.5÷•	-
+expression	en+	- 3.5÷•	-
+expression	de	•25•:1,51*a 	-
+expression	en+	•25•:1,51*a 	-
+expression	de	1.0003.5−(/-)	-
+expression	en+	1.0003.5−(/-)	-
+expression	de	÷a/÷x−)	-
+expression	en+	÷a/÷x−)	-
+expression	de	25a	-
+expression	en+	25a	-
+expression	de	2 ×-25−-x	-
+expression	en+	2 ×-25−-x	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	1,51,5(÷	-
+expression	en+	1,51,5(÷	-
+expression	de	•)+−(1,5	-
+expression	en+	•)+−(1,5	-
+expression	de	−-25+(a•:25	-
+expression	en+	−-25+(a•:25	-
+expression	de	•+251/x-(	-
+expression	en+	•+251/x-(	-
+expression	de	)-÷(	-
+expression	en+	)-÷(	-
+expression	de	*1,5-:=+	-
+expression	en+	*1,5-:=+	-
+expression	de	=: 	-
+expression	en+	=: 	-
+expression	de	•×x :(1,5	-
+expression	en+	•×x :(1,5	-
+expression	de	1×a1.000=(+	-
+expression	en+	1×a1.000=(+	-
+expression	de	1(-125	-
+expression	en+	1(-125	-
+expression	de	25×-	-
+expression	en+	25×-	-
+expression	de	:11/−−x	-
+expression	en+	:11/−−x	-
+expression	de	-/÷+(= 	-
+expression	en+	-/÷+(= 	-
+expression	de	1,51−-=	-
+expression	en+	1,51−-=	-
+expression	de	)25**(•1.000	-
+expression	en+	)25**(•1.000	-
+expression	de	2x	-
+expression	en+	2x	-
+expression	de	x25	-
+expression	en+	x25	-
+expression	de	1,5+	-
+expression	en+	1,5+	-
+expression	de	 +/• )=(	-
+expression	en+	 +/• )=(	-
+expression	de	•+3.5×((	-
+expression	en+	•+3.5×((	-
+expression	de	•-	-
+expression	en+	•-	-
+expression	de	÷	-
+expression	en+	÷	-
+expression	de	=×	-
+expression	en+	=×	-
+expression	de	1,5•)/:÷3.5•	-
+expression	en+	1,5•)/:÷3.5•	-
+expression	de	-−a25=(3.5•=	-
+expression	en+	-−a25=(3.5•=	-
+expression	de	x −(a)	-
+expression	en+	x −(a)	-
+expression	de	-1,5) 	-
+expression	en+	-1,5) 	-
+expression	de	x× 1,5*	-
+expression	en+	x× 1,5*	-
+expression	de	x−3.5	-
+expression	en+	x−3.5	-
+expression	de	+x×	-
+expression	en+	+x×	-
+expression	de	251a3.5×251.0003.5−	-
+expression	en+	251a3.5×251.0003.5−	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	•+1,51.000=1,5	-
+expression	en+	•+1,51.000=1,5	-
+expression	de	25a*	-
+expression	en+	25a*	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	-×2525	-
+expression	en+	-×2525	-
+expression	de	 1	-
+expression	en+	 1	-
+expression	de	x25a:a	-
+expression	en+	x25a:a	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	+	-
+expression	en+	+	-
+expression	de	-÷÷	-
+expression	en+	-÷÷	-
+expression	de	+=/•)÷3.5	-
+expression	en+	+=/•)÷3.5	-
+expression	de	1,51.0001.000− 	-
+expression	en+	1,51.0001.000− 	-
+expression	de	•1,5=1.000+	-
+expression	en+	•1,5=1.000+	-
+expression	de	2-•):	-
+expression	en+	2-•):	-
+expression	de	25 	-
+expression	en+	25 	-
+expression	de	•/−x	-
+expression	en+	•/−x	-
+expression	de	1,525	-
+expression	en+	1,525	-
+expression	de	a)(/(×	-
+expression	en+	a)(/(×	-
+expression	de	1,5: ÷/x1.0003.51.000	-
+expression	en+	1,5: ÷/x1.0003.51.000	-
+expression	de	+//1x	-
+expression	en+	+//1x	-
+expression	de	=•2*25*1=	-
+expression	en+	=•2*25*1=	-
+expression	de	-(1.000x3.5* 1.000	-
+expression	en+	-(1.000x3.5* 1.000	-
+expression	de	1•-•25-25a	-
+expression	en+	1•-•25-25a	-
+expression	de	•3.5x	-
+expression	en+	•3.5x	-
+expression	de	/21	-
+expression	en+	/21	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	+−)a2÷×	-
+expression	en+	+−)a2÷×	-
+expression	de	a3.53.5xa 	-
+expression	en+	a3.53.5xa 	-
+expression	de	253.5	-
+expression	en+	253.5	-
+expression	de	/=3.51.000+1.000	-
+expression	en+	/=3.51.000+1.000	-
+expression	de	1::*×xxx•	-
+expression	en+	1::*×xxx•	-
+expression	de	3.5*25/-3.5-	-
+expression	en+	3.5*25/-3.5-	-
+expression	de	 :	-
+expression	en+	 :	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	•a1/3.5:2:	-
+expression	en+	•a1/3.5:2:	-
+expression	de	x×+*-1,5	-
+expression	en+	x×+*-1,5	-
+expression	de	:1,5÷1+*25	-
+expression	en+	:1,5÷1+*25	-
+expression	de	x3.5	-
+expression	en+	x3.5	-
+expression	de	1.000	-
+expression	en+	1.000	-
+expression	de	÷-/xx2=:	-
+expression	en+	÷-/xx2=:	-
+expression	de	(1.0001,5 a)*25•	-
+expression	en+	(1.0001,5 a)*25•	-
+expression	de	+(•=1,5+2*1,5	-
+expression	en+	+(•=1,5+2*1,5	-
+expression	de	2-=−3.5-1,5x2	-
+expression	en+	2-=−3.5-1,5x2	-
+expression	de	÷•	-
+expression	en+	÷•	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	253.5(−	-
+expression	en+	253.5(−	-
+expression	de	25a	-
+expression	en+	25a	-
+expression	de	a÷3.5÷−25:×	-
+expression	en+	a÷3.5÷−25:×	-
+expression	de	:)1,525)11,5•1,5	-
+expression	en+	:)1,525)11,5•1,5	-
+expression	de	**+:=1+	-
+expression	en+	**+:=1+	-
+expression	de	=:=1*÷3.525−	-
+expression	en+	=:=1*÷3.525−	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	3.52x+/25	-
+expression	en+	3.52x+/25	-
+expression	de	x×a	-
+expression	en+	x×a	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	25÷/x/(2 	-
+expression	en+	25÷/x/(2 	-
+expression	de	)a/1•25•	-
+expression	en+	)a/1•25•	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	•x•(3.5×	-
+expression	en+	•x•(3.5×	-
+expression	de	2 25××−+1	-
+expression	en+	2 25××−+1	-
+expression	de	•1.000	-
+expression	en+	•1.000	-
+expression	de	/*/25÷÷×25−	-
+expression	en+	/*/25÷÷×25−	-
+expression	de	1.00011,5(-25 :−	-
+expression	en+	1.00011,5(-25 :−	-
+expression	de	2=−2525*a1.000	-
+expression	en+	2=−2525*a1.000	-
+expression	de	)*1.00025-=	-
+expression	en+	)*1.00025-=	-
+expression	de	×÷1,5×−× •	-
+expression	en+	×÷1,5×−× •	-
+expression	de	1.000+•1 ×−	-
+expression	en+	1.000+•1 ×−	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	+:111.000-×3.5	-
+expression	en+	+:111.000-×3.5	-
+expression	de	1.0003.51.000×-÷÷×	-
+expression	en+	1.0003.51.000×-÷÷×	-
+expression	de	25=	25 equals
+expression	en+	25=	25 equals
+expression	de	25•3.5 	25 multiply 3.5
+expression	en+	25•3.5 	25 multiply 3.5
+expression	de	-*11.00025=/1.000	-
+expression	en+	-*11.00025=/1.000	-
+expression	de	)××• 	-
+expression	en+	)××• 	-
+expression	de	(+	-
+expression	en+	(+	-
+expression	de	225	-
+expression	en+	225	-
+expression	de	−1,5(1,525÷3.5	-
+expression	en+	−1,5(1,525÷3.5	-
+expression	de	2•25:--1,5x+	-
+expression	en+	2•25:--1,5x+	-
+expression	de	1.000 ÷x(	-
+expression	en+	1.000 ÷x(	-
+expression	de	•2−	-
+expression	en+	•2−	-
+expression	de	1,525•*a1	-
+expression	en+	1,525•*a1	-
+expression	de	=1,5×	-
+expression	en+	=1,5×	-
+expression	de	)3.5×+1.000=×1,52	-
+expression	en+	)3.5×+1.000=×1,52	-
+expression	de	−21,5(×+=•	-
+expression	en+	−21,5(×+=•	-
+expression	de	3.5:-1.000a	-
+expression	en+	3.5:-1.000a	-
+expression	de	=÷−×)	-
+expression	en+	=÷−×)	-
+expression	de	x2:):1,5 25÷	-
+expression	en+	x2:):1,5 25÷	-
+expression	de	):	-
+expression	en+	):	-
+expression	de	/×x25	-
+expression	en+	/×x25	-
+expression	de	25(×*	-
+expression	en+	25(×*	-
+expression	de	)1x13.5)2=	-
+expression	en+	)1x13.5)2=	-
+expression	de	:(:::25×	-
+expression	en+	:(:::25×	-
+expression	de	 ÷ax3.5-1,5	-
+expression	en+	 ÷ax3.5-1,5	-
+expression	de	=/-•1.0001.000 x-	-
+expression	en+	=/-•1.0001.000 x-	-
+expression	de	(a+	-
+expression	en+	(a+	-
+expression	de	×x	-
+expression	en+	×x	-
+expression	de	=	-
+expression	en+	=	-
+expression	de	3.5*•()1,5•	-
+expression	en+	3.5*•()1,5•	-
+expression	de	*+	-
+expression	en+	*+	-
+expression	de	×1.0001.000 *+2	-
+expression	en+	×1.0001.000 *+2	-
+expression	de	1,5/	-
+expression	en+	1,5/	-
+expression	de	a25•*×=11	-
+expression	en+	a25•*×=11	-
+expression	de	−−1.000	-
+expression	en+	−−1.000	-
+expression	de	/++3.525÷	-
+expression	en+	/++3.525÷	-
+expression	de	:25 −1*÷21	-
+expression	en+	:25 −1*÷21	-
+expression	de	1/3.5	1 divide 3.5
+expression	en+	1/3.5	1 divide 3.5
+expression	de	3.53.5÷•−3.5	-
+expression	en+	3.53.5÷•−3.5	-
+expression	de	(3.5+÷/*25*+	-
+expression	en+	(3.5+÷/*25*+	-
+expression	de	1.000a25÷)1.0002):	-
+expression	en+	1.000a25÷)1.0002):	-
+expression	de	×÷a	-
+expression	en+	×÷a	-
+expression	de	2	-
+expression	en+	2	-
+expression	de	**25	-
+expression	en+	**25	-
+expression	de	−/x*	-
+expression	en+	−/x*	-
+expression	de	1,5x:*÷a1,5	-
+expression	en+	1,5x:*÷a1,5	-
+expression	de	*25 -•−+=	-
+expression	en+	*25 -•−+=	-
+expression	de	 1,5+3.5/()	-
+expression	en+	 1,5+3.5/()	-
+expression	de	):21,5(2/*	-
+expression	en+	):21,5(2/*	-
+expression	de	•1,521.000-:2+*	-
+expression	en+	•1,521.000-:2+*	-
+expression	de	÷x	-
+expression	en+	÷x	-
+expression	de	)1:•	-
+expression	en+	)1:•	-
+expression	de	2(×)a+25	-
+expression	en+	2(×)a+25	-
+expression	de	3.5*(25÷a −+	-
+expression	en+	3.5*(25÷a −+	-
+expression	de	x1−1.000−3.52	-
+expression	en+	x1−1.000−3.52	-
+expression	de	)a*1=−2	-
+expression	en+	)a*1=−2	-
+expression	de	11,5:−)•:1,51	-
+expression	en+	11,5:−)•:1,51	-
+expression	de	2521.000	-
+expression	en+	2521.000	-
+expression	de	1.000−	-
+expression	en+	1.000−	-
+expression	de	25=−3.52251.000	-
+expression	en+	25=−3.52251.000	-
+expression	de	−2÷=3.51 	-
+expression	en+	−2÷=3.51 	-
+expression	de	-/	-
+expression	en+	-/	-
+expression	de	25=a	-
+expression	en+	25=a	-
+expression	de	=	-
+expression	en+	=	-
+expression	de	11.0003.5a:	-
+expression	en+	11.0003.5a:	-
+expression	de	1+1	1 plus 1
+expression	en+	1+1	1 plus 1
+expression	de	1.000(1,5•*3.5(−•	-
+expression	en+	1.000(1,5•*3.5(−•	-
+expression	de	−1•25•÷•3.5	-
+expression	en+	−1•25•÷•3.5	-
+expression	de	+×1.000)	-
+expression	en+	+×1.000)	-
+expression	de	:1.000	-
+expression	en+	:1.000	-
+expression	de	+1.0003.5a	-
+expression	en+	+1.0003.5a	-
+expression	de	×-1,5=(x2=-	-
+expression	en+	×-1,5=(x2=-	-
+expression	de	÷	-
+expression	en+	÷	-
+expression	de	:)(	-
+expression	en+	:)(	-
+expression	de	1.0003.5	-
+expression	en+	1.0003.5	-
+expression	de	1−÷:a25	-
+expression	en+	1−÷:a25	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	251.000÷(/+1	-
+expression	en+	251.000÷(/+1	-
+expression	de	3.5+1.000÷(3.5*1,5−	-
+expression	en+	3.5+1.000÷(3.5*1,5−	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	1,5x(-25/	-
+expression	en+	1,5x(-25/	-
+expression	de	a−×	-
+expression	en+	a−×	-
+expression	de	a125	-
+expression	en+	a125	-
+expression	de	:25=	-
+expression	en+	:25=	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	•1,5a 	-
+expression	en+	•1,5a 	-
+expression	de	+(3.5	-
+expression	en+	+(3.5	-
+expression	de	+−*×3.5•:	-
+expression	en+	+−*×3.5•:	-
+expression	de	=•1,52x ×)1,5	-
+expression	en+	=•1,52x ×)1,5	-
+expression	de	==a1.00025−a/-	-
+expression	en+	==a1.00025−a/-	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	=•-×**−	-
+expression	en+	=•-×**−	-
+expression	de	−/)1−1)	-
+expression	en+	−/)1−1)	-
+expression	de	×1,5x−/2:	-
+expression	en+	×1,5x−/2:	-
+expression	de	(=25	-
+expression	en+	(=25	-
+expression	de	:×1•=	-
+expression	en+	:×1•=	-
+expression	de	)3.5 1-25	-
+expression	en+	)3.5 1-25	-
+expression	de	/+•*1,52/÷	-
+expression	en+	/+•*1,52/÷	-
+expression	de	+=:×1,5•	-
+expression	en+	+=:×1,5•	-
+expression	de	=:−÷	-
+expression	en+	=:−÷	-
+expression	de	)÷1,5+÷x−÷2	-
+expression	en+	)÷1,5+÷x−÷2	-
+expression	de	x 25•25	-
+expression	en+	x 25•25	-
+expression	de	x 1.000/25×(+/	-
+expression	en+	x 1.000/25×(+/	-
+expression	de	2−÷	-
+expression	en+	2−÷	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	•1.000x21,5−/ +	-
+expression	en+	•1.000x21,5−/ +	-
+expression	de	25251,5x)25÷ ÷	-
+expression	en+	25251,5x)25÷ ÷	-
+expression	de	 ==+•251.000	-
+expression	en+	 ==+•251.000	-
+expression	de	3.5(a2	-
+expression	en+	3.5(a2	-
+expression	de	1.0001,52	-
+expression	en+	1.0001,52	-
+expression	de	 -	-
+expression	en+	 -	-
+expression	de	/+=	-
+expression	en+	/+=	-
+expression	de	a 	-
+expression	en+	a 	-
+expression	de	11:3.5−+	-
+expression	en+	11:3.5−+	-
+expression	de	×	-
+expression	en+	×	-
+expression	de	3.53.5(x	-
+expression	en+	3.53.5(x	-
+expression	de	−+)=2	-
+expression	en+	−+)=2	-
+expression	de	*÷	-
+expression	en+	*÷	-
+expression	de	+*x÷-	-
+expression	en+	+*x÷-	-
+expression	de	a×-	-
+expression	en+	a×-	-
+expression	de	=•)××1.000	-
+expression	en+	=•)××1.000	-
+expression	de	−3.5−3.5	-3.5 minus 3.5
+expression	en+	−3.5−3.5	-3.5 minus 3.5
+expression	de	×(•-	-
+expression	en+	×(•-	-
+expression	de	1−1.0001ax3.5)	-
+expression	en+	1−1.0001ax3.5)	-
+expression	de	a	-
+expression	en+	a	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	 /*=*+3.5	-
+expression	en+	 /*=*+3.5	-
+expression	de	a3.51.00025÷=1,522	-
+expression	en+	a3.51.00025÷=1,522	-
+expression	de	25a*−/*−•	-
+expression	en+	25a*−/*−•	-
+expression	de	(:*+ 	-
+expression	en+	(:*+ 	-
+expression	de	(×+3.5x+	-
+expression	en+	(×+3.5x+	-
+expression	de	x= *a	-
+expression	en+	x= *a	-
+expression	de	a-1,5×1,51.000:a	-
+expression	en+	a-1,5×1,51.000:a	-
+expression	de	2:a253.5+1.000	-
+expression	en+	2:a253.5+1.000	-
+expression	de	x()2)**:	-
+expression	en+	x()2)**:	-
+expression	de	(÷3.5	-
+expression	en+	(÷3.5	-
+expression	de	•(+(1,5(25/	-
+expression	en+	•(+(1,5(25/	-
+expression	de	*2xa1,5•	-
+expression	en+	*2xa1,5•	-
+expression	de	•-a(25/1	-
+expression	en+	•-a(25/1	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	1,5:1	1.5 divide 1
+expression	en+	1,5:1	1.5 divide 1
+expression	de	x(+×	-
+expression	en+	x(+×	-
+expression	de	 (25==/x÷)	-
+expression	en+	 (25==/x÷)	-
+expression	de	1,5÷-+••	-
+expression	en+	1,5÷-+••	-
+expression	de	1x125(2	-
+expression	en+	1x125(2	-
+expression	de	  1,5=(2•	-
+expression	en+	  1,5=(2•	-
+expression	de	 (x−1.000	-
+expression	en+	 (x−1.000	-
+expression	de	 3.5	-
+expression	en+	 3.5	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	25	-
+expression	en+	25	-
+expression	de	 ×+x1,5=	-
+expression	en+	 ×+x1,5=	-
+expression	de	/+−*(+	-
+expression	en+	/+−*(+	-
+expression	de	−×	-
+expression	en+	−×	-
+expression	de	(1.000÷-1	-
+expression	en+	(1.000÷-1	openParenthesis 1.000 divide -1
+expression	de	  :	-
+expression	en+	  :	-
+expression	de	/1:25+ 	-
+expression	en+	/1:25+ 	-
+expression	de	×3.5:1222-2	-
+expression	en+	×3.5:1222-2	-
+expression	de	/25+ 	-
+expression	en+	/25+ 	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	1251,5÷	-
+expression	en+	1251,5÷	-
+expression	de	+-×1,5+25*:3.5	-
+expression	en+	+-×1,5+25*:3.5	-
+expression	de	:25−1.000*	-
+expression	en+	:25−1.000*	-
+expression	de	3.5(3.511.000•2(	-
+expression	en+	3.5(3.511.000•2(	-
+expression	de	1.000 2	-
+expression	en+	1.000 2	-
+expression	de	×1.000+	-
+expression	en+	×1.000+	-
+expression	de	*−=a)3.5/	-
+expression	en+	*−=a)3.5/	-
+expression	de	2× *2	-
+expression	en+	2× *2	-
+expression	de	x ×1,53.513.5	-
+expression	en+	x ×1,53.513.5	-
+expression	de	2-1,5=*	-
+expression	en+	2-1,5=*	-
+expression	de	*2÷-=1+a	-
+expression	en+	*2÷-=1+a	-
+expression	de	−(/x:1,5	-
+expression	en+	−(/x:1,5	-
+expression	de	1.00011.000	-
+expression	en+	1.00011.000	-
+expression	de	x()+1,5÷11.000-	-
+expression	en+	x()+1,5÷11.000-	-
+expression	de	+125a1.000a+3.5-	-
+expression	en+	+125a1.000a+3.5-	-
+expression	de	a=×)	-
+expression	en+	a=×)	-
+expression	de	x:125−:−	-
+expression	en+	x:125−:−	-
+expression	de	*:	-
+expression	en+	*:	-
+expression	de	×*	-
+expression	en+	×*	-
+expression	de	×1.0002−••	-
+expression	en+	×1.0002−••	-
+expression	de	2=125 :+-	-
+expression	en+	2=125 :+-	-
+expression	de	*=)−1,5−=	-
+expression	en+	*=)−1,5−=	-
+expression	de	/1,52/2/	-
+expression	en+	/1,52/2/	-
+expression	de	1÷(+−a	-
+expression	en+	1÷(+−a	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	1=+1.000÷	-
+expression	en+	1=+1.000÷	-
+expression	de	/•/÷)(3.5 	-
+expression	en+	/•/÷)(3.5 	-
+expression	de	1,51÷=23.5 	-
+expression	en+	1,51÷=23.5 	-
+expression	de	÷	-
+expression	en+	÷	-
+expression	de	÷3.5	-
+expression	en+	÷3.5	-
+expression	de	2-	-
+expression	en+	2-	-
+expression	de	(1,53.5÷11.000x	-
+expression	en+	(1,53.5÷11.000x	-
+expression	de	--x)a×x−1	-
+expression	en+	--x)a×x−1	-
+expression	de	25a1.000(+1,5+:×	-
+expression	en+	25a1.000(+1,5+:×	-
+expression	de	1,51.000	-
+expression	en+	1,51.000	-
+expression	de	÷*25	-
+expression	en+	÷*25	-
+expression	de	/÷	-
+expression	en+	/÷	-
+expression	de	1,5-	-
+expression	en+	1,5-	-
+expression	de	×•1	-
+expression	en+	×•1	-
+expression	de	25 +3.5:2 	25 plus 3.5 divide 2
+expression	en+	25 +3.5:2 	25 plus 3.5 divide 2
+expression	de	:a(1.0003.53.5÷=	-
+expression	en+	:a(1.0003.53.5÷=	-
+expression	de	( 21	-
+expression	en+	( 21	openParenthesis 21
+expression	de	x-	-
+expression	en+	x-	-
+expression	de	25-+a11)*	-
+expression	en+	25-+a11)*	-
+expression	de	=x21.000•÷3.5*	-
+expression	en+	=x21.000•÷3.5*	-
+expression	de	3.5*	-
+expression	en+	3.5*	-
+expression	de	*+=•-3.5÷1	-
+expression	en+	*+=•-3.5÷1	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	25×+/a	-
+expression	en+	25×+/a	-
+expression	de	1,525/  /3.5	-
+expression	en+	1,525/  /3.5	-
+expression	de	(=1,5	-
+expression	en+	(=1,5	-
+expression	de	(x-	-
+expression	en+	(x-	-
+expression	de	1,5-	-
+expression	en+	1,5-	-
+expression	de	1.0001.000:*))+1	-
+expression	en+	1.0001.000:*))+1	-
+expression	de	*	-
+expression	en+	*	-
+expression	de	 1.000+3.5	1000 plus 3.5
+expression	en+	 1.000+3.5	1.000 plus 3.5
+expression	de	/+a	-
+expression	en+	/+a	-
+expression	de	 	-
+expression	en+	 	-
+expression	de	-:1.000	-
+expression	en+	-:1.000	-
+expression	de	-25× =	-
+expression	en+	-25× =	-
+expression	de	-*a:( =:(	-
+expression	en+	-*a:( =:(	-
+expression	de	=(x2x*	-
+expression	en+	=(x2x*	-
+expression	de	-)2)••1,5*)	-
+expression	en+	-)2)••1,5*)	-
+expression	de	25x÷×	-
+expression	en+	25x÷×	-
+expression	de	÷=25	-
+expression	en+	÷=25	-
+expression	de	−25:1•*25-:	-
+expression	en+	−25:1•*25-:	-
+expression	de	a	-
+expression	en+	a	-
+expression	de	1.000−•1.000)	-
+expression	en+	1.000−•1.000)	-
+expression	de	((/-×-3.5-	-
+expression	en+	((/-×-3.5-	-
+expression	de	1.000×3.5 	1000 multiply 3.5
+expression	en+	1.000×3.5 	1.000 multiply 3.5
+expression	de	2*-2×)	-
+expression	en+	2*-2×)	-
+expression	de	x	-
+expression	en+	x	-
+expression	de	1.000/	-
+expression	en+	1.000/	-
+expression	de	1)+	-
+expression	en+	1)+	-
+expression	de	−•+	-
+expression	en+	−•+	-
+expression	de	:	-
+expression	en+	:	-
+expression	de	2)−1	-
+expression	en+	2)−1	-
+expression	de	×a/÷1	-
+expression	en+	×a/÷1	-
+expression	de	x)=1x	-
+expression	en+	x)=1x	-
+expression	de	×)3.5/+	-
+expression	en+	×)3.5/+	-
+expression	de	=1.000x2×x/−/	-
+expression	en+	=1.000x2×x/−/	-
+expression	de	x25	-
+expression	en+	x25	-
+expression	de	1,5	-
+expression	en+	1,5	-
+expression	de	=+ ••1	-
+expression	en+	=+ ••1	-
+expression	de	×+25−*3.525=•	-
+expression	en+	×+25−*3.525=•	-
+expression	de	-×x=1.000−-3.5	-
+expression	en+	-×x=1.000−-3.5	-
+expression	de	•	-
+expression	en+	•	-
+expression	de	(•−)	-
+expression	en+	(•−)	-
+expression	de	 )3.5	-
+expression	en+	 )3.5	-
+expression	de	×):a3.5x11.000	-
+expression	en+	×):a3.5x11.000	-
+expression	de	*)	-
+expression	en+	*)	-
+expression	de	=+÷•1.000	-
+expression	en+	=+÷•1.000	-
+expression	de	3.5	-
+expression	en+	3.5	-
+expression	de	1.0003.5x2	-
+expression	en+	1.0003.5x2	-
+expression	de	2•−+	-
+expression	en+	2•−+	-
+expression	de	÷==−x	-
+expression	en+	÷==−x	-
+expression	de	1,5x	-
+expression	en+	1,5x	-
+expression	de	÷x-	-
+expression	en+	÷x-	-
+expression	de	÷)x	-
+expression	en+	÷)x	-
+expression	de	 1.000	-
+expression	en+	 1.000	-
+expression	de	1.000− 253.5	1000 minus 253.5
+expression	en+	1.000− 253.5	1.000 minus 253.5
+expression	de	/	-
+expression	en+	/	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	÷	-
+expression	en+	÷	-
+expression	de	-x+a-+1,5)*	-
+expression	en+	-x+a-+1,5)*	-
+expression	de	- (÷2(+1.000•	-
+expression	en+	- (÷2(+1.000•	-
+expression	de	:3.5	-
+expression	en+	:3.5	-
+expression	de	:2*25+÷:	-
+expression	en+	:2*25+÷:	-
+expression	de	1,5=	1.5 equals
+expression	en+	1,5=	1.5 equals
+expression	de	−:1,5/1,51,5×	-
+expression	en+	−:1,5/1,51,5×	-
+expression	de	-−	-
+expression	en+	-−	-
+expression	de	::	-
+expression	en+	::	-
+expression	de	×+2	-
+expression	en+	×+2	-
+expression	de	22	-
+expression	en+	22	-
+expression	de	/a=	-
+expression	en+	/a=	-
+expression	de	:+/−/=	-
+expression	en+	:+/−/=	-
+expression	de	1.0001÷1a÷	-
+expression	en+	1.0001÷1a÷	-
+expression	de	x÷1.000/−= :	-
+expression	en+	x÷1.000/−= :	-
+expression	de	×)	-
+expression	en+	×)	-
+expression	de	1,5-:	-
+expression	en+	1,5-:	-
+expression	de	x2=2	-
+expression	en+	x2=2	-
+expression	de	3.5(2)	-
+expression	en+	3.5(2)	-
+expression	de	1.000(/: •a:	-
+expression	en+	1.000(/: •a:	-
+expression	de	)1.000×x1	-
+expression	en+	)1.000×x1	-
+expression	de	(− 3.5	-
+expression	en+	(− 3.5	openParenthesis -3.5
+expression	de	a:a	-
+expression	en+	a:a	-
+expression	de	•1.000 =*)2a	-
+expression	en+	•1.000 =*)2a	-
+expression	de	× -1,5:	-
+expression	en+	× -1,5:	-
+expression	de	:−	-
+expression	en+	:−	-
+expression	de	1.0001.0001.000=•1.000)	-
+expression	en+	1.0001.0001.000=•1.000)	-
+expression	de	=1.000× 	-
+expression	en+	=1.000× 	-
+expression	de	−−	-
+expression	en+	−−	-
+expression	de	=25	-
+expression	en+	=25	-
+expression	de	*÷)/+-−	-
+expression	en+	*÷)/+-−	-
+expression	de	+)-+	-
+expression	en+	+)-+	-
+expression	de	(	-
+expression	en+	(	-
+expression	de	:*1.000×25*×	-
+expression	en+	:*1.000×25*×	-
+expression	de	×1,5)2(a×(	-
+expression	en+	×1,5)2(a×(	-
+expression	de	=21.000×+**(+	-
+expression	en+	=21.000×+**(+	-
+expression	de	−1.0001•	-
+expression	en+	−1.0001•	-
+expression	de	÷)-)-/	-
+expression	en+	÷)-)-/	-
+expression	de	25:25a	-
+expression	en+	25:25a	-
+expression	de	25 ÷x	-
+expression	en+	25 ÷x	-
+expression	de	a(×*×−	-
+expression	en+	a(×*×−	-
+expression	de	÷-1*	-
+expression	en+	÷-1*	-
+expression	de	*×)x	-
+expression	en+	*×)x	-
+expression	de	1,5÷	-
+expression	en+	1,5÷	-
+expression	de	1.0003.5(*÷1.000=	-
+expression	en+	1.0003.5(*÷1.000=	-
+expression	de	×x ÷	-
+expression	en+	×x ÷	-
+expression	de	=*)1	-
+expression	en+	=*)1	-
+expression	de	)/*	-
+expression	en+	)/*	-
+expression	de	:1.000•:1.000	-
+expression	en+	:1.000•:1.000	-
+expression	de	−	-
+expression	en+	−	-
+expression	de	÷×3.5*++x	-
+expression	en+	÷×3.5*++x	-
+expression	de	-÷×(=	-
+expression	en+	-÷×(=	-
+expression	de	•−÷-•**2•	-
+expression	en+	•−÷-•**2•	-
+expression	de	2 :1.000(	-
+expression	en+	2 :1.000(	-
+expression	de	=:	-
+expression	en+	=:	-
+expression	de	 −•*+×:	-
+expression	en+	 −•*+×:	-
+expression	de	=:)x•x1,5	-
+expression	en+	=:)x•x1,5	-
+expression	de	(/•	-
+expression	en+	(/•	-
+expression	de	:×	-
+expression	en+	:×	-
+expression	de	25(	-
+expression	en+	25(	-
+expression	de	•÷1a−=(+	-
+expression	en+	•÷1a−=(+	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	a	-
+expression	en+	a	-
+expression	de	:×	-
+expression	en+	:×	-
+expression	de	•1.000÷ •×1,5	-
+expression	en+	•1.000÷ •×1,5	-
+expression	de	/=	-
+expression	en+	/=	-
+expression	de	x: -)*/1×	-
+expression	en+	x: -)*/1×	-
+expression	de	1.000−1.0003.5:25	-
+expression	en+	1.000−1.0003.5:25	-
+expression	de	1.000x−:3.52/	-
+expression	en+	1.000x−:3.52/	-
+expression	de	3.53.53.5/1×−	-
+expression	en+	3.53.53.5/1×−	-
+expression	de	1.000(*  -=÷	-
+expression	en+	1.000(*  -=÷	-
+expression	de	*x•1=(x	-
+expression	en+	*x•1=(x	-
+expression	de	-	-
+expression	en+	-	-
+expression	de	a	-
+expression	en+	a	-
+expression	de	 2(-x))*	-
+expression	en+	 2(-x))*	-
+expression	de	-1(251.000/÷	-
+expression	en+	-1(251.000/÷	-
+expression	de	:÷1,5•=• 	-
+expression	en+	:÷1,5•=• 	-
+expression	de	××1,5/(-=•3.5	-
+expression	en+	××1,5/(-=•3.5	-
+expression	de	/÷( × 1.000a÷	-
+expression	en+	/÷( × 1.000a÷	-
+expression	de	:1,5(25))	-
+expression	en+	:1,5(25))	-
+expression	de	×+(	-
+expression	en+	×+(	-
+expression	de	= =	-
+expression	en+	= =	-
+expression	de	 1,51,5a))3.53.52	-
+expression	en+	 1,51,5a))3.53.52	-
+expression	de	÷22:	-
+expression	en+	÷22:	-
+expression	de	−)3.5•1	-
+expression	en+	−)3.5•1	-
+expression	de	*•÷	-
+expression	en+	*•÷	-
+expression	de	2+a=+•a•	-
+expression	en+	2+a=+•a•	-
+expression	de	÷/=÷	-
+expression	en+	÷/=÷	-
+expression	de	1.000/	-
+expression	en+	1.000/	-
+expression	de	− -*1* :	-
+expression	en+	− -*1* :	-
+expression	de	1.000=1.00025+ 1.000 	-
+expression	en+	1.000=1.00025+ 1.000 	-
+expression	de	)x(	-
+expression	en+	)x(	-
+expression	de	3.5)::2* × 	-
+expression	en+	3.5)::2* × 	-
+expression	de	1,5(*=•3.52	-
+expression	en+	1,5(*=•3.52	-
+expression	de	•*)×(3.5x−	-
+expression	en+	•*)×(3.5x−	-
+expression	de	−2a=:	-
+expression	en+	−2a=:	-
+expression	de	 1.000==	-
+expression	en+	 1.000==	-
+expression	de	+•)-1 1.000x-	-
+expression	en+	+•)-1 1.000x-	-
+expression	de	/	-
+expression	en+	/	-
+expression	de	/)(÷a−1.000a 	-
+expression	en+	/)(÷a−1.000a 	-
+expression	de	1,5/ *()	-
+expression	en+	1,5/ *()	-
+expression	de	1.000a3.51.0001.000x−	-
+expression	en+	1.000a3.51.0001.000x−	-
+expression	de	 ×÷1,523.5	-
+expression	en+	 ×÷1,523.5	-
+expression	de	1	-
+expression	en+	1	-
+expression	de	=) +**-×-	-
+expression	en+	=) +**-×-	-
+expression	de	×2÷	-
+expression	en+	×2÷	-
+expression	de	1.000÷•/−a23.5	-
+expression	en+	1.000÷•/−a23.5	-
+expression	de	=a(1-x1.00025	-
+expression	en+	=a(1-x1.00025	-

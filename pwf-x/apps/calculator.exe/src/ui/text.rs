@@ -36,7 +36,7 @@ pub const NATIVE: &[(&str, &str, &str)] = &[
     ("previousMonth", "Voriger Monat", "Previous month"),
     ("nextMonth", "Nächster Monat", "Next month"),
     ("dateFormat", "TT.MM.JJJJ", "MM/DD/YYYY"),
-    ("nativeKeys", "Eingabe: Gleich · Esc: Alles löschen · Entf: Eingabe löschen · F9: Vorzeichen · R, Q, @: Kehrwert, Quadrat, Wurzel · Strg+M, P, Q, R, L: Speicher · Strg+H: Verlauf · Strg+C, V: Kopieren, Einfügen · Strg+1 bis 5: Modus", "Enter: equals · Esc: clear · Delete: clear entry · F9: sign · R, Q, @: reciprocal, square, root · Ctrl+M, P, Q, R, L: memory · Ctrl+H: history · Ctrl+C, V: copy, paste · Ctrl+1 to 5: mode"),
+    ("nativeKeys", "Eingabe: Gleich · Esc: Alles löschen · Entf: Eingabe löschen · F9: Vorzeichen · R, Q, @: Kehrwert, Quadrat, Wurzel · Strg+M, P, Q, R, L: Speicher · Strg+H: Verlauf · Strg+C, V: Kopieren, Einfügen · Alt oder Strg + 1 bis 5: Modus", "Enter: equals · Esc: clear · Delete: clear entry · F9: sign · R, Q, @: reciprocal, square, root · Ctrl+M, P, Q, R, L: memory · Ctrl+H: history · Ctrl+C, V: copy, paste · Alt or Ctrl + 1 to 5: mode"),
 ];
 
 pub fn lookup(lang: Lang, key: &str) -> &'static str {

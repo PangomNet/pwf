@@ -109,17 +109,28 @@ export function createCalculator() {
       return;
     }
     const operand = current();
-    const chain = [...state.chain, term(), { op: symbol }];
-    attempt(chain, () => {
+    const written = [...state.chain, term()];
+    attempt([...written, { op: symbol }], () => {
       const total = state.operator ? OPERATIONS[state.operator](state.accumulator, operand) : operand;
+      let chain = [...written, { op: symbol }];
+      if (state.operator) {
+        // Without precedence, as in the Windows calculator, the operator
+        // completes the calculation before it, and a new one starts with the result.
+        record([...written, { equals: true }], total);
+        chain = [{ num: total }, { op: symbol }];
+      }
       Object.assign(state, { accumulator: total, operator: symbol, chain, value: total, term: null, phase: 'pending' });
     });
+  }
+
+  function record(expression, result) {
+    history = [{ expression, result }, ...history].slice(0, HISTORY_LIMIT);
   }
 
   function finish(expression, work) {
     attempt(expression, () => {
       const result = work();
-      history = [{ expression, result }, ...history].slice(0, HISTORY_LIMIT);
+      record(expression, result);
       Object.assign(state, { chain: expression, done: true, accumulator: null, operator: null });
       show(result);
     });

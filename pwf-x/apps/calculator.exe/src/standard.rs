@@ -162,15 +162,23 @@ impl Standard {
             return;
         }
         let operand = self.current();
-        let mut chain = self.state.chain.clone();
-        chain.push(self.term());
-        chain.push(Token::Op(symbol));
+        let mut written = self.state.chain.clone();
+        written.push(self.term());
         let total = match (self.state.operator, &self.state.accumulator) {
             (Some(previous), Some(accumulator)) => operate(previous, accumulator, &operand),
             _ => Ok(operand),
         };
+        let mut chain = written.clone();
+        chain.push(Token::Op(symbol));
         match total {
             Ok(total) => {
+                if self.state.operator.is_some() {
+                    // Without precedence, as in the Windows calculator, the operator
+                    // completes the calculation before it, and a new one starts with the result.
+                    written.push(Token::Equals);
+                    self.record(written, total.clone());
+                    chain = vec![number(total.clone()), Token::Op(symbol)];
+                }
                 self.state.accumulator = Some(total.clone());
                 self.state.operator = Some(symbol);
                 self.state.chain = chain;
@@ -182,11 +190,15 @@ impl Standard {
         }
     }
 
+    fn record(&mut self, expression: Vec<Token>, result: Rational) {
+        self.history.insert(0, HistoryItem { expression, result: Value::Number(result) });
+        self.history.truncate(HISTORY_LIMIT);
+    }
+
     fn finish(&mut self, expression: Vec<Token>, result: Calc) {
         match result {
             Ok(result) => {
-                self.history.insert(0, HistoryItem { expression: expression.clone(), result: Value::Number(result.clone()) });
-                self.history.truncate(HISTORY_LIMIT);
+                self.record(expression.clone(), result.clone());
                 self.state.chain = expression;
                 self.state.done = true;
                 self.state.accumulator = None;

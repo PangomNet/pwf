@@ -6,7 +6,7 @@ import { ACTIONS, KEYS_ON_ERROR } from '../../calculator/js/actions.js';
 import { createConverter } from '../../calculator/js/converter.js';
 import { difference, shift } from '../../calculator/js/dates.js';
 import { createCalculator } from '../../calculator/js/engine.js';
-import { SEPARATORS, formatEntry, formatExpression, formatInteger, formatNumber, readNumber } from '../../calculator/js/format.js';
+import { SEPARATORS, formatEntry, formatExpression, formatInteger, formatNumber, readExpression, readNumber } from '../../calculator/js/format.js';
 import { compileEquation } from '../../calculator/js/graph-math.js';
 import { createProgrammerCalculator } from '../../calculator/js/programmer.js';
 import { createScientificCalculator } from '../../calculator/js/scientific.js';
@@ -319,6 +319,17 @@ for (let i = 0; i < 3000; i += 1) {
 }
 for (const text of ['1.234,5', '1,234.5', '3.14', '1.234', ' −12 000 ', '', 'abc', '1,2,3', '2+2', '0x10', '1e999999999', '+5', '1.5e-3', '12.345.678', '1.23.456', '.5', '5.', "1'000"]) {
   for (const language of ['de', 'en']) other.push(['read', language, text, readNumber(text, SEPARATORS[language]) ?? '-'].join('\t'));
+}
+// Pasted calculations, chosen and random.
+const pasted = ['80×40', '80÷40', '80x40', '80•40', '80:40', '80 * 40', '-5 + 3', '1.000,5 − 1', '(5+15)-(10*(5-3))', '900+(25)*2', '(1+2', '80×', '×40', '2++2', 'abc', '80', '2 = 3', '1 + 2 =', '12 000 x 2', '1e5/2', ')1+2', '1+(-2)', '5--3', '1+'.repeat(150) + '1', ''];
+for (let i = 0; i < 1500; i += 1) {
+  pasted.push(Array.from({ length: 1 + random(9) }, () => pick(['1', '2', '25', '1,5', '1.000', '3.5', ' ', '+', '-', '×', '÷', 'x', ':', '*', '/', '(', ')', '=', 'a', '−', '•'])).join(''));
+}
+for (const text of pasted) {
+  for (const [flag, language, parentheses] of [['de', 'de', false], ['en+', 'en', true]]) {
+    const steps = readExpression(text, SEPARATORS[language], { parentheses });
+    other.push(['expression', flag, text, steps ? steps.map((step) => step.number ?? step.key).join(' ') : '-'].join('\t'));
+  }
 }
 await write('tests/parity-other.tsv', `${other.join('\n')}\n`);
 

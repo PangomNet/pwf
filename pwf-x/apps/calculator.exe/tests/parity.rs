@@ -4,7 +4,7 @@
 
 use calc::converter::{Converter, Side};
 use calc::dates::{self, Day};
-use calc::format::{format_entry, format_expression, format_value, read_number, ENGLISH, GERMAN};
+use calc::format::{format_entry, format_expression, format_value, read_expression, read_number, ENGLISH, GERMAN};
 use calc::graph;
 use calc::machine::Machine;
 use calc::programmer::Programmer;
@@ -118,6 +118,8 @@ fn dates_and_pasted_numbers_match_the_web_version() {
                     .and_then(|day| dates::shift(day, numbers[0], numbers[1], numbers[2], numbers[3] == 1))
                     .map_or("-".into(), Day::iso)
             }
+            "expression" => read_expression(b, if a == "de" { GERMAN } else { ENGLISH }, a.ends_with('+'))
+                .map_or("-".into(), |steps| steps.iter().map(|s| s.label()).collect::<Vec<_>>().join(" ")),
             _ => read_number(b, if a == "de" { GERMAN } else { ENGLISH }).unwrap_or_else(|| "-".into()),
         };
         if actual != expected {

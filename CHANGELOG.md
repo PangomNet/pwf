@@ -4,6 +4,11 @@ How the parts are versioned: [docs/versioning.md](docs/versioning.md).
 
 ## Unreleased
 
+- Calculator: pastes whole calculations (`80×40`, `80:40`, parentheses in the
+  scientific mode) and switches modes with Alt+1 to Alt+5.
+- Calculator fix: in the standard mode, each further operator now completes the
+  calculation before it, with its own history entry, as in the Windows
+  calculator.
 - The PWF Calculator also exists as a native Windows program in Rust, without
   HTML (`pwf-x/apps/calculator.exe/`), held to the results of the web version by
   parity tests.
