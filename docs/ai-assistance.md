@@ -21,6 +21,10 @@ AI-written does not mean verified. What counts is what was checked:
 - automated tests (`npm run check`);
 - browser checks during development, so far only in a Chromium-based browser.
   Firefox, Safari, and real phones are not tested yet;
+- for the native calculator, an
+  [informal comparison](../pwf-x/apps/calculator.exe/COMPARISON.md) with the
+  Windows 10 calculator, operated by the AI on one computer while the maintainer
+  watched. It found faults that the automated tests had missed;
 - no independent code or security review is claimed.
 
 Review PWF as you would any early dependency before you rely on it. Reports of

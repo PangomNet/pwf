@@ -334,8 +334,11 @@ impl App {
         let events = ui.input(|i| i.events.clone());
         let focused = ui.memory(|m| m.focused()).is_some();
         let date_or_graph = self.mode == "date" || self.mode == "graphing";
+        // A mode shortcut comes with its digit as text, which must not be typed.
+        let mut shortcut_text = false;
         for event in events {
             match event {
+                Event::Text(_) if std::mem::take(&mut shortcut_text) => {}
                 Event::Copy if !typing_in_field => {
                     if let Some(text) = self.copy_text() {
                         ui.ctx().copy_text(text);
@@ -357,6 +360,7 @@ impl App {
                     let Some(name) = keys::from_key(key, modifiers, &self.mode) else { continue };
                     // Switching the mode works from everywhere, also from a field.
                     let switching = name.starts_with("mode:");
+                    shortcut_text = switching;
                     if (typing_in_field && !switching) || self.overlay != Overlay::None {
                         continue;
                     }
@@ -1175,6 +1179,13 @@ mod tests {
             self.send(vec![Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers }]);
             self.send(vec![Event::Key { key, physical_key: None, pressed: false, repeat: false, modifiers }]);
         }
+        /// Alt and a digit as the window library reports them: the key and, in
+        /// the same frame, the digit as text. Only Ctrl holds that text back.
+        fn alt(&mut self, key: Key, text: &str) {
+            let event = |pressed| Event::Key { key, physical_key: None, pressed, repeat: false, modifiers: Modifiers::ALT };
+            self.send(vec![event(true), Event::Text(text.to_string())]);
+            self.send(vec![event(false)]);
+        }
         fn click(&mut self, id: &str) {
             let response = self.context.read_response(Id::new(("pwf-button", id))).unwrap_or_else(|| panic!("no button {id}"));
             let at = response.rect.center();
@@ -1213,10 +1224,11 @@ mod tests {
         fn the_keyboard_survives_a_visit_to_the_graphing_mode() {
             let mut window = Window::open("scientific", [400.0, 700.0]);
             window.type_text("123");
-            window.key(Key::Num3, Modifiers::ALT);
+            window.alt(Key::Num3, "3");
             assert_eq!(window.app.mode, "graphing", "Alt+3 opens graphing, as on Windows");
-            window.key(Key::Num2, Modifiers::ALT);
+            window.alt(Key::Num2, "2");
             assert_eq!(window.app.mode, "scientific", "Alt+2 returns");
+            assert_eq!(window.display(), "123", "the shortcut types nothing");
             window.key(Key::Escape, Modifiers::NONE);
             paste(&mut window, "123");
             assert_eq!(window.display(), "123", "paste still works");
@@ -1254,6 +1266,23 @@ mod tests {
             window.type_text("5+3=");
             assert_eq!(window.display(), "8");
         }
+    }
+
+    #[test]
+    fn a_mode_shortcut_types_nothing() {
+        let mut window = Window::open("scientific", [400.0, 700.0]);
+        window.alt(Key::Num1, "1");
+        assert_eq!(window.app.mode, "standard");
+        assert_eq!(window.display(), "0");
+        window.type_text("30");
+        window.alt(Key::Num2, "2");
+        assert_eq!(window.display(), "0", "the scientific mode keeps its own number");
+        window.type_text("30s");
+        assert_eq!(window.display(), "0,5");
+        window.alt(Key::Num4, "4");
+        assert_eq!(window.display(), "0");
+        window.type_text("7");
+        assert_eq!(window.display(), "7", "the next typed character counts again");
     }
 
     #[test]

@@ -18,6 +18,7 @@ export const DOCUMENTS = Object.freeze({
   executables: { title: 'pwf-x – Programme', section: 'Teile', source: '../../pwf-x/README.md' },
   calculator: { title: 'PWF Rechner', section: 'Teile', source: '../../pwf-x/apps/calculator/README.md' },
   'calculator-native': { title: 'PWF Rechner, nativ', section: 'Teile', source: '../../pwf-x/apps/calculator.exe/README.md' },
+  'calculator-comparison': { title: 'PWF Rechner und Windows-10-Rechner', section: 'Teile', source: '../../pwf-x/apps/calculator.exe/COMPARISON.md' },
   'calculator-crates': { title: 'PWF Rechner, nativ: Bibliotheken', section: 'Teile', source: '../../pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md' },
   docs: { title: 'Dokumentation', section: 'Handbuch', source: '../../docs/README.md' },
   principles: { title: 'Designprinzipien', section: 'Handbuch', source: '../../docs/design-principles.md' },

@@ -178,6 +178,7 @@ export default Object.freeze({
   'PWF Rechner': 'PWF Calculator',
   'PWF Rechner, nativ': 'PWF Calculator, native',
   'PWF Rechner, nativ: Bibliotheken': 'PWF Calculator, native: libraries',
+  'PWF Rechner und Windows-10-Rechner': 'PWF Calculator and the Windows 10 calculator',
   'Framework-Verhalten': 'Framework behavior',
   'Add-ons und Media': 'Add-ons and media',
   'Beispiel: Pangom-Website': 'Example: Pangom website',

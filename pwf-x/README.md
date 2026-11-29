@@ -30,8 +30,9 @@ recognizable and to state what it does not carry over.
 The [web version](apps/calculator/README.md) and the
 [native version](apps/calculator.exe/README.md) share one design: the native one
 takes the colors of the core themes automatically and redraws chosen shapes by
-hand. A test holds both calculation cores to the same results. A speed test is
-planned and has not been run, so there are no results.
+hand. A test holds both calculation cores to the same results. The native one
+was [compared with the Windows 10 calculator](apps/calculator.exe/COMPARISON.md)
+on one computer.
 
 ## Boundary
 

@@ -90,14 +90,17 @@ the same.
 - Pictures of the main views, taken with `--snapshot`, were looked at.
 - An idle window used no processor time during a five-second check.
 
-Not checked: using the window by hand, high-DPI settings other than that of the
+- In [the comparison](COMPARISON.md), the AI operated the window through computer
+  control.
+
+Not checked: a longer use by hand, high-DPI settings other than that of the
 development computer, other Windows versions, and other computers.
 
 ## Speed and resources
 
-A first comparison with the Windows 10 calculator was measured on one computer;
-its results are not published here. This page does not claim that the program is
-faster or uses less memory.
+On one computer, this program was ready sooner after a warm start than the
+Windows 10 calculator, and used more private memory. Numbers, conditions, five
+test cases, and what is missing: [the comparison](COMPARISON.md).
 
 ## Parts
 

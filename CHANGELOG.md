@@ -4,6 +4,10 @@ How the parts are versioned: [docs/versioning.md](docs/versioning.md).
 
 ## Unreleased
 
+- Native calculator fix: Alt and a digit no longer type the digit when they
+  switch the mode.
+- How the native calculator compares with the Windows 10 calculator, with
+  conditions and limits: `pwf-x/apps/calculator.exe/COMPARISON.md`.
 - Calculator: pastes whole calculations (`80×40`, `80:40`, parentheses in the
   scientific mode) and switches modes with Alt+1 to Alt+5.
 - Calculator fix: in the standard mode, each further operator now completes the
