@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-pwf-theme="standard" data-pwf-color-scheme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PWF Calculator</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../../dist/pwf.css">
+  <link rel="stylesheet" href="../../../dist/themes/standard.css" data-pwf-theme-style="standard">
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body class="pwf-calc-page">
+  <noscript><p class="pwf-calc__noscript"><span lang="de">Der Rechner braucht JavaScript.</span> <span>The calculator needs JavaScript.</span></p></noscript>
+  <main class="pwf-calc">
+    <section class="pwf-calc__main">
+      <header class="pwf-card__header pwf-calc__bar">
+        <button class="pwf-button pwf-button--quiet pwf-calc__icon" type="button" data-pwf-dialog-open="modes" data-label="modes">
+          <svg class="pwf-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <h1 class="pwf-calc__title"><span class="pwf-visually-hidden" data-text="appName">PWF Calculator</span> <span data-mode-title>Standard</span></h1>
+        <button class="pwf-button pwf-button--quiet pwf-calc__icon pwf-calc__history-button" type="button" data-key="history" data-label="history">
+          <svg class="pwf-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3M3.5 4.5v4h4M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__icon" type="button" data-pwf-dialog-open="settings" data-label="settings">
+          <svg class="pwf-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </header>
+
+      <div class="pwf-calc__calculator" data-view="calculator">
+      <div class="pwf-calc__screen" role="group" data-label="display">
+        <div class="pwf-calc__expression" data-expression></div>
+        <output class="pwf-calc__result" data-display aria-live="polite" aria-atomic="true">0</output>
+      </div>
+
+      <div class="pwf-calc__radixes" data-mode="programmer" data-label="bases" role="group" hidden>
+        <button class="pwf-calc__radix" type="button" data-key="baseHex" aria-pressed="false"><span>HEX</span> <output data-radix="hex">0</output></button>
+        <button class="pwf-calc__radix" type="button" data-key="baseDec" aria-pressed="true"><span>DEC</span> <output data-radix="dec">0</output></button>
+        <button class="pwf-calc__radix" type="button" data-key="baseOct" aria-pressed="false"><span>OCT</span> <output data-radix="oct">0</output></button>
+        <button class="pwf-calc__radix" type="button" data-key="baseBin" aria-pressed="false"><span>BIN</span> <output data-radix="bin">0</output></button>
+      </div>
+      <div class="pwf-calc__angles" data-mode="programmer" hidden>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="bitKeypad" data-label="bitKeypad" aria-pressed="false">0101</button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="nextWord">QWORD</button>
+      </div>
+
+      <div class="pwf-calc__angles" data-mode="scientific" hidden>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="angle">DEG</button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="fe" data-label="fe" aria-pressed="false">F-E</button>
+      </div>
+
+      <div class="pwf-calc__memory" role="group" data-label="memoryKeys">
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="memoryClear" data-label="memoryClear">MC</button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="memoryRecall" data-label="memoryRecall">MR</button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="memoryAdd" data-label="memoryAdd">M+</button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="memorySubtract" data-label="memorySubtract">M−</button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key" type="button" data-key="memoryStore" data-label="memoryStore">MS</button>
+        <button class="pwf-button pwf-button--quiet pwf-calc__memory-key pwf-calc__memory-list" type="button" data-key="memoryShow" data-label="memoryShow">M▾</button>
+      </div>
+
+      <div class="pwf-calc__menus" data-mode="scientific" hidden>
+        <details class="pwf-dropdown pwf-calc__menu">
+          <summary class="pwf-button pwf-button--quiet pwf-calc__memory-key" data-text="trigonometry">Trigonometry</summary>
+          <div class="pwf-dropdown__menu pwf-calc__menu-grid">
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="trigSecond" data-label="second" aria-pressed="false"><span>2<sup>nd</sup></span></button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="hyperbolic" data-label="hyperbolic" aria-pressed="false">hyp</button>
+          <span></span>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="sin" data-trig="sin">sin</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="cos" data-trig="cos">cos</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="tan" data-trig="tan">tan</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="sec" data-trig="sec">sec</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="csc" data-trig="csc">csc</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="cot" data-trig="cot">cot</button>
+          </div>
+        </details>
+        <details class="pwf-dropdown pwf-calc__menu">
+          <summary class="pwf-button pwf-button--quiet pwf-calc__memory-key" data-text="functions">Function</summary>
+          <div class="pwf-dropdown__menu pwf-calc__menu-grid">
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="abs" data-label="abs">|x|</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="floor" data-label="floor">⌊x⌋</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="ceil" data-label="ceil">⌈x⌉</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="rand" data-label="rand">rand</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="dms" data-label="dms">→dms</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="degrees" data-label="degrees">→deg</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="pwf-calc__menus" data-mode="programmer" hidden>
+        <details class="pwf-dropdown pwf-calc__menu">
+          <summary class="pwf-button pwf-button--quiet pwf-calc__memory-key" data-text="bitwise">Bitwise</summary>
+          <div class="pwf-dropdown__menu pwf-calc__menu-grid">
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="and" data-label="andLabel">AND</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="or" data-label="orLabel">OR</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="not" data-label="notLabel">NOT</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="nand" data-label="nandLabel">NAND</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="nor" data-label="norLabel">NOR</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="xor" data-label="xorLabel">XOR</button>
+          </div>
+        </details>
+        <details class="pwf-dropdown pwf-calc__menu">
+          <summary class="pwf-button pwf-button--quiet pwf-calc__memory-key" data-text="bitShift">Bit shift</summary>
+          <div class="pwf-dropdown__menu pwf-calc__menu-grid pwf-calc__menu-list">
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="shiftArithmetic" data-text="shift_arithmetic" aria-pressed="true">arithmetic</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="shiftLogical" data-text="shift_logical" aria-pressed="false">logical</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="shiftRotate" data-text="shift_rotate" aria-pressed="false">rotate</button>
+          <button class="pwf-button pwf-button--secondary pwf-calc__menu-key" type="button" data-key="shiftCarry" data-text="shift_carry" aria-pressed="false">carry</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="pwf-calc__keys pwf-calc__keys--programmer" role="group" data-label="keypad" data-mode="programmer" data-keypad="numbers" hidden>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:A">A</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="shiftLeft" data-label="shiftLeft">&lt;&lt;</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="shiftRight" data-label="shiftRight">&gt;&gt;</button>
+        <span class="pwf-calc__swap">
+  <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="clearEntry" data-label="clearEntry">CE</button>
+  <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="clear" data-label="clear">C</button>
+        </span>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="backspace" data-label="backspace">⌫</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:B">B</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="openParenthesis" data-label="openParenthesis">(<sub data-parentheses></sub></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="closeParenthesis" data-label="closeParenthesis">)</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="mod" data-label="mod">%</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="divide" data-label="divide">÷</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:C">C</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:7">7</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:8">8</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:9">9</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="multiply" data-label="multiply">×</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:D">D</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:4">4</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:5">5</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:6">6</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="minus" data-label="minus">−</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:E">E</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:1">1</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:2">2</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:3">3</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="plus" data-label="plus">+</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:F">F</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="negate" data-label="negate">+/−</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:0">0</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="decimal" data-label="decimal" disabled>.</button>
+        <button class="pwf-button pwf-calc__key pwf-calc__key--operator" type="button" data-key="equals" data-label="equals">=</button>
+      </div>
+      <div class="pwf-calc__bits" role="group" data-label="bitKeypad" data-bits hidden></div>
+
+      <div class="pwf-calc__keys pwf-calc__keys--scientific" role="group" data-label="keypad" data-mode="scientific" hidden>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="second" data-label="second" aria-pressed="false"><span>2<sup>nd</sup></span></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="pi" data-label="pi">π</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="euler" data-label="euler">e</button>
+        <span class="pwf-calc__swap">
+  <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="clearEntry" data-label="clearEntry">CE</button>
+  <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="clear" data-label="clear">C</button>
+        </span>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="backspace" data-label="backspace">⌫</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="square" data-label="square" data-second-row="0">x²</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="reciprocal" data-label="reciprocal"><span>¹/<i>x</i></span></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="abs" data-label="abs">|x|</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="exponentEntry" data-label="exponentEntry">exp</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="mod" data-label="mod">mod</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="sqrt" data-label="sqrt" data-second-row="1">²√x</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="openParenthesis" data-label="openParenthesis">(<sub data-parentheses></sub></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="closeParenthesis" data-label="closeParenthesis">)</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="factorial" data-label="factorial">n!</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="divide" data-label="divide">÷</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="power" data-label="power" data-second-row="2">xʸ</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:7">7</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:8">8</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:9">9</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="multiply" data-label="multiply">×</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="pow10" data-label="pow10" data-second-row="3">10ˣ</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:4">4</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:5">5</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:6">6</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="minus" data-label="minus">−</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="log" data-label="log" data-second-row="4">log</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:1">1</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:2">2</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:3">3</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="plus" data-label="plus">+</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="ln" data-label="ln" data-second-row="5">ln</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="negate" data-label="negate">+/−</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:0">0</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="decimal" data-label="decimal">.</button>
+        <button class="pwf-button pwf-calc__key pwf-calc__key--operator" type="button" data-key="equals" data-label="equals">=</button>
+      </div>
+
+      <div class="pwf-calc__keys" role="group" data-label="keypad" data-mode="standard">
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="percent" data-label="percent">%</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="clearEntry" data-label="clearEntry">CE</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="clear" data-label="clear">C</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="backspace" data-label="backspace"><svg class="pwf-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 5.5H20v13H8.5L3 12zM11.5 9l5 6M16.5 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="reciprocal" data-label="reciprocal"><span aria-hidden="true">¹/<i>x</i></span></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="square" data-label="square"><span aria-hidden="true"><i>x</i>²</span></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="sqrt" data-label="sqrt"><span aria-hidden="true">²√<i>x</i></span></button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="divide" data-label="divide">÷</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:7">7</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:8">8</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:9">9</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="multiply" data-label="multiply">×</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:4">4</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:5">5</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:6">6</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="minus" data-label="minus">−</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:1">1</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:2">2</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:3">3</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--operator" type="button" data-key="plus" data-label="plus">+</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="negate" data-label="negate">+/−</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:0">0</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="decimal" data-label="decimal">.</button>
+        <button class="pwf-button pwf-calc__key pwf-calc__key--operator" type="button" data-key="equals" data-label="equals">=</button>
+      </div>
+      </div>
+
+      <div class="pwf-calc__converter" data-view="converter" hidden>
+        <div class="pwf-calc__convert-side">
+          <button class="pwf-calc__convert-value" type="button" data-value="from" aria-pressed="true">0</button>
+          <select class="pwf-select" data-unit="from" data-label="fromUnit"></select>
+        </div>
+        <div class="pwf-calc__convert-side">
+          <button class="pwf-calc__convert-value" type="button" data-value="to" aria-pressed="false">0</button>
+          <select class="pwf-select" data-unit="to" data-label="toUnit"></select>
+        </div>
+        <div class="pwf-calc__extras" data-extras-box hidden>
+          <span data-text="aboutEqual">About equal to</span>
+          <ul data-extras></ul>
+        </div>
+        <div class="pwf-calc__keys pwf-calc__keys--converter" role="group" data-label="keypad">
+        <span></span>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="clearEntry" data-label="clearEntry">CE</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--function" type="button" data-key="backspace" data-label="backspace">⌫</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:7">7</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:8">8</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:9">9</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:4">4</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:5">5</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:6">6</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:1">1</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:2">2</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:3">3</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="negate" data-label="negate">+/−</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="digit:0">0</button>
+        <button class="pwf-button pwf-button--secondary pwf-calc__key pwf-calc__key--digit" type="button" data-key="decimal" data-label="decimal">.</button>
+        </div>
+      </div>
+
+      <div class="pwf-calc__date" data-view="date" hidden>
+        <label class="pwf-field"><span class="pwf-label" data-text="dateMode">Calculation</span>
+          <select class="pwf-select" data-date-mode>
+            <option value="difference" data-text="dateDifference">Difference between dates</option>
+            <option value="shift" data-text="dateShift">Add or subtract days</option>
+          </select>
+        </label>
+        <div class="pwf-stack" data-date-view="difference">
+          <label class="pwf-field"><span class="pwf-label" data-text="dateFrom">From</span><input class="pwf-input" type="date" min="1601-01-01" max="9999-12-31" data-date="from" data-pwf-date></label>
+          <label class="pwf-field"><span class="pwf-label" data-text="dateTo">To</span><input class="pwf-input" type="date" min="1601-01-01" max="9999-12-31" data-date="to" data-pwf-date></label>
+        </div>
+        <div class="pwf-stack" data-date-view="shift" hidden>
+          <label class="pwf-field"><span class="pwf-label" data-text="dateFrom">From</span><input class="pwf-input" type="date" min="1601-01-01" max="9999-12-31" data-date="start" data-pwf-date></label>
+          <fieldset class="pwf-cluster"><legend class="pwf-visually-hidden" data-text="dateDirection">Direction</legend>
+            <label class="pwf-choice"><input type="radio" name="direction" value="add" data-direction checked><span data-text="dateAdd">Add</span></label>
+            <label class="pwf-choice"><input type="radio" name="direction" value="subtract" data-direction><span data-text="dateSubtract">Subtract</span></label>
+          </fieldset>
+          <div class="pwf-calc__offsets">
+            <label class="pwf-field"><span class="pwf-label" data-text="label_years">years</span><input class="pwf-input" type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-offset="years"></label>
+            <label class="pwf-field"><span class="pwf-label" data-text="label_months">months</span><input class="pwf-input" type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-offset="months"></label>
+            <label class="pwf-field"><span class="pwf-label" data-text="label_days">days</span><input class="pwf-input" type="number" min="0" max="999" step="1" value="0" inputmode="numeric" data-offset="days"></label>
+          </div>
+        </div>
+        <div class="pwf-calc__date-result" role="status">
+          <span class="pwf-label" data-text="dateResult">Result</span>
+          <strong data-date-result></strong>
+          <span data-date-detail></span>
+        </div>
+      </div>
+
+      <div class="pwf-calc__graph" data-view="graph" hidden>
+        <div class="pwf-calc__plot">
+          <canvas tabindex="0" role="img" data-label="graphCanvas"></canvas>
+          <div class="pwf-calc__zoom">
+            <button class="pwf-button pwf-button--secondary" type="button" data-zoom="in" data-label="zoomIn">+</button>
+            <button class="pwf-button pwf-button--secondary" type="button" data-zoom="out" data-label="zoomOut">−</button>
+            <button class="pwf-button pwf-button--secondary" type="button" data-zoom="reset" data-label="zoomReset">⌂</button>
+          </div>
+          <output class="pwf-calc__trace" data-trace></output>
+        </div>
+        <div class="pwf-calc__graph-side">
+          <ol class="pwf-calc__equations" data-equations></ol>
+          <button class="pwf-button pwf-button--secondary" type="button" data-add-equation data-text="graphAdd">Add equation</button>
+          <p class="pwf-hint" data-text="graphHelp"></p>
+          <div class="pwf-stack" data-variables></div>
+          <h2 class="pwf-calc__graph-heading" data-text="graphFeatures">Special points in view</h2>
+          <ul class="pwf-calc__features" data-features></ul>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="pwf-calc__panel" id="panel" data-label="panel" data-pwf-dialog-backdrop-close>
+      <div class="pwf-tabs pwf-calc__tabs" data-pwf-tabs>
+        <div class="pwf-calc__panel-bar">
+          <div class="pwf-tabs__list" role="tablist" data-label="panel">
+            <button class="pwf-tabs__tab" id="tab-history" type="button" role="tab" aria-selected="true" aria-controls="view-history" data-text="history">History</button>
+            <button class="pwf-tabs__tab" id="tab-memory" type="button" role="tab" aria-selected="false" aria-controls="view-memory" data-text="memory">Memory</button>
+          </div>
+          <button class="pwf-button pwf-button--quiet pwf-calc__icon pwf-calc__panel-close" type="button" data-pwf-dialog-close data-label="close">×</button>
+        </div>
+        <div class="pwf-calc__view" id="view-history" role="tabpanel" aria-labelledby="tab-history">
+          <p class="pwf-calc__empty" data-empty="history" data-text="historyEmpty">There is no history yet.</p>
+          <ol class="pwf-calc__records" data-list="history"></ol>
+          <button class="pwf-button pwf-button--quiet pwf-calc__clear" type="button" data-clear="history" data-text="historyClear" hidden>Clear history</button>
+        </div>
+        <div class="pwf-calc__view" id="view-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+          <p class="pwf-calc__empty" data-empty="memory" data-text="memoryEmpty">There is nothing in memory.</p>
+          <ol class="pwf-calc__records" data-list="memory"></ol>
+          <button class="pwf-button pwf-button--quiet pwf-calc__clear" type="button" data-clear="memory" data-text="memoryClearAll" hidden>Clear memory</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <dialog class="pwf-dialog" id="modes" aria-labelledby="modes-title" data-pwf-dialog-backdrop-close>
+    <div class="pwf-dialog__body pwf-stack">
+      <h2 id="modes-title" data-text="modes">Mode</h2>
+      <h3 data-text="groupCalculator">Calculator</h3>
+      <ul class="pwf-calc__mode-list">
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="standard"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="scientific"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="graphing"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="programmer"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="date"></button></li>
+      </ul>
+      <h3 data-text="groupConverter">Converter</h3>
+      <ul class="pwf-calc__mode-list">
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-volume"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-length"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-weight"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-temperature"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-energy"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-area"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-speed"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-time"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-power"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-data"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-pressure"></button></li>
+        <li><button class="pwf-button pwf-button--secondary" type="button" data-choose-mode="convert-angle"></button></li>
+      </ul>
+    </div>
+    <div class="pwf-dialog__footer"><button class="pwf-button" type="button" data-pwf-dialog-close data-text="close">Close</button></div>
+  </dialog>
+
+  <dialog class="pwf-dialog" id="settings" aria-labelledby="settings-title" data-pwf-dialog-backdrop-close>
+    <div class="pwf-dialog__body pwf-stack">
+      <h2 id="settings-title" data-text="settings">Settings</h2>
+      <label class="pwf-field"><span class="pwf-label" data-text="theme">Theme</span><select class="pwf-select" data-pwf-theme-select></select></label>
+      <label class="pwf-field"><span class="pwf-label" data-text="variation">Variation</span><select class="pwf-select" data-pwf-theme-variant-select></select></label>
+      <label class="pwf-field"><span class="pwf-label" data-text="colorScheme">Color scheme</span>
+        <select class="pwf-select" data-pwf-pref="colorScheme">
+          <option value="auto" data-text="schemeAuto">Same as the system</option>
+          <option value="light" data-text="schemeLight">Light</option>
+          <option value="dark" data-text="schemeDark">Dark</option>
+        </select>
+      </label>
+      <label class="pwf-field"><span class="pwf-label" data-text="language">Language</span>
+        <select class="pwf-select" data-pwf-language disabled>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </label>
+      <h3 data-text="shortcuts">Keys</h3>
+      <p class="pwf-hint" data-text="shortcutList"></p>
+    </div>
+    <div class="pwf-dialog__footer"><button class="pwf-button" type="button" data-pwf-dialog-close data-text="close">Close</button></div>
+  </dialog>
+  <p class="pwf-visually-hidden" role="status" data-announce></p>
+</body>
+</html>

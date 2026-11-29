@@ -6,3 +6,8 @@ local/
 
 # Real assets and texts for the Pangom example (fonts, imagery, copy). Local only.
 examples/pangom-site/site-assets/
+
+# Rust build output and built programs; programs belong to releases.
+pwf-x/**/target/
+*.exe
+!pwf-x/apps/calculator.exe/

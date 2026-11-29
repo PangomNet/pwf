@@ -45,6 +45,39 @@ resolves unknown or stored values to a valid one.
 | `experience` | `blue`, `olive`, `silver` |
 | `chunky-90s` | `standard`, `spruce`, `rose`, `brick` |
 | `metro` | `cobalt`, `teal`, `violet`, `orange` |
+| `pangom` | `red`, `blue`, `green`, `lime` |
+
+A variant's `name` is English; `names` holds further languages, German at
+least.
+
+## Theme picker
+
+Applications do not repeat the list of themes. The build writes
+`theme-catalog.js` from the manifests, and `createThemePicker()` offers every
+theme with its variants:
+
+```html
+<label class="pwf-field"><span class="pwf-label">Theme</span>
+  <select class="pwf-select" data-pwf-theme-select></select></label>
+<label class="pwf-field"><span class="pwf-label">Variation</span>
+  <select class="pwf-select" data-pwf-theme-variant-select></select></label>
+```
+
+```js
+import { createThemeManager, createThemePicker } from './dist/pwf.js';
+import { themeCatalog } from './dist/theme-catalog.js';
+
+const manager = createThemeManager();
+themeCatalog().forEach((theme) => manager.register(theme));
+createThemePicker(document, { manager, storage: localStorage });
+```
+
+An application that ships only some themes registers only those. The picker
+groups themes by category, names variants in the page language, and remembers
+the variant of each theme. Without `storage` nothing is stored; with it, the
+choice is kept under `pwf.theme`, so pages of one origin that use that key share
+it. Write both fields in the order theme, variant, color scheme. Without
+JavaScript the page keeps the theme its server rendered.
 
 ### Theme features
 

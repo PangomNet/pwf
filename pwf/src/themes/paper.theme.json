@@ -25,19 +25,31 @@
   "variants": [
     {
       "id": "indigo",
-      "name": "Indigo"
+      "name": "Indigo",
+      "names": {
+        "de": "Indigo"
+      }
     },
     {
       "id": "teal",
-      "name": "Teal"
+      "name": "Teal",
+      "names": {
+        "de": "Teal"
+      }
     },
     {
       "id": "deep-orange",
-      "name": "Dunkelorange"
+      "name": "Deep orange",
+      "names": {
+        "de": "Dunkelorange"
+      }
     },
     {
       "id": "pink",
-      "name": "Pink"
+      "name": "Pink",
+      "names": {
+        "de": "Pink"
+      }
     }
   ]
 }

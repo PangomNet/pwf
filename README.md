@@ -11,7 +11,7 @@ The repository is organized in three parts that are versioned separately:
 | --- | --- |
 | [pwf](pwf/README.md) | the core: how interfaces are built and behave; works from static files |
 | [pwf-w](pwf-w/README.md) | web and server layer; PHP is an optional adapter |
-| [pwf-x](pwf-x/README.md) | desktop and Android applications; not started yet |
+| [pwf-x](pwf-x/README.md) | applications; first one: the PWF Calculator as a [web app](pwf-x/apps/calculator/README.md) and as a [native Windows program](pwf-x/apps/calculator.exe/README.md) |
 
 The first PWF concept stays available as the tag
 [`v0.1.0-alpha.6`](https://github.com/PangomNet/pwf/tree/v0.1.0-alpha.6).

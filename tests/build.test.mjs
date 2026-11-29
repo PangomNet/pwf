@@ -193,10 +193,21 @@ test('theme manager keeps optional designs removable and storage-free', async ()
   assert.match(metro, /prefers-reduced-motion: no-preference/);
   assert.match(metro, /data-pwf-motion="reduce"/);
   assert.doesNotMatch(manager, /localStorage|sessionStorage|document\.cookie/);
-  for (const id of ['panplay-studio', 'artwork', 'stadium', 'chunky-90s', 'experience', 'metro', 'black-edition', 'australian-toddler']) {
-    assert.ok(catalog.includes(`id: '${id}'`), id);
+  // Applications take the list from the core instead of repeating it.
+  assert.match(catalog, /themeCatalog\(\)/);
+  const { themeCatalog } = await import('../dist/theme-catalog.js');
+  const offered = themeCatalog();
+  const sources = (await readdir(new URL('../pwf/src/themes/', import.meta.url))).filter((file) => file.endsWith('.theme.json'));
+  assert.equal(offered.length, sources.length);
+  for (const theme of offered) {
+    const manifest = JSON.parse(await read(`../pwf/src/themes/${theme.id}.theme.json`));
+    assert.deepEqual(theme.variants, manifest.variants, theme.id);
+    for (const style of theme.styles) await access(new URL(style));
+    for (const variant of theme.variants || []) assert.ok(variant.name && variant.names.de, `${theme.id}/${variant.id}`);
   }
-  assert.doesNotMatch(catalog, /id: 'panplay-(?!studio)/);
+  assert.equal(offered[0].id, 'standard');
+  assert.ok(offered.every((theme) => !/^panplay-(?!studio)/.test(theme.id)));
+  assert.ok(themeCatalog('https://example.org/t/').every((theme) => theme.styles[0].startsWith('https://example.org/t/')));
 
   const { getThemeModeState } = await import(new URL(`../dist/pwf.js?theme=${Date.now()}`, import.meta.url));
   assert.deepEqual({ ...getThemeModeState({ modes: ['dark'] }, 'auto'), supported: [...getThemeModeState({ modes: ['dark'] }, 'auto').supported] }, { requested: 'auto', resolved: 'dark', locked: true, supported: ['dark'] });

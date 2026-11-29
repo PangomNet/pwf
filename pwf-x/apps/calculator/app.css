@@ -1,0 +1,758 @@
+/*
+ * Layout of the calculator. Colors, shapes, and fonts come from the PWF theme,
+ * so every theme restyles the keys.
+ */
+.pwf-calc-page {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.pwf-calc {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* The stage color, because some themes paint a wallpaper behind the page. */
+.pwf-calc__main {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--pwf-shell-stage);
+  color: var(--pwf-color-text);
+}
+
+/* A card header, so themes draw their window title bar here. */
+.pwf-calc .pwf-calc__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: -0.25rem -0.25rem 0;
+  border-radius: 0;
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+}
+
+.pwf-calc__title {
+  margin: 0 auto 0 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.pwf-calc .pwf-calc__icon {
+  width: 2.75rem;
+  min-height: 2.5rem;
+  padding: 0;
+  color: var(--pwf-color-text);
+}
+
+.pwf-calc .pwf-calc__bar .pwf-calc__icon {
+  color: inherit;
+}
+
+.pwf-calc__screen {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0 0.6rem;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.pwf-calc__expression {
+  min-height: 1.5rem;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  color: var(--pwf-color-text-muted);
+  white-space: nowrap;
+}
+
+.pwf-calc__result {
+  display: block;
+  overflow: hidden;
+  font-size: clamp(2rem, 9vh, 3.5rem);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.pwf-calc__result--error {
+  font-size: 1.4rem;
+  white-space: normal;
+}
+
+.pwf-calc__memory {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.pwf-calc .pwf-calc__memory-key {
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0;
+  color: var(--pwf-color-text);
+  font-size: 0.875rem;
+}
+
+.pwf-calc__keys {
+  flex: 0 1 62%;
+  min-height: 15rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.pwf-calc [data-mode][hidden],
+.pwf-calc [data-key][hidden] {
+  display: none;
+}
+
+.pwf-calc__keys--scientific {
+  flex-basis: 58%;
+  min-height: 17rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+
+.pwf-calc .pwf-calc__keys--scientific .pwf-calc__key {
+  font-size: clamp(0.9rem, 2.4vh, 1.2rem);
+}
+
+.pwf-calc .pwf-calc__keys--scientific .pwf-calc__key--digit {
+  font-size: clamp(1.05rem, 3vh, 1.4rem);
+}
+
+/* CE and C share one place. */
+.pwf-calc__swap {
+  display: grid;
+}
+
+.pwf-calc__angles,
+.pwf-calc__menus {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.pwf-calc__angles .pwf-calc__memory-key {
+  min-width: 4rem !important;
+}
+
+/* Both menus open at the start of the row, so neither leaves a narrow window. */
+.pwf-calc__menus {
+  position: relative;
+}
+
+.pwf-calc .pwf-calc__menu {
+  position: static;
+}
+
+.pwf-calc .pwf-calc__menu > summary {
+  list-style: none;
+  padding-inline: 0.75rem;
+}
+
+.pwf-calc__menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+
+.pwf-calc .pwf-calc__menu-grid {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  width: min(18rem, calc(100vw - 1rem));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.pwf-calc .pwf-calc__menu-key {
+  min-width: 0;
+  padding: 0;
+}
+
+.pwf-calc [data-key][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--pwf-color-accent);
+}
+
+.pwf-calc__mode-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwf-calc__mode-list .pwf-button {
+  width: 100%;
+  min-height: 2.5rem;
+}
+
+.pwf-calc__mode-list [aria-current="true"] {
+  box-shadow: inset 0.3rem 0 var(--pwf-color-accent);
+}
+
+.pwf-calc .pwf-calc__key {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1rem, 3vh, 1.35rem);
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.pwf-calc .pwf-calc__key--digit {
+  font-size: clamp(1.15rem, 3.4vh, 1.55rem);
+  font-weight: 750;
+}
+
+.pwf-calc .pwf-calc__key--function {
+  font-weight: 500;
+}
+
+/* The digits stand out; the other keys step back a little, whatever the theme. */
+.pwf-calc :is(.pwf-calc__key--function, .pwf-calc__key--operator).pwf-button--secondary {
+  filter: brightness(0.97);
+}
+
+.pwf-calc .pwf-calc__key .pwf-icon {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+/* Keys pressed on the keyboard answer like keys pressed with the pointer. */
+.pwf-calc [data-key][data-pressed] {
+  translate: 0 1px;
+  filter: brightness(0.88);
+}
+
+/* History and memory: a sheet over the keys in a narrow window. */
+.pwf-calc__panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: min(70dvh, 30rem);
+  max-height: 100%;
+  margin: auto 0 0;
+  border: 0;
+  border-top: 1px solid var(--pwf-color-border);
+  padding: 0;
+  background: var(--pwf-color-surface-solid);
+  color: var(--pwf-color-text);
+}
+
+.pwf-calc__panel::backdrop {
+  background: var(--pwf-color-backdrop);
+}
+
+.pwf-calc__panel[open],
+.pwf-calc__tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.pwf-calc__tabs {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.pwf-calc__panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem 0;
+}
+
+.pwf-calc__panel-bar .pwf-tabs__list {
+  flex: 1 1 auto;
+}
+
+.pwf-calc .pwf-calc__view {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0.5rem 0.5rem;
+}
+
+.pwf-calc .pwf-calc__view[hidden] {
+  display: none;
+}
+
+.pwf-calc__empty {
+  margin: 0.75rem 0.5rem;
+  color: var(--pwf-color-text-muted);
+}
+
+.pwf-calc__records {
+  min-height: 0;
+  flex: 0 1 auto;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwf-calc__record {
+  width: 100%;
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+  border: 0;
+  border-radius: var(--pwf-radius-sm);
+  padding: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.pwf-calc__record:hover {
+  background: var(--pwf-color-surface-muted);
+}
+
+.pwf-calc__record-line {
+  color: var(--pwf-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.pwf-calc__record-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.pwf-calc__stored {
+  display: grid;
+  justify-items: end;
+  border-bottom: 1px solid var(--pwf-color-border);
+}
+
+.pwf-calc .pwf-calc__tool {
+  min-height: 2rem;
+  padding: 0 0.7rem;
+  color: var(--pwf-color-text);
+  font-size: 0.8rem;
+}
+
+.pwf-calc__tools {
+  padding-block-end: 0.25rem;
+}
+
+.pwf-calc .pwf-calc__clear {
+  align-self: flex-end;
+  margin-block-start: auto;
+}
+
+.pwf-calc .pwf-calc__clear[hidden] {
+  display: none;
+}
+
+.pwf-calc__calculator,
+.pwf-calc__converter {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.pwf-calc [data-view][hidden],
+.pwf-calc__bits[hidden],
+.pwf-calc [data-keypad][hidden],
+.pwf-calc [data-date-view][hidden],
+.pwf-calc__extras[hidden] {
+  display: none;
+}
+
+/* Modes without history and memory use the whole window. */
+.pwf-calc[data-panel="off"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pwf-calc[data-panel="off"] > .pwf-calc__panel,
+.pwf-calc[data-panel="off"] .pwf-calc__history-button,
+.pwf-calc[data-history="off"] .pwf-calc__history-button,
+.pwf-calc[data-history="off"] #tab-history {
+  display: none;
+}
+
+.pwf-calc__keys--programmer {
+  flex-basis: 52%;
+  min-height: 15rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pwf-calc__radixes {
+  display: grid;
+}
+
+.pwf-calc__radix {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+  border: 0;
+  border-inline-start: 0.2rem solid transparent;
+  padding: 0.15rem 0.6rem;
+  background: transparent;
+  color: var(--pwf-color-text);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pwf-calc__radix output {
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.pwf-calc__radix[aria-pressed="true"] {
+  border-inline-start-color: var(--pwf-color-accent);
+  font-weight: 700;
+}
+
+.pwf-calc__menu-list {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.pwf-calc__bits {
+  flex: 0 1 52%;
+  min-height: 15rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: space-evenly;
+  gap: 0.25rem 0.6rem;
+  padding-inline: 0.25rem;
+}
+
+.pwf-calc__nibble {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  text-align: center;
+}
+
+.pwf-calc__bit {
+  min-width: 0;
+  border: 0;
+  border-radius: var(--pwf-radius-sm);
+  padding: 0.35rem 0;
+  background: transparent;
+  color: var(--pwf-color-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.pwf-calc__bit[aria-pressed="true"] {
+  color: var(--pwf-color-accent);
+  font-weight: 800;
+}
+
+.pwf-calc__bit:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.pwf-calc__nibble small {
+  grid-column: 4;
+  color: var(--pwf-color-text-muted);
+  font-size: 0.65rem;
+}
+
+.pwf-calc__convert-side {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.25rem 0.6rem;
+}
+
+.pwf-calc__convert-value {
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--pwf-color-text);
+  font: inherit;
+  font-size: clamp(1.6rem, 5.5vh, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.pwf-calc__convert-value[aria-pressed="true"] {
+  font-weight: 800;
+}
+
+.pwf-calc__extras {
+  min-height: 0;
+  overflow: auto;
+  padding-inline: 0.6rem;
+  color: var(--pwf-color-text-muted);
+  font-size: 0.85rem;
+}
+
+.pwf-calc__extras ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwf-calc__extras strong {
+  color: var(--pwf-color-text);
+}
+
+.pwf-calc__keys--converter {
+  flex: 0 1 50%;
+  min-height: 12rem;
+  margin-block-start: auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+}
+
+.pwf-calc__date {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  width: min(100%, 32rem);
+  padding: 0.75rem;
+}
+
+.pwf-calc__date fieldset {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.pwf-calc__offsets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.pwf-calc__date-result {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.pwf-calc__date-result strong {
+  font-size: 1.35rem;
+}
+
+.pwf-calc__graph {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-rows: minmax(14rem, 3fr) minmax(0, 2fr);
+  gap: 0.5rem;
+}
+
+.pwf-calc__plot {
+  position: relative;
+  min-height: 0;
+}
+
+/* The script reads text and grid colors from these two properties. */
+.pwf-calc__plot canvas {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--pwf-color-border);
+  background: var(--pwf-color-surface-solid);
+  color: var(--pwf-color-text);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.pwf-calc__zoom {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.4rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pwf-calc .pwf-calc__zoom .pwf-button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+}
+
+.pwf-calc__trace {
+  position: absolute;
+  inset-block-end: 0.4rem;
+  inset-inline-start: 0.4rem;
+  background: var(--pwf-color-surface-solid);
+  color: var(--pwf-color-text);
+  font-size: 0.85rem;
+}
+
+.pwf-calc__graph-side {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.pwf-calc__graph-side > * {
+  flex: 0 0 auto;
+}
+
+.pwf-calc__equations,
+.pwf-calc__features {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pwf-calc__equation {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pwf-calc__equations .pwf-error {
+  margin: 0;
+}
+
+.pwf-calc__graph-heading {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+.pwf-calc__features {
+  font-size: 0.875rem;
+}
+
+@media (min-width: 52rem) {
+  .pwf-calc__graph {
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+.pwf-calc__noscript {
+  margin: 1rem;
+}
+
+/* A wide window shows history and memory beside the keys. */
+@media (min-width: 42rem) {
+  .pwf-calc {
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
+  }
+
+  .pwf-calc__panel {
+    position: static;
+    height: 100%;
+    margin: 0;
+    border-top: 0;
+    border-inline-start: 1px solid var(--pwf-color-border);
+    background: transparent;
+  }
+
+  .pwf-calc .pwf-calc__history-button,
+  .pwf-calc .pwf-calc__panel-close,
+  .pwf-calc .pwf-calc__memory-list {
+    display: none;
+  }
+
+  .pwf-calc__memory {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Short windows, such as a phone held sideways, give the keys the room. */
+@media (max-height: 30rem) {
+  .pwf-calc__keys,
+  .pwf-calc__keys--scientific {
+    flex-basis: 70%;
+    min-height: 0;
+  }
+
+  .pwf-calc__angles,
+  .pwf-calc__menus {
+    max-height: 1.75rem;
+  }
+
+  .pwf-calc__result {
+    font-size: 1.75rem;
+  }
+
+  .pwf-calc__expression {
+    min-height: 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  .pwf-calc .pwf-calc__memory-key,
+  .pwf-calc .pwf-calc__icon {
+    min-height: 1.75rem;
+  }
+}
+
+/* The headings of the settings sit close to what they name. */
+.pwf-calc-page :is(#settings, #modes) :is(h2, h3) {
+  margin: 0;
+}
+
+/* Small phones: the programmer mode has the most rows, so they move closer. */
+@media (max-height: 40rem) {
+  .pwf-calc__keys--programmer,
+  .pwf-calc__bits {
+    flex: 1 1 0;
+    min-height: 11rem;
+  }
+
+  .pwf-calc__calculator:has(> .pwf-calc__radixes:not([hidden])) .pwf-calc__screen {
+    flex: 0 0 auto;
+  }
+
+  .pwf-calc__calculator:has(> .pwf-calc__radixes:not([hidden])) .pwf-calc__result {
+    font-size: 1.75rem;
+  }
+
+  .pwf-calc__calculator:has(> .pwf-calc__radixes:not([hidden])) .pwf-calc__expression {
+    min-height: 1.1rem;
+    font-size: 0.875rem;
+  }
+
+  .pwf-calc__radix {
+    padding-block: 0;
+    line-height: 1.3;
+  }
+
+  .pwf-calc__calculator:has(> .pwf-calc__radixes:not([hidden])) .pwf-calc__memory-key {
+    min-height: 1.9rem;
+  }
+}

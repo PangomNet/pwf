@@ -4,6 +4,7 @@
  * into any page, with or without the application shell.
  */
 import { SETTINGS } from './config.js';
+import { variantName } from './theme-picker.js';
 
 const LABELS = Object.freeze({
   en: { 'appearance.theme': 'Theme', 'appearance.themeVariant': 'Variation', 'appearance.colorScheme': 'Color scheme', 'appearance.contrast': 'Contrast', 'appearance.motion': 'Motion', 'appearance.scale': 'Scale', 'appearance.layout': 'Content width', 'progress.enabled': 'Show the loading bar', auto: 'Automatic', light: 'Light', dark: 'Dark', standard: 'Standard', more: 'More contrast', full: 'Full', reduce: 'Reduced', normal: 'Normal', wide: 'Wide', fluid: 'Fluid', reset: 'Reset to the defaults', none: 'There is nothing to set here.' },
@@ -34,7 +35,7 @@ export function renderSettingsPanel(container, { store, language, themes = [], l
     if (key === 'appearance.theme') return themes.map((theme) => [theme.id, theme.name]);
     if (key === 'appearance.themeVariant') {
       const theme = themes.find((item) => item.id === store.get('appearance.theme'));
-      return (theme?.variants || []).map((variant) => [variant.id, variant.name]);
+      return (theme?.variants || []).map((variant) => [variant.id, variantName(variant, code)]);
     }
     return (SETTINGS[key].userValues || SETTINGS[key].values).map((value) => [value, text[value] || value]);
   };

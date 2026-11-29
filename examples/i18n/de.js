@@ -11,6 +11,7 @@ export default Object.freeze({
   'Open dialog': 'Dialog öffnen',
   'Live preferences': 'Einstellungen live ausprobieren',
   'Color scheme': 'Farbschema',
+  'Variation': 'Variation',
   'Automatic': 'Automatisch',
   'Light': 'Hell',
   'Dark': 'Dunkel',

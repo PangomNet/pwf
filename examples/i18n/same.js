@@ -14,6 +14,6 @@ export default Object.freeze([
   'Optional', 'orange', 'Orange', 'Pangom', 'Pangom Light', 'Pangom Web Framework', 'PanPlay Studio', 'Paper',
   'pride', 'Pride', 'PW', 'PWF', 'PWF & ONA', 'PWF Cloud', 'PWF Media Demo', 'PWF Showcase', 'PWF Standard',
   'Quiet', 'Readme', 'red', 'Roadmap', 'rose', 'sand', 'Sand', 'snow', 'source', 'Space Stage', 'Sport',
-  'Stadium', 'Status', 'Tabs', 'teal', 'Teal', 'The Player', 'Theme', 'Themes', 'Toast', 'violet', 'VP',
+  'Stadium', 'Standard', 'Status', 'Tabs', 'teal', 'Teal', 'The Player', 'Theme', 'Themes', 'Toast', 'violet', 'VP',
   'Winter', 'Zoom',
 ]);

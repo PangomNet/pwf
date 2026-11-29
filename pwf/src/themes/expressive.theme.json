@@ -25,19 +25,31 @@
   "variants": [
     {
       "id": "violet",
-      "name": "Violett"
+      "name": "Violet",
+      "names": {
+        "de": "Violett"
+      }
     },
     {
       "id": "ocean",
-      "name": "Ozean"
+      "name": "Ocean",
+      "names": {
+        "de": "Ozean"
+      }
     },
     {
       "id": "leaf",
-      "name": "Blatt"
+      "name": "Leaf",
+      "names": {
+        "de": "Blatt"
+      }
     },
     {
       "id": "sunset",
-      "name": "Abendrot"
+      "name": "Sunset",
+      "names": {
+        "de": "Abendrot"
+      }
     }
   ]
 }

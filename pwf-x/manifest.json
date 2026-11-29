@@ -1,0 +1,7 @@
+{
+  "id": "pwf-x",
+  "name": "PWF applications",
+  "version": "0.1.0-alpha.1",
+  "pwfVersion": ">=0.1.0-alpha.7 <0.2.0",
+  "license": "MIT"
+}

@@ -52,6 +52,814 @@
       "notice": "LICENSE; requires a consumer-supplied PHP 8.0 or newer runtime"
     },
     {
+      "name": "PWF Calculator application and icon",
+      "kind": "first-party",
+      "version": "0.1.0-alpha.1",
+      "license": "MIT",
+      "distribution": "source",
+      "notice": "LICENSE; code and icon made for PWF"
+    },
+    {
+      "name": "Windows Calculator (unit data and behavior)",
+      "kind": "adapted-code-and-data",
+      "version": "79e1ac53",
+      "license": "MIT",
+      "distribution": "source",
+      "homepage": "https://github.com/microsoft/calculator",
+      "notice": "THIRD_PARTY_NOTICES.md; unit tables and unit names in pwf-x/apps/calculator/js/units-data.js, and logic rebuilt from its code; no source files, artwork, or fonts"
+    },
+    {
+      "name": "PWF Calculator, native",
+      "kind": "first-party",
+      "version": "0.1.0-alpha.1",
+      "license": "MIT",
+      "distribution": "source",
+      "notice": "LICENSE; pwf-x/apps/calculator.exe"
+    },
+    {
+      "name": "accesskit (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.24.1",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/accesskit",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "adler2 (Rust crate)",
+      "kind": "rust-crate",
+      "version": "2.0.1",
+      "license": "0BSD OR MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/adler2",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "ahash (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.8.12",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/ahash",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "arboard (Rust crate)",
+      "kind": "rust-crate",
+      "version": "3.6.1",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/arboard",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "arrayvec (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.7.8",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/arrayvec",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "bitflags (Rust crate)",
+      "kind": "rust-crate",
+      "version": "2.13.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/bitflags",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "bytemuck (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.25.2",
+      "license": "Zlib OR Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/bytemuck",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "byteorder-lite (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.0",
+      "license": "Unlicense OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/byteorder-lite",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "cfg-if (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.0.5",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/cfg-if",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "clipboard-win (Rust crate)",
+      "kind": "rust-crate",
+      "version": "5.4.1",
+      "license": "BSL-1.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/clipboard-win",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "color (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.3.3",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/color",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "crc32fast (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.5.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/crc32fast",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "cursor-icon (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/cursor-icon",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "dpi (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.2",
+      "license": "Apache-2.0 AND MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/dpi",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "ecolor (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/ecolor",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "eframe (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/eframe",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "egui (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/egui",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "egui-winit (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/egui-winit",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "egui_glow (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/egui_glow",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "either (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.19.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/either",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "emath (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/emath",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "epaint (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/epaint",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "epaint_default_fonts (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.36.2",
+      "license": "(MIT OR Apache-2.0) AND OFL-1.1 AND Ubuntu-font-1.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/epaint_default_fonts",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "error-code (Rust crate)",
+      "kind": "rust-crate",
+      "version": "3.4.0",
+      "license": "BSL-1.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/error-code",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "euclid (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.22.14",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/euclid",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "fdeflate (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.3.7",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/fdeflate",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "fearless_simd (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.4.1",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/fearless_simd",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "flate2 (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.1.10",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/flate2",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "foldhash (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.2.0",
+      "license": "Zlib",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/foldhash",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "font-types (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.12.6",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/font-types",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "glow (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.17.0",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/glow",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "glutin (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.32.3",
+      "license": "Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/glutin",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "glutin-winit (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.5.0",
+      "license": "MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/glutin-winit",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "glutin_egl_sys (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.7.1",
+      "license": "Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/glutin_egl_sys",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "glutin_wgl_sys (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.6.1",
+      "license": "Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/glutin_wgl_sys",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "guillotiere (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.7.0",
+      "license": "MIT/Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/guillotiere",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "harfrust (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.12.0",
+      "license": "MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/harfrust",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "hashbrown (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.17.1",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/hashbrown",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "image (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.25.10",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/image",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "itertools (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.15.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/itertools",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "kurbo (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.13.1",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/kurbo",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "libloading (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.8.9",
+      "license": "ISC",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/libloading",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "linebender_resource_handle (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.1",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/linebender_resource_handle",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "lock_api (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.4.14",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/lock_api",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "log (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.4.34",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/log",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "miniz_oxide (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.8.9",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/miniz_oxide",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "miniz_oxide (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.9.1",
+      "license": "MIT OR Zlib OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/miniz_oxide",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "moxcms (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.8.1",
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/moxcms",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "nohash-hasher (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.2.0",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/nohash-hasher",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "num-traits (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.2.19",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/num-traits",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "once_cell (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.21.4",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/once_cell",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "parking_lot (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.12.5",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/parking_lot",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "parking_lot_core (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.9.12",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/parking_lot_core",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "peniko (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.6.1",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/peniko",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "pin-project-lite (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.2.17",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/pin-project-lite",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "png (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.18.1",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/png",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "polycool (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.4.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/polycool",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "profiling (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.0.18",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/profiling",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "pxfm (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.30",
+      "license": "BSD-3-Clause OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/pxfm",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "raw-window-handle (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.6.2",
+      "license": "MIT OR Apache-2.0 OR Zlib",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/raw-window-handle",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "read-fonts (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.41.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/read-fonts",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "scopeguard (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.2.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/scopeguard",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "self_cell (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.3.0",
+      "license": "Apache-2.0 OR GPL-2.0-only",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/self_cell",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "simd-adler32 (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.3.10",
+      "license": "MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/simd-adler32",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "skrifa (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.44.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/skrifa",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "smallvec (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.16.3",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/smallvec",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "smol_str (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.2.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/smol_str",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "static_assertions (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/static_assertions",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "thiserror (Rust crate)",
+      "kind": "rust-crate",
+      "version": "2.0.21",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/thiserror",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "tracing (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.44",
+      "license": "MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/tracing",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "tracing-core (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.36",
+      "license": "MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/tracing-core",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "unicode-general-category (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.1.0",
+      "license": "Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/unicode-general-category",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "unicode-segmentation (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.13.3",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/unicode-segmentation",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "uuid (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.28.0",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/uuid",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "vello_common (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/vello_common",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "vello_cpu (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.1.0",
+      "license": "Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/vello_cpu",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "web-time (Rust crate)",
+      "kind": "rust-crate",
+      "version": "1.1.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/web-time",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows-link (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.2.1",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows-link",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows-sys (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.52.0",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows-sys",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows-sys (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.60.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows-sys",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows-sys (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.61.2",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows-sys",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows-targets (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.52.6",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows-targets",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows-targets (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.53.5",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows-targets",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows_x86_64_msvc (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.52.6",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows_x86_64_msvc",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "windows_x86_64_msvc (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.53.1",
+      "license": "MIT OR Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/windows_x86_64_msvc",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "winit (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.30.13",
+      "license": "Apache-2.0",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/winit",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
+      "name": "zerocopy (Rust crate)",
+      "kind": "rust-crate",
+      "version": "0.8.62",
+      "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+      "distribution": "compiled-into-native-program",
+      "homepage": "https://crates.io/crates/zerocopy",
+      "notice": "pwf-x/apps/calculator.exe/THIRD_PARTY_CRATES.md; a published program must include the license texts"
+    },
+    {
       "name": "Tailwind CSS",
       "kind": "optional-build-dependency",
       "version": "consumer-supplied",

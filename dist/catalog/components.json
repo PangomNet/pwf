@@ -328,6 +328,15 @@
       "enhancement": "data-pwf-validate on the form."
     },
     {
+      "id": "theme-picker",
+      "status": "experimental",
+      "css": [],
+      "javascript": "createThemePicker",
+      "semantics": "Two labeled native selects for theme and variant; the variant stays in place and is disabled for themes without variants.",
+      "documentation": "docs/themes.md#theme-picker",
+      "enhancement": "data-pwf-theme-select and data-pwf-theme-variant-select. The theme list comes from theme-catalog.js."
+    },
+    {
       "id": "language",
       "status": "experimental",
       "css": [],

@@ -25,19 +25,31 @@
   "variants": [
     {
       "id": "cobalt",
-      "name": "Kobalt"
+      "name": "Cobalt",
+      "names": {
+        "de": "Kobalt"
+      }
     },
     {
       "id": "teal",
-      "name": "Teal"
+      "name": "Teal",
+      "names": {
+        "de": "Teal"
+      }
     },
     {
       "id": "violet",
-      "name": "Violett"
+      "name": "Violet",
+      "names": {
+        "de": "Violett"
+      }
     },
     {
       "id": "orange",
-      "name": "Orange"
+      "name": "Orange",
+      "names": {
+        "de": "Orange"
+      }
     }
   ]
 }

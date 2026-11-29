@@ -1,0 +1,15 @@
+<!-- Drawn for PWF. MIT, see the LICENSE file of the repository. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#1d2633"/>
+  <rect x="96" y="80" width="320" height="104" rx="24" fill="#e8eef6"/>
+  <rect x="268" y="116" width="116" height="32" rx="10" fill="#1d2633"/>
+  <g fill="#8fa3bd">
+    <rect x="96" y="220" width="88" height="88" rx="22"/>
+    <rect x="212" y="220" width="88" height="88" rx="22"/>
+    <rect x="328" y="220" width="88" height="88" rx="22"/>
+    <rect x="96" y="344" width="88" height="88" rx="22"/>
+    <rect x="212" y="344" width="88" height="88" rx="22"/>
+  </g>
+  <rect x="328" y="344" width="88" height="88" rx="22" fill="#3b82f6"/>
+  <path d="M350 374h44M350 402h44" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+</svg>

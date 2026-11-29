@@ -28,19 +28,31 @@
   "variants": [
     {
       "id": "standard",
-      "name": "Standard"
+      "name": "Standard",
+      "names": {
+        "de": "Standard"
+      }
     },
     {
       "id": "spruce",
-      "name": "Fichte"
+      "name": "Spruce",
+      "names": {
+        "de": "Fichte"
+      }
     },
     {
       "id": "rose",
-      "name": "Rose"
+      "name": "Rose",
+      "names": {
+        "de": "Rose"
+      }
     },
     {
       "id": "brick",
-      "name": "Ziegel"
+      "name": "Brick",
+      "names": {
+        "de": "Ziegel"
+      }
     }
   ]
 }

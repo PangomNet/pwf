@@ -25,15 +25,24 @@
   "variants": [
     {
       "id": "blue",
-      "name": "Blau"
+      "name": "Blue",
+      "names": {
+        "de": "Blau"
+      }
     },
     {
       "id": "olive",
-      "name": "Olivgrün"
+      "name": "Olive green",
+      "names": {
+        "de": "Olivgrün"
+      }
     },
     {
       "id": "silver",
-      "name": "Silber"
+      "name": "Silver",
+      "names": {
+        "de": "Silber"
+      }
     }
   ]
 }

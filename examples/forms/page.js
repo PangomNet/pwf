@@ -1,4 +1,4 @@
-import { initDialogs, initForms, initPageProgress } from '../../dist/pwf.js';
+import { getThemeVariant, initDialogs, initForms, initPageProgress } from '../../dist/pwf.js';
 import { localize, t } from '../i18n/demo.js';
 import { SHOWCASE_THEMES } from '../shell/themes.js';
 
@@ -6,12 +6,14 @@ localize();
 initPageProgress(document);
 initDialogs(document);
 
-// ?theme= previews the fields in any showcase theme.
+// ?theme= and ?variant= preview the fields in any theme.
 const theme = SHOWCASE_THEMES.find((item) => item.id === new URLSearchParams(location.search).get('theme'));
 if (theme) {
   const link = document.querySelector('link[data-pwf-theme-style]');
-  link.href = `../../dist/themes/${theme.id}.css`;
+  link.href = theme.styles[0];
   document.documentElement.dataset.pwfTheme = theme.id;
+  const variant = getThemeVariant(theme, new URLSearchParams(location.search).get('variant'));
+  if (variant) document.documentElement.dataset.pwfThemeVariant = variant;
 }
 
 // Stands in for a server: a short delay and a fixed list.

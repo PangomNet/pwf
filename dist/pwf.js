@@ -20,6 +20,7 @@ export { createNumberField } from './number-field.js';
 export { createFileDrop } from './file-drop.js';
 export { createValidation, describeValidity } from './form-validation.js';
 export { createThemeManager, getThemeModeState, getThemeVariant } from './theme-manager.js';
+export { createThemePicker, variantName } from './theme-picker.js';
 export { initDismissibles } from './dismissible.js';
 
 /** Framework version injected from package.json by the build. */

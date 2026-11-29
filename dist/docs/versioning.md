@@ -13,7 +13,7 @@ update of the executables does not change anything for the web.
 | --- | --- | --- |
 | pwf (core) | `package.json` | `pwf-v<version>` |
 | pwf-w | `pwf-w/manifest.json`, with the supported core range | `pwf-w-v<version>` |
-| pwf-x | not started | `pwf-x-v<version>`, binaries attached |
+| pwf-x | `pwf-x/manifest.json`, with the compatible core range | `pwf-x-v<version>`, binaries attached once there are any |
 
 Not every change is a release. The tag `v0.1.0-alpha.6` marks the original
 concept before this split and stays as it is.

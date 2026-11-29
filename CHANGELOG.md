@@ -4,6 +4,20 @@ How the parts are versioned: [docs/versioning.md](docs/versioning.md).
 
 ## Unreleased
 
+- The PWF Calculator also exists as a native Windows program in Rust, without
+  HTML (`pwf-x/apps/calculator.exe/`), held to the results of the web version by
+  parity tests.
+- Calculator fix: changing the word size while an operator waited no longer
+  breaks the programmer mode.
+- The core lists its themes itself: `theme-catalog.js`, generated from the
+  manifests, and `createThemePicker()` for theme and variant.
+- Theme variant names in manifests are English now; `names.de` holds the German
+  name (required by the schema).
+- pwf-x starts with the PWF Calculator (`pwf-x/apps/calculator/`): standard,
+  scientific, programmer, graphing, date calculation, and unit converters, with
+  exact decimal arithmetic, German and English, installable as a web app.
+- Theme fixes: Metro stays dark in the dark scheme; the Experience variants
+  also color button rings and window frames.
 - Rich form fields on top of native controls (`initForms()`, part of
   `initShell()`): combobox, date field, number field, file drop, and validation.
 - The header's accent line doubles as loading bar (`initPageProgress()`, on by

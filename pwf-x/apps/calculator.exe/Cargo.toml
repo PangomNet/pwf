@@ -1,0 +1,29 @@
+[package]
+name = "pwf-calculator"
+version = "0.1.0-alpha.1"
+edition = "2021"
+license = "MIT"
+description = "The PWF Calculator as a native application, without HTML or a web view."
+publish = false
+
+[lib]
+name = "calc"
+path = "src/lib.rs"
+
+[[bin]]
+name = "PWF-Calculator"
+path = "src/main.rs"
+
+[dependencies]
+# The window, drawing, and input. "glow" draws with OpenGL; no web view.
+# accesskit (screen readers) is not enabled yet, see README.md.
+eframe = { version = "0.36.2", default-features = false, features = ["glow", "default_fonts"] }
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

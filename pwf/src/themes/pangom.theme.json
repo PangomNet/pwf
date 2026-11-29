@@ -15,9 +15,9 @@
   "styles": ["pangom.css"],
   "modes": ["light", "dark"],
   "variants": [
-    { "id": "red", "name": "Mars-Rot" },
-    { "id": "blue", "name": "Erd-Blau" },
-    { "id": "green", "name": "Wald-Grün" },
-    { "id": "lime", "name": "Kometen-Gelb" }
+    { "id": "red", "name": "Mars red", "names": { "de": "Mars-Rot" } },
+    { "id": "blue", "name": "Earth blue", "names": { "de": "Erd-Blau" } },
+    { "id": "green", "name": "Forest green", "names": { "de": "Wald-Grün" } },
+    { "id": "lime", "name": "Comet lime", "names": { "de": "Kometen-Gelb" } }
   ]
 }

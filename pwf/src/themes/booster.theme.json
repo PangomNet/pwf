@@ -25,15 +25,24 @@
   "variants": [
     {
       "id": "modern",
-      "name": "Modern"
+      "name": "Modern",
+      "names": {
+        "de": "Modern"
+      }
     },
     {
       "id": "flat",
-      "name": "Flach"
+      "name": "Flat",
+      "names": {
+        "de": "Flach"
+      }
     },
     {
       "id": "classic",
-      "name": "Klassisch"
+      "name": "Classic",
+      "names": {
+        "de": "Klassisch"
+      }
     }
   ]
 }
