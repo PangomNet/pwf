@@ -81,7 +81,9 @@ calculator's window is not counted.
 Size: one file of 6.0 MB, which needs the Visual C++ runtime
 (`vcruntime140.dll`), the C runtime of Windows, and OpenGL. The Windows
 calculator's package folder holds 19.1 MB, plus framework packages it shares
-with other apps.
+with other apps. That our program needs the Visual C++ runtime is because we were
+a bit lazy; [what it needs from Microsoft and how that could be
+avoided](README.md#why-microsofts-tools-and-runtime-are-needed).
 
 The changes made after these runs, to the keyboard and the contrast mode, were
 not measured again.

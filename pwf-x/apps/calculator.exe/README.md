@@ -12,7 +12,8 @@ Copyright (c) Microsoft Corporation, see the
 
 ## Build and run
 
-Needs Rust and, on Windows, the Microsoft C++ build tools.
+Needs Rust and, on Windows, the Microsoft C++ build tools. See
+[why Microsoft's tools and runtime are needed](#why-microsofts-tools-and-runtime-are-needed).
 
 ```text
 cd pwf-x/apps/calculator.exe
@@ -27,6 +28,35 @@ Options for demonstrations: `--mode scientific`, `--theme chunky-90s`,
 `--keys "digit:6 multiply digit:7 equals"`, `--portable` (reads and writes no
 settings), and `--snapshot picture.png`, which draws the window into a picture
 and closes it.
+
+## Why Microsoft's tools and runtime are needed
+
+**We were a bit lazy here.** We took Rust's usual way on Windows, the
+`x86_64-pc-windows-msvc` target with its default settings. The program has no C
+or C++ code of its own, and none of its libraries compiles any for Windows. Still:
+
+| When | What from Microsoft | What for |
+| --- | --- | --- |
+| Building | the linker, `link.exe` | puts the compiled Rust code together into the `.exe` |
+| Building | the libraries of the Windows SDK and the C runtime | the program's connection to Windows |
+| Running | `vcruntime140.dll`, from the Microsoft Visual C++ Redistributable | basic runtime functions |
+
+The finished program does not need the build tools. `vcruntime140.dll` is on many
+computers already, but that is not guaranteed.
+
+A variant that does without would be no rocket science, in our estimate.
+**Neither of these has been tried with this program:**
+
+- **No runtime to install:** the Rust setting `crt-static` builds the runtime into
+  the `.exe`, which would likely grow a little. Building still needs Microsoft's
+  tools.
+- **No Microsoft build tools:** Rust's GNU target for Windows
+  (`x86_64-pc-windows-gnu`) links with MinGW instead. What it takes to build, and
+  what the result needs to run, would have to be checked.
+
+Either way the result is an ordinary native Windows program: Windows runs it
+directly and needs to know nothing about Rust. It draws with OpenGL, so a working
+graphics driver stays necessary.
 
 ## The same results as the web version
 
